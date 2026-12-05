@@ -64,7 +64,7 @@ const ANDROID_STEPS = [
     step: "03",
     title: "Inicia sin cuenta y actualiza in-app",
     detail:
-      "Abre Finance Pal y registra gastos, metas y deudas sin internet. Desde v2.2.0 incluye detector automático contra GitHub Releases y soporte opcional para Conectores MCP OAuth 2.1.",
+      `Abre Finance Pal y registra gastos, metas y deudas sin internet. La v${APP_VERSION} incluye detector automático contra GitHub Releases, MCP v2 con 31 herramientas y metas con imágenes HTTPS seguras.`,
   },
 ];
 
@@ -177,7 +177,7 @@ export default function DescargarPage() {
                   <div className="py-3.5 flex flex-col min-[400px]:flex-row min-[400px]:items-baseline justify-between gap-1 min-[400px]:gap-4">
                     <span className="text-muted-foreground">Requisitos Android</span>
                     <span className="font-mono-tabular font-semibold text-foreground break-words">
-                      Android 8.0+ · Auto-Update In-App
+                      Android 8.0 (API 26) – 16 · Capacitor 9
                     </span>
                   </div>
                   <div className="py-3.5 flex flex-col min-[400px]:flex-row min-[400px]:items-baseline justify-between gap-1 min-[400px]:gap-4">
@@ -243,6 +243,13 @@ export default function DescargarPage() {
                       </div>
                     </div>
                   ))}
+                </div>
+
+                <div className="p-4 rounded-xl bg-muted/60 border border-border text-xs sm:text-sm leading-relaxed text-muted-foreground">
+                  <strong className="text-foreground">Actualización desde v2.2.0:</strong> instala
+                  manualmente el APK v{APP_VERSION} una vez. Esta edición corrige el{" "}
+                  <code className="font-mono text-primary">versionCode 20300</code> nativo y
+                  restablece las futuras detecciones automáticas desde GitHub Releases.
                 </div>
               </div>
 

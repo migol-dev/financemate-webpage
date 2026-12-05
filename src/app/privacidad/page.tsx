@@ -22,8 +22,8 @@ export default function PrivacidadPage() {
     <LegalShell
       title="Política de Privacidad Integral"
       subtitle="Explicación detallada de cómo, por qué y bajo qué estándares criptográficos y de consentimiento se tratan los datos en la Web Oficial, la aplicación Finance Pal y sus Conectores IA (MCP)."
-      lastUpdated="16 de noviembre de 2026"
-      readTime="9 min"
+      lastUpdated="4 de diciembre de 2026"
+      readTime="10 min"
     >
       <section className="space-y-4">
         <h2 className="text-xl font-bold text-foreground flex items-center gap-2 font-display">
@@ -151,31 +151,48 @@ export default function PrivacidadPage() {
               C. Conectores de Inteligencia Artificial vía MCP (Opcional y Bajo Consentimiento Expreso)
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground">
-              A partir de la versión <span className="font-mono-tabular text-foreground font-semibold">v2.2.0</span>, el
+              A partir de la versión <span className="font-mono-tabular text-foreground font-semibold">v2.3.0</span>, el
               Usuario con sincronización activa puede vincular opcionalmente asistentes de IA externos (como Claude,
-              ChatGPT o Gemini) a través del servidor remoto Model Context Protocol (<code className="font-mono text-primary">/mcp</code>):
+              ChatGPT o Gemini) a través del servidor remoto Model Context Protocol (<code className="font-mono text-primary">/mcp</code>),
+              que expone 31 herramientas (12 de lectura y 19 de escritura), 5 recursos y 3 prompts en español:
             </p>
             <ul className="list-disc pl-6 space-y-2 text-xs sm:text-sm text-muted-foreground">
               <li>
                 <strong className="text-foreground">Desactivado por Defecto y OAuth 2.1 + PKCE (S256):</strong> Ningún cliente
                 de IA tiene acceso automático. El Usuario debe aprobar expresamente la conexión en{" "}
-                <code className="font-mono">/oauth/consent</code>, superando verificación 2FA (<code className="font-mono">aal2</code>)
-                cuando la cuenta tenga TOTP habilitado.
+                <code className="font-mono">/oauth/consent</code>, seleccionando entre 12 alcances OAuth 2.1 y superando
+                verificación 2FA (<code className="font-mono">aal2</code>) cuando la cuenta tenga TOTP habilitado.
               </li>
               <li>
                 <strong className="text-foreground">Minimización y Modo Solo Lectura por Defecto:</strong> El flujo abre con
                 <code className="font-mono">read_only = true</code>. Las lecturas se restringen a los alcances aprobados (
                 <code className="font-mono">mcp:read:overview</code>, <code className="font-mono">mcp:read:accounts</code>,{" "}
-                <code className="font-mono">mcp:read:transactions</code> con límite estricto de 90 días y 50 filas por consulta,{" "}
+                <code className="font-mono">mcp:read:transactions</code> con límite estricto de 365 días y 50 filas por consulta,{" "}
                 <code className="font-mono">mcp:read:fixed_items</code>, <code className="font-mono">mcp:read:goals</code> y{" "}
                 <code className="font-mono">mcp:read:debts</code> sin exponer contactos externos), ejecutándose mediante Gateway RPCs
-                cero-PII en PostgreSQL 17 y aislamiento <code className="font-mono">&lt;untrusted_user_note&gt;</code>.
+                cero-PII en PostgreSQL 17 y aislamiento <code className="font-mono">&lt;untrusted_user_note&gt;</code>. El
+                catálogo de referencia se expone como recurso{" "}
+                <code className="font-mono">financepal://catalogs/reference</code>.
               </li>
               <li>
                 <strong className="text-foreground">Permisos de Escritura / Borrado Suave Opt-in:</strong> Solo si el Usuario
                 desactiva manualmente Solo Lectura o marca <code className="font-mono">mcp:delete:soft</code>, el asistente podrá
                 registrar/editar movimientos, fijos, metas o deudas, o enviar un registro a la Papelera tras confirmación en 2
-                pasos (TTL de <span className="font-mono-tabular">120 s</span>; cuentas bloqueadas contra borrado).
+                pasos (TTL de <span className="font-mono-tabular">120 s</span>). El alcance{" "}
+                <code className="font-mono">mcp:write:accounts</code> permite crear y editar cuentas con datos bancarios de
+                referencia, manteniendo <strong className="text-foreground">bloqueada la eliminación de cuentas</strong>. El
+                listado y la restauración de la papelera se realizan con{" "}
+                <code className="font-mono">list_trash</code> y <code className="font-mono">restore_trash_item</code>.
+              </li>
+              <li>
+                <strong className="text-foreground">Exclusiones por Diseño de MCP:</strong> Los conectores IA nunca exponen
+                comprobantes privados (<code className="font-mono">receipt_url</code>), correo o perfil, contraseñas, secretos
+                2FA, sesiones, suscripciones push, la purga definitiva de la Papelera ni la eliminación de cuentas.
+              </li>
+              <li>
+                <strong className="text-foreground">Imágenes Externas en Metas:</strong> Las URLs opcionales de imagen se validan
+                contra SSRF/XSS en <code className="font-mono">url-safety.ts</code>, exigen HTTPS y se renderizan con{" "}
+                <code className="font-mono">referrerPolicy=&quot;no-referrer&quot;</code> y fallback vectorial seguro.
               </li>
               <li>
                 <strong className="text-foreground">Bitácora de Auditoría (<code className="font-mono">mcp_audit_log</code>):</strong>{" "}
@@ -293,10 +310,14 @@ export default function PrivacidadPage() {
           Los datos locales permanecen en tu dispositivo hasta que decidas eliminarlos. Para los{" "}
           <strong className="text-foreground">Conectores MCP</strong>: los tokens JWT de acceso expiran en{" "}
           <span className="font-mono-tabular text-foreground font-semibold">15 minutos</span> vinculados exclusivamente al recurso{" "}
-          <code className="font-mono">/mcp</code>; los refresh tokens aplican rotación con detección automática de reuso; se
-          limita a un máximo de <span className="font-mono-tabular text-foreground font-semibold">5 concesiones activas</span>{" "}
-          simultáneas por cuenta; y los elementos eliminados por borrado suave permanecen en la Papelera de Recuperación
-          durante <span className="font-mono-tabular text-foreground font-semibold">30 días</span> antes de su purga definitiva
+          <code className="font-mono">/mcp</code>; los refresh tokens tienen un TTL de{" "}
+          <span className="font-mono-tabular text-foreground font-semibold">90 días</span> y aplican rotación con una ventana de
+          gracia atómica de <span className="font-mono-tabular text-foreground font-semibold">120 s</span>, con revocación
+          completa ante reuso; se limita a un máximo de{" "}
+          <span className="font-mono-tabular text-foreground font-semibold">5 concesiones activas</span> simultáneas por cuenta;
+          y los elementos eliminados por borrado suave —incluidas las carpetas de metas (
+          <code className="font-mono">goal_folders</code>)— permanecen en la Papelera de Recuperación durante{" "}
+          <span className="font-mono-tabular text-foreground font-semibold">30 días</span> antes de su purga definitiva
           mediante la tarea diaria <code className="font-mono">mcp-cleanup-expired-daily</code> en{" "}
           <code className="font-mono">pg_cron</code>.
         </p>

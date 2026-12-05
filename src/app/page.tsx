@@ -46,8 +46,8 @@ const FALLBACK_GALLERY: GalleryImage[] = [
   },
   {
     id: "fallback-3",
-    title: "Conectores IA (MCP) OAuth 2.1, Papelera de 30 días, Metas y Deudas",
-    description: "Conector universal para Claude, ChatGPT y Gemini en Solo Lectura con Kill Switch, metas Drag & Drop y deudas.",
+    title: "MCP v2 con 31 herramientas, Metas enriquecidas y Papelera de 30 días",
+    description: "Conector universal para Claude, ChatGPT y Gemini en Solo Lectura con 12 scopes, descripción buscable e imágenes HTTPS no-referrer en metas.",
     image_url: "/gallery/placeholder-goals.svg",
     sort_order: 2,
     created_at: "",

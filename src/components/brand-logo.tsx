@@ -9,17 +9,17 @@ interface BrandLogoProps {
 }
 
 /**
- * El Monograma FinancePal (v2.2.0 — Warm Editorial Wealth + Conector MCP)
+ * El Monograma FinancePal (v2.3.0 — Warm Editorial Wealth + MCP v2)
  * - Isotipo: Escudo geométrico con base en esmeralda profundo, cortado por un
  *   sendero ascendente en arco que simboliza crecimiento patrimonial continuo,
  *   coronado por un punto focal en oro cálido.
- * - Tipografía: "FinancePal" en Fraunces corte editorial + pastilla de alambre 1px "v2.2".
+ * - Tipografía: "FinancePal" en Fraunces corte editorial + pastilla de alambre 1px "v2.3".
  */
 export function BrandLogo({
   className,
   size = "md",
   showVersion = true,
-  versionText = "v2.2",
+  versionText = "v2.3",
 }: BrandLogoProps) {
   const iconSize =
     size === "sm"

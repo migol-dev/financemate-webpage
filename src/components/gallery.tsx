@@ -31,9 +31,9 @@ const SLIDE_INFO = [
   },
   {
     shortLabel: "03 · Metas",
-    badge: "Slide 3 de 5 · Planificación Swipe",
-    title: "Metas de Ahorro con Carpetas & Drag/Drop",
-    desc: "Integrada en el orden de deslizamiento Inicio -> Movimientos -> Metas -> Deudas. Agrupación en carpetas táctiles dnd-kit con cálculo predictivo de cuota semanal.",
+    badge: "Slide 3 de 5 · Metas Enriquecidas",
+    title: "Metas con Descripción, 20 Niveles e Imagen HTTPS",
+    desc: "Descripción buscable de hasta 2,000 caracteres, carpetas anidadas hasta 20 niveles con validación anti-ciclos e imágenes externas HTTPS con referrerPolicy no-referrer y fallback vectorial.",
   },
   {
     shortLabel: "04 · Deudas",
@@ -43,14 +43,14 @@ const SLIDE_INFO = [
   },
   {
     shortLabel: "05 · Cuentas & MCP",
-    badge: "Slide 5 de 5 · MCP OAuth 2.1 & Donut",
-    title: "Conectores IA (MCP), DonutChart y Cuentas",
-    desc: "Ajustes > Conectores IA (MCP) para Claude, ChatGPT y Gemini en Solo Lectura con Kill Switch y Papelera de 30 días, además de DonutChart SVG al 100.0% exacto.",
+    badge: "Slide 5 de 5 · MCP v2 · 31 Tools",
+    title: "Conectores IA MCP v2, DonutChart y Cuentas",
+    desc: "Ajustes > Conectores IA (MCP v2) con 31 herramientas, 5 recursos y 12 scopes OAuth 2.1 en Solo Lectura por defecto, Kill Switch y Papelera de 30 días, además de DonutChart SVG al 100.0% exacto.",
   },
 ];
 
 // ──────────────────────────────────────────────
-// Phone frames (Warm Editorial Wealth — Obsidian Carbon v2.2)
+// Phone frames (Warm Editorial Wealth — Obsidian Carbon v2.3)
 // ──────────────────────────────────────────────
 function PhoneFrame({ children }: { children: React.ReactNode }) {
   return (
@@ -100,7 +100,7 @@ function BottomBar({ active }: { active: number }) {
   );
 }
 
-// Screen 0 — Dashboard (Warm Editorial Wealth v2.2)
+// Screen 0 — Dashboard (Warm Editorial Wealth v2.3)
 function Screen0() {
   return (
     <PhoneFrame>
@@ -111,7 +111,7 @@ function Screen0() {
               FP
             </div>
             <div>
-              <div className="text-[9px] sm:text-[10px] font-mono text-[#B0ADA7]">CUADERNO V2.2</div>
+              <div className="text-[9px] sm:text-[10px] font-mono text-[#B0ADA7]">CUADERNO V2.3</div>
               <div className="text-[12px] sm:text-[13px] font-serif font-bold text-[#EDEDED] flex items-center gap-1.5">
                 Patrimonio Neto <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
               </div>
@@ -264,27 +264,38 @@ function Screen2() {
         <div className="flex items-center justify-between pb-2 border-b border-white/10">
           <div>
             <h4 className="font-serif font-bold text-sm text-[#EDEDED]">Metas Patrimoniales</h4>
-            <span className="text-[10px] font-mono text-[#B0ADA7]">Carpetas Drag &amp; Drop</span>
+            <span className="text-[10px] font-mono text-[#B0ADA7]">Descripción · Carpetas 20 niveles</span>
           </div>
           <span className="px-2.5 py-1 rounded-lg bg-[#1F7A5A] text-[#FAF8F5] font-semibold text-[10px]">
             + Carpeta
           </span>
         </div>
         <div className="p-2 sm:p-2.5 rounded-xl bg-[#1C1C1A] border border-white/10 text-[#EDEDED] flex items-center justify-between text-[10px] sm:text-[11px] font-semibold">
-          <span>Carpeta: RESERVA &amp; LIQUIDEZ</span>
-          <span className="inline-flex items-center gap-1 text-[9px] bg-[#0C0C0B] px-2 py-0.5 rounded font-mono text-[#34D399]">
+          <span className="truncate">Carpeta: RESERVA &amp; LIQUIDEZ</span>
+          <span className="inline-flex items-center gap-1 text-[9px] bg-[#0C0C0B] px-2 py-0.5 rounded font-mono text-[#34D399] shrink-0">
             <GripVertical className="w-2.5 h-2.5" strokeWidth={1.75} />
-            <span>Drag</span>
+            <span>Nivel 3 / 20</span>
           </span>
         </div>
         <div className="p-3 sm:p-3.5 rounded-2xl bg-[#141413] border border-white/10 space-y-2 sm:space-y-2.5">
           <div className="flex items-center justify-between">
-            <div>
+            <div className="min-w-0">
               <h5 className="text-[11px] sm:text-[12px] font-bold text-[#EDEDED]">Fondo de Emergencia</h5>
-              <span className="text-[9px] text-[#B0ADA7]">6 meses de gastos fijos</span>
+              <span className="text-[9px] text-[#B0ADA7] block truncate">
+                Reserva para cubrir 6 meses de gastos fijos y emergencias médicas
+              </span>
             </div>
-            <span className="text-[9px] font-mono text-[#10B981] bg-[#1C1C1A] px-2 py-0.5 rounded border border-white/10">
+            <span className="text-[9px] font-mono text-[#10B981] bg-[#1C1C1A] px-2 py-0.5 rounded border border-white/10 shrink-0">
               En ritmo
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1 text-[8px] font-mono">
+            <span className="px-1.5 py-0.5 rounded bg-[#0C0C0B] border border-white/10 text-[#34D399]">
+              DESCRIPCIÓN · 2,000 car.
+            </span>
+            <span className="px-1.5 py-0.5 rounded bg-[#0C0C0B] border border-white/10 text-[#60A5FA]">
+              HTTPS no-referrer
             </span>
           </div>
           <div className="flex justify-between items-baseline pt-1 font-mono-tabular">
@@ -390,17 +401,23 @@ function Screen4() {
         <div className="flex items-center justify-between pb-2 border-b border-white/10">
           <div>
             <h4 className="font-serif font-bold text-sm text-[#EDEDED]">Conectores MCP &amp; Donut</h4>
-            <span className="text-[10px] font-mono text-[#B0ADA7]">Ajustes › 10 · OAuth 2.1 + PKCE</span>
+            <span className="text-[10px] font-mono text-[#B0ADA7]">Ajustes › 10 · MCP v2 · OAuth 2.1</span>
           </div>
           <span className="px-2 py-1 rounded-lg bg-[#34D399]/15 border border-[#34D399]/40 text-[#34D399] inline-flex items-center gap-1 text-[9px] font-mono">
             <span>Kill: ON</span>
           </span>
         </div>
 
-        {/* Estado MCP Solo Lectura */}
-        <div className="px-3 py-2 rounded-xl bg-[#1C1C1A] border border-white/10 flex items-center justify-between text-[10px] font-mono">
-          <span className="text-[#EDEDED] truncate">Claude · ChatGPT · Gemini</span>
-          <span className="text-[#34D399] font-bold shrink-0">Solo Lectura</span>
+        {/* Estado MCP v2 Solo Lectura */}
+        <div className="px-3 py-2 rounded-xl bg-[#1C1C1A] border border-white/10 space-y-1 text-[10px] font-mono">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[#EDEDED] truncate">Claude · ChatGPT · Gemini</span>
+            <span className="text-[#34D399] font-bold shrink-0">Solo Lectura</span>
+          </div>
+          <div className="flex items-center justify-between gap-2 text-[8px] text-[#B0ADA7]">
+            <span>MCP v2 · 31 Tools</span>
+            <span className="text-[#60A5FA]">5 Recursos · 12 Scopes</span>
+          </div>
         </div>
 
         {/* SVG DonutChart Stage */}

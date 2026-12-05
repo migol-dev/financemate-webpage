@@ -54,7 +54,7 @@ export const FEATURES_DATA: FeaturePageData[] = [
       "gestor de gastos e ingresos",
       "gastos hormiga",
     ],
-    updatedAt: "2026-11-16",
+    updatedAt: "2026-12-04",
     keyMetrics: [
       {
         label: "Iconografía & Cmd+K",
@@ -165,7 +165,7 @@ export const FEATURES_DATA: FeaturePageData[] = [
       "regla 50 30 20 app",
       "flujo de caja personal",
     ],
-    updatedAt: "2026-11-16",
+    updatedAt: "2026-12-04",
     keyMetrics: [
       {
         label: "Métricas Clave",
@@ -258,9 +258,9 @@ export const FEATURES_DATA: FeaturePageData[] = [
     title: "App para Ahorrar Dinero con Metas Jerárquicas Drag & Drop",
     metaTitle: "App para Ahorrar Dinero y Metas de Ahorro | Finance Pal",
     metaDescription:
-      "Crea metas de ahorro con submódulos jerárquicos Drag & Drop, barra de progreso física y cálculo automático de ahorro diario necesario.",
+      "Crea metas de ahorro con descripción buscable de hasta 2,000 caracteres, carpetas anidadas de 20 niveles, imágenes HTTPS seguras, Drag & Drop y cálculo automático de ahorro diario.",
     heroSubtitle:
-      "Desglosa grandes objetivos financieros —como tu fondo de emergencia, un viaje o la compra de equipo— en metas jerárquicas medibles con ritmo diario automático.",
+      "Desglosa grandes objetivos financieros —como tu fondo de emergencia, un viaje o la compra de equipo— en metas enriquecidas con descripción, carpetas anidadas e imágenes HTTPS seguras.",
     keywords: [
       "app para ahorrar dinero",
       "metas de ahorro",
@@ -269,37 +269,37 @@ export const FEATURES_DATA: FeaturePageData[] = [
       "calculadora de ahorro diario",
       "fondo de emergencia app",
     ],
-    updatedAt: "2026-11-16",
+    updatedAt: "2026-12-04",
     keyMetrics: [
       {
-        label: "Estructura",
-        value: "Jerárquica",
-        detail: "Carpetas e iconos SVG adaptativos sin emojis",
+        label: "Descripción",
+        value: "2,000 car.",
+        detail: "Campo buscable persistente en cada meta",
       },
       {
-        label: "Interacción",
-        value: "Drag & Drop",
-        detail: "Prioriza objetivos arrastrando con física táctil",
+        label: "Carpetas",
+        value: "20 Niveles",
+        detail: "Anidación con validación anti-ciclos",
       },
       {
-        label: "Resguardo IA",
-        value: "30 Días",
-        detail: "Cuota diaria + Papelera de recuperación MCP",
+        label: "Imagen Externa",
+        value: "HTTPS",
+        detail: "Anti-SSRF/XSS · referrerPolicy no-referrer",
       },
     ],
     problemStatement: {
       heading: "Ahorrar sin un objetivo estructurado suele terminar en gasto diferido",
       paragraphs: [
         "Guardar «lo que sobre a fin de mes» rara vez funciona. Cuando el dinero ahorrado no tiene nombre, prioridad ni fecha objetivo, cualquier compra impulsiva parece justificada.",
-        "En Finance Pal v2.2 evolucionamos el módulo de metas con iconos vectoriales SVG adaptativos al tema, ordenamiento Drag & Drop dentro de la navegación fluida Inicio -> Movimientos -> Metas -> Deudas, seguimiento opcional desde asistentes IA vía MCP y cálculo exacto del ahorro diario o semanal necesario.",
+        "En Finance Pal v2.3 evolucionamos el módulo de metas con descripciones buscables de hasta 2,000 caracteres, carpetas anidadas hasta 20 niveles con validación anti-ciclos, imágenes externas HTTPS validadas contra SSRF/XSS (referrerPolicy no-referrer) y ordenamiento Drag & Drop dentro de la navegación fluida Inicio -> Movimientos -> Metas -> Deudas.",
       ],
     },
     architectureSteps: [
       {
         step: "01",
-        title: "Define el monto objetivo y la fecha límite",
+        title: "Define el monto, la fecha y la descripción",
         description:
-          "Crea una meta principal indicando la cantidad total que deseas reunir y el horizonte temporal en el que planeas alcanzarla.",
+          "Crea una meta principal indicando la cantidad total que deseas reunir, el horizonte temporal y una descripción de hasta 2,000 caracteres que quedará disponible en la búsqueda.",
       },
       {
         step: "02",
@@ -316,10 +316,10 @@ export const FEATURES_DATA: FeaturePageData[] = [
     ],
     highlights: [
       {
-        tag: "JERARQUÍA V2",
-        title: "Metas compuestas y priorización táctil",
+        tag: "JERARQUÍA V2.3",
+        title: "Carpetas anidadas de hasta 20 niveles",
         description:
-          "Divide proyectos grandes en etapas alcanzables y ordénalos visualmente con soporte completo para teclado y pantalla táctil.",
+          "Divide proyectos grandes en etapas alcanzables dentro de carpetas anidadas con validación anti-ciclos y soporte completo para teclado y pantalla táctil.",
       },
       {
         tag: "RITMO PREDICTIVO",
@@ -328,10 +328,10 @@ export const FEATURES_DATA: FeaturePageData[] = [
           "Transforma una meta lejana de $30,000 en una cifra diaria concreta y accionable según los días restantes.",
       },
       {
-        tag: "MOTIVACIÓN CLARA",
-        title: "Barras de avance de alta precisión",
+        tag: "IMAGEN HTTPS",
+        title: "Imágenes externas validadas",
         description:
-          "Visualiza el porcentaje completado, el capital acumulado y el saldo pendiente con tipografía tabular libre de distracciones.",
+          "url-safety.ts exige HTTPS, bloquea destinos SSRF/XSS y renderiza la imagen con referrerPolicy no-referrer y fallback vectorial.",
       },
     ],
     relatedBlogSlugs: [
@@ -373,11 +373,11 @@ export const FEATURES_DATA: FeaturePageData[] = [
       "metodo bola de nieve deudas",
       "registro de abonos",
     ],
-    updatedAt: "2026-11-16",
+    updatedAt: "2026-12-04",
     keyMetrics: [
       {
         label: "Acceso Directo",
-        value: "Barra V2.2",
+        value: "Barra V2.3",
         detail: "Promovida a BottomNavV2 y atajo rápido Alt+D",
       },
       {
@@ -466,7 +466,7 @@ export const FEATURES_DATA: FeaturePageData[] = [
     title: "App de Finanzas Sin Conexión, Local-First y con Cifrado AES-GCM 256",
     metaTitle: "App de Finanzas Privada, Offline y Cifrada (AES-GCM 256) | Finance Pal",
     metaDescription:
-      "Descubre la arquitectura Local-First de Finance Pal: sin servidores en la nube, código abierto MIT y respaldos cifrados con WebCrypto AES-GCM de 256 bits.",
+      "Descubre la arquitectura Local-First de Finance Pal: sin servidores en la nube, código abierto MIT, MCP v2 con 31 herramientas, 0 vulnerabilidades y respaldos cifrados AES-GCM de 256 bits.",
     heroSubtitle:
       "Construida bajo el principio de soberanía de datos: tu información financiera vive en tu dispositivo y tus copias de seguridad se cifran con estándares criptográficos de grado militar.",
     keywords: [
@@ -477,7 +477,7 @@ export const FEATURES_DATA: FeaturePageData[] = [
       "app de finanzas codigo abierto",
       "cifrado aes gcm 256 finanzas",
     ],
-    updatedAt: "2026-11-16",
+    updatedAt: "2026-12-04",
     keyMetrics: [
       {
         label: "Cifrado de Respaldo",
@@ -486,20 +486,20 @@ export const FEATURES_DATA: FeaturePageData[] = [
       },
       {
         label: "Conectores IA",
-        value: "OAuth 2.1",
-        detail: "PKCE S256 · Solo Lectura · 2FA aal2 · Kill Switch",
+        value: "MCP v2 · 31 Tools",
+        detail: "12 Scopes OAuth 2.1 · Solo Lectura · 2FA aal2 · Kill Switch",
       },
       {
         label: "Calidad & SECURITY",
-        value: "61 Suites",
-        detail: "Tests E2E MCP, OAuth, recibos 5 MB y SECURITY.md",
+        value: "0 Vulnerabilidades",
+        detail: "npm audit limpio · 472 Pruebas · 67 suites · SECURITY.md",
       },
     ],
     problemStatement: {
       heading: "Tu patrimonio personal no debería ser el producto de una empresa de datos",
       paragraphs: [
         "La mayoría de las aplicaciones financieras «gratuitas» monetizan tus datos: exigen crear una cuenta en sus servidores, almacenan tu historial de ingresos y gastos en texto plano en la nube y comparten perfiles de consumo con redes publicitarias o brókers de crédito.",
-        "Finance Pal adopta arquitectura 100% Local-First bajo licencia MIT y política pública SECURITY.md: cifrado WebCrypto AES-256 en cliente, comprobantes privados validados por magic bytes (receipts_hardening) y un Conector Universal MCP opcional protegido por OAuth 2.1 + PKCE, verificación 2FA (aal2), modo Solo Lectura por defecto, borrado suave en 2 pasos (120s), Papelera de 30 días y Kill Switch instantáneo.",
+        "Finance Pal adopta arquitectura 100% Local-First bajo licencia MIT y política pública SECURITY.md: cifrado WebCrypto AES-256 en cliente, comprobantes privados validados por magic bytes (receipts_hardening) y un Conector Universal MCP v2 opcional con 31 herramientas y 12 scopes, protegido por OAuth 2.1 + PKCE, verificación 2FA (aal2), modo Solo Lectura por defecto, borrado suave en 2 pasos (120s), Papelera de 30 días y Kill Switch instantáneo. La auditoría de dependencias registra 0 vulnerabilidades y la suite suma 67 suites / 472 pruebas automatizadas.",
       ],
     },
     architectureSteps: [

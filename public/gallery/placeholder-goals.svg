@@ -2,18 +2,20 @@
   <rect width="360" height="720" rx="32" fill="#0C0C0B" />
   <rect x="20" y="28" width="320" height="54" rx="14" fill="#141413" stroke="#2A2A28" />
   <text x="38" y="54" font-family="Georgia,serif" font-size="16" font-weight="bold" fill="#EDEDED">Metas Patrimoniales</text>
-  <text x="38" y="70" font-family="monospace" font-size="9" fill="#B0ADA7">CARPETAS DND-KIT · MCP v2.2</text>
+  <text x="38" y="70" font-family="monospace" font-size="9" fill="#B0ADA7">V2.3 · METAS ENRIQUECIDAS · HTTPS NO-REFERRER</text>
   <rect x="20" y="98" width="320" height="40" rx="12" fill="#1C1C1A" stroke="#2A2A28" />
   <text x="36" y="123" font-family="sans-serif" font-size="12" font-weight="bold" fill="#EDEDED">Carpeta: Reserva &amp; Liquidez</text>
   <text x="322" y="123" font-family="monospace" font-size="10" fill="#34D399" text-anchor="end">DRAG</text>
   <rect x="20" y="152" width="320" height="176" rx="18" fill="#141413" stroke="#2A2A28" />
   <text x="38" y="182" font-family="sans-serif" font-size="14" font-weight="bold" fill="#EDEDED">Fondo de Reserva (6 Meses)</text>
-  <text x="38" y="200" font-family="monospace" font-size="10" fill="#B0ADA7">Ritmo sugerido: $1,500 / sem</text>
+  <text x="38" y="200" font-family="monospace" font-size="10" fill="#B0ADA7">Descripción buscable · 2,000 caracteres</text>
   <text x="38" y="242" font-family="monospace" font-size="22" font-weight="bold" fill="#34D399">$78,000</text>
   <text x="322" y="242" font-family="monospace" font-size="12" fill="#B0ADA7" text-anchor="end">/ $90,000</text>
   <rect x="38" y="264" width="284" height="8" rx="4" fill="#1C1C1A" />
   <rect x="38" y="264" width="244" height="8" rx="4" fill="#34D399" />
-  <text x="38" y="302" font-family="monospace" font-size="11" font-weight="bold" fill="#34D399">86% COMPLETADO</text>
+  <text x="38" y="288" font-family="monospace" font-size="9" fill="#60A5FA">20 NIVELES · ANTI-CICLOS</text>
+  <text x="322" y="288" font-family="monospace" font-size="9" fill="#34D399" text-anchor="end">HTTPS no-referrer</text>
+  <text x="38" y="312" font-family="monospace" font-size="11" font-weight="bold" fill="#34D399">86% COMPLETADO</text>
   <rect x="20" y="344" width="320" height="100" rx="18" fill="#141413" stroke="#2A2A28" />
   <text x="38" y="376" font-family="sans-serif" font-size="13" font-weight="bold" fill="#EDEDED">Equipamiento &amp; Estudio</text>
   <text x="322" y="376" font-family="monospace" font-size="13" font-weight="bold" fill="#60A5FA" text-anchor="end">70%</text>

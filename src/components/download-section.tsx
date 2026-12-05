@@ -72,15 +72,16 @@ export function DownloadSection({ release, repoUrl }: DownloadSectionProps) {
                     en tu dispositivo.
                   </h2>
                   <p className="text-muted-foreground editorial-text-hover text-sm sm:text-base max-w-[60ch] leading-relaxed">
-                    El paquete APK oficial es compatible desde Android 8.0 Oreo hasta Android 15 y
-                    opera <EditorialHighlight>100% desconectado de la red</EditorialHighlight>.
+                    El paquete APK oficial es compatible desde Android 8.0 Oreo (API 26) hasta
+                    Android 16 (SDK 37) con <EditorialHighlight>Capacitor 9 Edge-to-Edge</EditorialHighlight>{" "}
+                    y opera <EditorialHighlight>100% desconectado de la red</EditorialHighlight>.
                   </p>
 
                   {/* Specs grid */}
                   <div className="grid grid-cols-1 min-[420px]:grid-cols-3 gap-2.5 sm:gap-3 text-xs font-mono-tabular">
                     {[
                       { label: "Edición", value: `v${release.version} · ${APK_SIZE_LABEL}` },
-                      { label: "Plataforma", value: "Android 8.0+" },
+                      { label: "Plataforma", value: "Android 8.0 – 16" },
                       { label: "Licencia", value: "MIT Auditable" },
                     ].map((item) => (
                       <div
@@ -127,7 +128,7 @@ export function DownloadSection({ release, repoUrl }: DownloadSectionProps) {
                     {[
                       "Descarga el archivo financemate.apk en tu teléfono Android.",
                       'Autoriza la instalación desde tu navegador cuando el sistema lo solicite.',
-                      "Opera sin cuentas obligatorias; desde v2.2 incluye actualizador in-app en GitHub y conectores MCP opcionales.",
+                      "Opera sin cuentas obligatorias; v2.3.0 incluye actualizador in-app en GitHub, MCP v2 con 31 herramientas y metas con imágenes HTTPS seguras.",
                     ].map((step, i) => (
                       <li key={i} className="py-3 flex items-start gap-3">
                         <span className="w-5 h-5 rounded-md bg-card text-primary border border-border flex items-center justify-center font-mono-tabular font-bold text-[11px] shrink-0">
@@ -137,6 +138,13 @@ export function DownloadSection({ release, repoUrl }: DownloadSectionProps) {
                       </li>
                     ))}
                   </ol>
+
+                  <div className="p-3.5 rounded-xl bg-card border border-border text-[11px] leading-relaxed text-muted-foreground">
+                    <strong className="text-foreground">¿Vienes de la v2.2.0?</strong> Instala
+                    manualmente el APK v{release.version} una vez: corrige el{" "}
+                    <code className="font-mono text-primary">versionCode 20300</code> nativo y
+                    restablece las futuras detecciones automáticas in-app.
+                  </div>
                 </div>
               </div>
             </div>

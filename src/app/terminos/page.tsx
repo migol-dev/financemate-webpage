@@ -22,8 +22,8 @@ export default function TerminosPage() {
     <LegalShell
       title="Términos y Condiciones de Uso"
       subtitle="Condiciones generales que regulan el acceso, descarga y utilización del ecosistema Finance Pal (Sitio Web, PWA, App Android y Servidor MCP)."
-      lastUpdated="16 de noviembre de 2026"
-      readTime="8 min"
+      lastUpdated="4 de diciembre de 2026"
+      readTime="9 min"
     >
       <section className="space-y-4">
         <h2 className="text-xl font-bold text-foreground flex items-center gap-2 font-display">
@@ -139,17 +139,27 @@ export default function TerminosPage() {
             <span className="font-mono-tabular text-foreground font-semibold">5 concesiones activas</span> simultáneas.
           </li>
           <li>
+            <strong className="text-foreground">31 Herramientas y 12 Alcances OAuth 2.1:</strong> MCP v2 expone{" "}
+            <span className="font-mono-tabular text-foreground font-semibold">31 herramientas</span> (12 de lectura y 19 de
+            escritura), 5 recursos y 3 prompts sobre{" "}
+            <span className="font-mono-tabular text-foreground font-semibold">12 alcances</span>, incluido{" "}
+            <code className="font-mono">mcp:write:accounts</code>, y la herramienta{" "}
+            <code className="font-mono">restore_trash_item</code>.
+          </li>
+          <li>
             <strong className="text-foreground">Alcances Solo Lectura vs. Escritura y Borrado Suave:</strong> El conector
             se inicializa en <strong className="text-foreground">Modo Solo Lectura</strong> por seguridad. Si el Usuario
             decide desactivar manualmente Solo Lectura u otorgar permisos <code className="font-mono">mcp:write:*</code>{" "}
-            o <code className="font-mono">mcp:delete:soft</code>, asume total responsabilidad por las altas, ediciones o
-            envíos a papelera que el asistente ejecute en su nombre mediante tokens de confirmación temporal (TTL de{" "}
-            <span className="font-mono-tabular">120 s</span>).
+            o <code className="font-mono">mcp:delete:soft</code>, asume total responsabilidad por las altas, ediciones,
+            restauraciones o envíos a papelera que el asistente ejecute en su nombre mediante tokens de confirmación
+            temporal (TTL de <span className="font-mono-tabular">120 s</span>). La eliminación de cuentas y la purga
+            permanente de la Papelera nunca están expuestas a agentes externos.
           </li>
           <li>
             <strong className="text-foreground">Kill Switch y Papelera de Recuperación (30 días):</strong> Finance Pal
             provee un interruptor maestro en <em>Ajustes &gt; 10 · Conectores IA (MCP)</em> para suspender el servicio al
-            instante, y resguarda los registros marcados como eliminados por MCP durante{" "}
+            instante, y resguarda los registros marcados como eliminados por MCP —incluidas las carpetas de metas
+            (<code className="font-mono">goal_folders</code>)— durante{" "}
             <span className="font-mono-tabular text-foreground font-semibold">30 días</span> antes de su purga automática
             definitiva e irreversible.
           </li>

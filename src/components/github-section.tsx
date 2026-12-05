@@ -17,15 +17,15 @@ const SECURITY_LAYERS = [
     accentClass: "text-editorial-cobalt",
     title: "100% Local-First (SQLite & IndexedDB)",
     desc: "La base de datos reside físicamente en tu dispositivo. La aplicación opera de por vida sin conexión a internet ni dependencia de servidores externos.",
-    spec: "Latencia de lectura < 1 ms · Autonomía perpetua · 61 suites verificadas",
+    spec: "Latencia de lectura < 1 ms · Autonomía perpetua · 67 suites / 472 pruebas",
   },
   {
-    code: "CAPA 03 · MCP OAUTH 2.1, RECIBOS & RLS",
+    code: "CAPA 03 · MCP V2, RECIBOS & RLS",
     icon: ShieldCheck,
     accentClass: "text-editorial-amber",
-    title: "Conector IA MCP Seguro, Zero-Knowledge & Papelera 30d",
-    desc: "El conector MCP opera opcionalmente vía OAuth 2.1 + PKCE (S256) y 2FA aal2 en Solo Lectura por defecto, con Gateway RPCs cero-PII, aislamiento contra prompt injection, recibos ≤ 5 MB y Kill Switch.",
-    spec: "Migraciones MCP + receipts_hardening · Política pública SECURITY.md",
+    title: "MCP v2 Seguro, Zero-Knowledge & Papelera 30d",
+    desc: "MCP v2 opera opcionalmente vía OAuth 2.1 + PKCE con 12 scopes (incl. mcp:write:accounts), 31 herramientas y validación Zod 4 .strict(). Mantiene Gateway RPCs cero-PII, aislamiento contra prompt injection, recibos ≤ 5 MB y Kill Switch.",
+    spec: "0 vulnerabilidades en npm audit y Dependabot · 67 suites / 472 pruebas · SECURITY.md",
   },
 ];
 

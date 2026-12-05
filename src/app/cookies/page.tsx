@@ -22,8 +22,8 @@ export default function CookiesPage() {
     <LegalShell
       title="Política de Cookies y Almacenamiento Local"
       subtitle="Conoce con total claridad qué claves y tecnologías de almacenamiento (Cookies, localStorage, sessionStorage e IndexedDB) utiliza Finance Pal con fines estrictamente técnicos."
-      lastUpdated="16 de noviembre de 2026"
-      readTime="6 min"
+      lastUpdated="4 de diciembre de 2026"
+      readTime="7 min"
     >
       <section className="space-y-4">
         <h2 className="text-xl font-bold text-foreground flex items-center gap-2 font-display">
@@ -89,11 +89,11 @@ export default function CookiesPage() {
               </tr>
               <tr>
                 <td className="p-3 font-mono text-primary font-medium break-all">
-                  financepal_v2_2_0_announcement_dismissed
+                  financepal_v2_3_0_announcement_dismissed
                 </td>
                 <td className="p-3 font-mono text-xs">localStorage</td>
                 <td className="p-3">
-                  Oculta el banner superior de novedades de la edición v2.2.0 una vez descartado por el visitante.
+                  Oculta el banner superior de novedades de la edición v2.3.0 una vez descartado por el visitante.
                 </td>
                 <td className="p-3 font-mono-tabular text-xs">Hasta nuevo lanzamiento mayor</td>
               </tr>
@@ -147,8 +147,11 @@ export default function CookiesPage() {
             <strong className="text-foreground">Tokens de Sesión y Concesiones OAuth 2.1 + PKCE (S256):</strong> Cuando
             activas sincronización o apruebas un conector MCP, Supabase Auth conserva la sesión local y el servidor emite
             access tokens JWT de corta duración (<span className="font-mono-tabular text-foreground font-semibold">15 minutos</span>)
-            vinculados al recurso <code className="font-mono">/mcp</code> más refresh tokens rotativos custodiados por el
-            cliente IA autorizado (revocables en cualquier momento mediante Kill Switch).
+            vinculados al recurso <code className="font-mono">/mcp</code> más refresh tokens rotativos con un TTL de{" "}
+            <span className="font-mono-tabular text-foreground font-semibold">90 días</span>, una ventana de gracia atómica
+            de <span className="font-mono-tabular text-foreground font-semibold">120 s</span> y revocación completa ante
+            cualquier intento de reuso, custodiados por el cliente IA autorizado y revocables en cualquier momento mediante
+            Kill Switch.
           </li>
         </ul>
       </section>

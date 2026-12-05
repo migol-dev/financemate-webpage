@@ -11,29 +11,29 @@ import {
   Trash2,
   Filter,
   Command,
-  PieChart,
-  RefreshCw,
   Check,
   Lock,
   Plus,
   ChevronLeft,
   ChevronRight,
-  Power,
   Eye,
   KeyRound,
-  Utensils,
-  Home,
   Landmark,
   Wallet,
   Coins,
   CreditCard,
   Smartphone,
   RotateCcw,
+  FolderKanban,
+  Image as ImageIcon,
+  Link2,
+  AlertTriangle,
+  Bug,
+  Globe,
 } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
 import {
   APP_VERSION,
-  APP_SHORT_VERSION,
   APK_DOWNLOAD_URL,
   APK_SIZE_LABEL,
   APK_SHA256_SHORT,
@@ -52,134 +52,141 @@ interface ReleaseFeature {
   bullets: string[];
   metricLabel: string;
   metricValue: string;
-  previewType: "mcp" | "trash" | "smartfilter" | "cmdk" | "charts" | "update" | "security";
+  previewType: "mcp" | "goals" | "oauth" | "vulns" | "native" | "filter" | "security";
 }
 
 const RELEASE_FEATURES: ReleaseFeature[] = [
   {
     id: "mcp",
     icon: Bot,
-    shortTitle: "Conector MCP",
-    badge: `Universal AI ${APP_SHORT_VERSION}`,
-    title: "Conector Universal MCP (Claude, ChatGPT y Gemini)",
-    subtitle: "Servidor remoto Model Context Protocol (2025-11-25) sobre OAuth 2.1 + PKCE",
+    shortTitle: "MCP v2 · 31 Tools",
+    badge: `MCP v2 · ${APP_VERSION}`,
+    title: "MCP v2: 31 Herramientas, 5 Recursos y 12 Scopes",
+    subtitle: "Servidor remoto Model Context Protocol con OAuth 2.1 + PKCE y lectura de hasta 365 días",
     description:
-      "Conecta tu asistente de IA favorito de forma 100% opcional y bajo tu control en /oauth/consent. Inicia en modo Solo Lectura por defecto con verificación 2FA (aal2), 18 herramientas, 4 recursos y 3 prompts en español.",
+      "La edición v2.3.0 amplía el conector de 18 a 31 herramientas: 12 de lectura y 19 de escritura. Suma el recurso financepal://catalogs/reference, el alcance mcp:write:accounts y listado/restauración de papelera (list_trash, restore_trash_item), siempre bajo consentimiento explícito en /oauth/consent.",
     bullets: [
-      "Autenticación OAuth 2.1 + PKCE (S256) con descubrimiento automático RFC 8707/9728, Dynamic Client Registration (/oauth/register) y CIMD.",
-      "Selección granular de 11 permisos (6 mcp:read:*, 4 mcp:write:* y 1 opt-in mcp:delete:soft) con preservación de retorno tras iniciar sesión.",
-      "Protección estricta de lectura (máx. 90 días / 50 filas por consulta) mediante Gateway RPCs cero-PII en Supabase PostgreSQL 17.",
+      "12 herramientas de lectura y 19 de escritura (31 en total), 5 recursos y 3 prompts en español sobre OAuth 2.1 + PKCE (S256).",
+      "12 scopes OAuth 2.1, incluido mcp:write:accounts para crear y editar cuentas con datos bancarios de referencia; la eliminación de cuentas permanece bloqueada.",
+      "Ventana de movimiento ampliada a 365 días (máx. 50 filas por llamada) y nuevos list_trash / restore_trash_item para la papelera.",
+      "Fuera de alcance por diseño: comprobantes privados (receipt_url), correo/perfil, contraseñas, 2FA, sesiones, suscripciones push, purga definitiva y borrado de cuentas.",
     ],
-    metricLabel: "Capacidades MCP",
-    metricValue: "18 Tools · 4 Rec · 3 Prompts",
+    metricLabel: "Capacidades MCP v2",
+    metricValue: "31 Tools · 5 Rec · 3 Prompts",
     previewType: "mcp",
   },
   {
-    id: "trash",
-    icon: Trash2,
-    shortTitle: "Papelera 30d & Kill",
-    badge: "Gobernanza IA",
-    title: "Papelera de Recuperación (30 días) y Control de Conectores",
-    subtitle: "Ajustes > 10 · Conectores IA (MCP) con Kill Switch y borrado en 2 pasos",
+    id: "goals",
+    icon: FolderKanban,
+    shortTitle: "Metas + URL Segura",
+    badge: "Metas Enriquecidas",
+    title: "Descripción Buscable, 20 Niveles e Imágenes HTTPS Seguras",
+    subtitle: "description de hasta 2,000 caracteres, carpetas anidadas con anti-ciclos y url-safety.ts",
     description:
-      "Ninguna IA puede destruir registros de forma irreversible: cualquier eliminación solicita confirmación en 2 pasos (prepare_soft_delete con TTL de 120s + confirm_soft_delete) y envía el registro a la Papelera durante 30 días.",
+      "Las metas incorporan un campo description persistente y buscable de hasta 2,000 caracteres. Las carpetas admiten hasta 20 niveles de anidación con validación anti-ciclos, y las imágenes externas solo se aceptan por HTTPS tras validarse contra SSRF/XSS.",
     bullets: [
-      "Kill Switch global por usuario y límite estricto de hasta 5 concesiones activas simultáneas.",
-      "Visor en tiempo real de auditoría de invocaciones MCP (mcp_audit_log) para detectar anomalías al instante.",
-      "Restauración en un toque o purga definitiva tras 30 días respaldada por tarea diaria pg_cron (mcp-cleanup-expired-daily).",
+      "Campo description persistente de hasta 2,000 caracteres, integrado en la búsqueda global de metas.",
+      "Carpetas anidadas hasta 20 niveles con validación anti-ciclos y reordenamiento Drag & Drop.",
+      "Imágenes externas HTTPS verificadas por url-safety.ts, renderizadas con referrerPolicy=\"no-referrer\" y fallback vectorial.",
+      "Los destinos privados, loopback, protocolos no HTTPS y payloads XSS se bloquean antes de renderizar.",
     ],
-    metricLabel: "Ventana de resguardo",
-    metricValue: "30 Días · TTL 120s",
-    previewType: "trash",
+    metricLabel: "Endurecimiento de metas",
+    metricValue: "2,000 car · 20 Niveles",
+    previewType: "goals",
   },
   {
-    id: "smartfilter",
-    icon: Filter,
-    shortTitle: "Filtro Cuentas",
-    badge: "UX Movimientos",
-    title: "Filtrado Inteligente de Cuentas por Método de Pago",
-    subtitle: "Menos errores al registrar ingresos o gastos en /movimientos",
+    id: "oauth",
+    icon: KeyRound,
+    shortTitle: "OAuth · Zod 4",
+    badge: "Gobernanza OAuth",
+    title: "12 Scopes, Zod 4 Strict y Papelera de 30 Días",
+    subtitle: "Rotación de refresh tokens con gracia atómica de 120 s y TTL de 90 días",
     description:
-      "En Nuevo Movimiento y Editar Movimiento, el selector de cuenta filtra dinámicamente solo las cuentas compatibles con el método elegido (excluye efectivo cuando seleccionas Tarjeta o Transferencia, y viceversa).",
+      "La validación migra a Zod 4.6.7 con .strict() y límites explícitos en arrays OAuth (scopes, redirect_uris y recursos). La rotación de refresh tokens incorpora una ventana de gracia atómica de 120 s, TTL de 90 días y revocación completa ante reuso.",
     bullets: [
-      "Cuentas de efectivo se vinculan automáticamente al elegir pago en Efectivo.",
-      "Si existen múltiples cuentas bancarias compatibles, evita autoseleccionar por error y muestra la guía «Selecciona una...».",
-      "Compatible con QuickTransactionSheet y captura limpia de CLABE de 18 dígitos.",
+      "Zod 4.6.7 con .strict(): cualquier propiedad desconocida en el payload OAuth se rechaza de inmediato.",
+      "Límites explícitos en arrays de scopes, redirect_uris y resources para evitar solicitudes sobredimensionadas.",
+      "Refresh tokens con TTL de 90 días y gracia atómica de 120 s; el reuso detectado revoca toda la concesión.",
+      "Ciclo de papelera prepare_soft_delete → confirm_soft_delete → restore_trash_item, ahora con carpetas de metas (goal_folders).",
     ],
-    metricLabel: "Precisión de captura",
-    metricValue: "0 Cruces Erróneos",
-    previewType: "smartfilter",
+    metricLabel: "Ciclo seguro",
+    metricValue: "12 Scopes · Gracia 120 s",
+    previewType: "oauth",
   },
   {
-    id: "cmdk",
-    icon: Command,
-    shortTitle: "Cmd+K Refinado",
-    badge: "Navegación Rápida",
-    title: "Rediseño de Command Palette (Cmd+K / Ctrl+K)",
-    subtitle: "Encabezado limpio con cierre ESC, atajos legibles y 99 iconos SVG",
+    id: "vulns",
+    icon: ShieldCheck,
+    shortTitle: "0 Vulnerabilidades",
+    badge: "Auditoría Continua",
+    title: "De 30 Alertas Dependabot a 0 Vulnerabilidades",
+    subtitle: "npm audit limpio tras actualizar cross-spawn, undici, react-router, zod, vitest y tar",
     description:
-      "Refinamos la paleta de comandos para escritorio y PWA eliminando botones superpuestos y anillos de foco duplicados, optimizando el contraste de atajos rápidos en tema claro y oscuro.",
+      "La remediación por fases cerró las 30 alertas de Dependabot. El árbol de dependencias migró a React Router 7, Zod 4.6.7, Vitest 5 y tar 8, con parches de cross-spawn y undici, hasta alcanzar 0 vulnerabilidades en npm audit.",
     bullets: [
-      "Nuevo encabezado con botón de cierre integrado (ESC) y alineación uniforme del botón lateral Buscar...",
-      "Atajos de teclado (+, T, Alt+D) calibrados para alto contraste en Warm Alabaster y Obsidian Carbon.",
-      "Integrado con los 99 iconos vectoriales SVG adaptativos vía currentColor sin ningún emoji en UI V2.",
+      "Cierre de las 30 alertas de Dependabot y de npm audit con 0 vulnerabilidades conocidas.",
+      "Migración a Zod 4.6.7, React Router 7, Vitest 5 y tar 8, además de parches de cross-spawn y undici.",
+      "Límites explícitos y .strict() en OAuth como defensa adicional tras la actualización de dependencias.",
+      "Auditoría reproducible en CI y política pública SECURITY.md para reporte responsable.",
     ],
-    metricLabel: "Acceso por teclado",
-    metricValue: "Cmd+K · + / T / Alt+D",
-    previewType: "cmdk",
+    metricLabel: "Auditoría de dependencias",
+    metricValue: "0 Vulnerabilidades",
+    previewType: "vulns",
   },
   {
-    id: "charts",
-    icon: PieChart,
-    shortTitle: "DonutChart & 99 SVG",
-    badge: "Visualización Exacta",
-    title: "Gráficos DonutChart SVG y Catálogo Vectorial",
-    subtitle: "Porcentajes redondeados al 100.0% exacto y categorías sin emojis",
+    id: "native",
+    icon: Smartphone,
+    shortTitle: "Capacitor 9",
+    badge: "Nativo Android",
+    title: "Capacitor 9, Gradle 9.6.0 y Edge-to-Edge en SDK 37",
+    subtitle: "Android 8.0 (API 26) a Android 16 con targetSdk 37",
     description:
-      "Mantiene los gráficos SVG adaptativos con distribución exacta al 100.0% para cuentas y arqueo de efectivo por denominación, junto al sistema tipado de 99 iconos vectoriales SVG.",
+      "La base nativa sube a Capacitor 9, Gradle 9.6.0 y AGP 9.5.3. Con compileSdk y targetSdk 37 y minSdk 26, Finance Pal opera desde Android 8.0 hasta Android 16 con Edge-to-Edge. El versionCode nativo corregido es 20300.",
     bullets: [
-      "95 iconos Lucide + 4 glifos financieros exclusivos (Billete, Monedas, CLABE, Recibo) adaptativos por currentColor.",
-      "Suma exacta garantizada al 100.0% en todos los segmentos seleccionables de DonutChart.",
-      "Visibilidad completa de saldos positivos por cuenta desde móvil y Balance Anual de 4 columnas.",
-    ],
-    metricLabel: "Exactitud visual",
-    metricValue: "99 SVG · 100.0%",
-    previewType: "charts",
-  },
-  {
-    id: "update",
-    icon: RefreshCw,
-    shortTitle: "Auto-Update APK",
-    badge: `Nativo Android ${APP_SHORT_VERSION}`,
-    title: "Actualizador In-App contra GitHub Releases",
-    subtitle: "Detección exclusiva en Android con hosts HTTPS verificados",
-    description:
-      "Verifica nuevas ediciones directamente contra GitHub Releases solo en plataforma nativa Android, evitando avisos innecesarios en Web/PWA y respetando versiones pospuestas.",
-    bullets: [
-      "Comparación SemVer estricta, caché de 6h, validación de hosts confiables GitHub/CDN y digest SHA-256 verificable.",
-      "Compatible con ESM nativo Node.js 24 en rutas /api, comprobantes privados ≤ 5 MB (sb:receipts) y magic bytes.",
-      "Verificación manual disponible en cualquier instante desde Ajustes -> Seguridad y Sistema.",
+      "Capacitor 9, Gradle 9.6.0 y AGP 9.5.3 con compileSdk/targetSdk 37 y minSdk 26.",
+      "Edge-to-Edge en Android 15/16 y compatibilidad completa desde Android 8.0 (API 26).",
+      "versionCode nativo 20300 corregido para evitar avisos repetidos de actualización desde v2.2.0.",
+      `APK oficial financemate.apk de ${APK_SIZE_LABEL} con SHA-256 ${APK_SHA256_SHORT}.`,
     ],
     metricLabel: "Binario oficial",
-    metricValue: `${APK_SIZE_LABEL} · APK`,
-    previewType: "update",
+    metricValue: `${APK_SIZE_LABEL} · SDK 37`,
+    previewType: "native",
+  },
+  {
+    id: "filter",
+    icon: Filter,
+    shortTitle: "Filtro & Cmd+K",
+    badge: "UX Movimientos",
+    title: "Filtro Contextual de Cuentas y Command Palette Cmd+K",
+    subtitle: "Selector por método de pago y atajos ESC, +, T y Alt+D",
+    description:
+      "El registro de movimientos filtra dinámicamente solo las cuentas compatibles con el método elegido y evita autoselecciones erróneas. La Command Palette mantiene cierre ESC y atajos de alto contraste sobre el catálogo de 99 iconos SVG.",
+    bullets: [
+      "Efectivo muestra solo cajas; Tarjeta y Transferencia muestran únicamente cuentas bancarias compatibles.",
+      "Si hay varias cuentas válidas, el selector muestra «Selecciona una...» en lugar de autoseleccionar por error.",
+      "Command Palette con cierre ESC y atajos + (nuevo movimiento), T (traspaso) y Alt+D (deudas).",
+      "99 iconos SVG adaptativos vía currentColor, sin emojis en la interfaz V2.",
+    ],
+    metricLabel: "Precisión de captura",
+    metricValue: "Cmd+K · 0 Cruces",
+    previewType: "filter",
   },
   {
     id: "security",
-    icon: ShieldCheck,
-    shortTitle: "Seguridad & 61 Suites",
-    badge: "61 Suites Verificadas",
-    title: "WebCrypto AES-256, Anti-Prompt-Injection y 61 Suites",
-    subtitle: "Endurecimiento extremo en servidor MCP, SQLite/IDB y políticas RLS",
+    icon: Lock,
+    shortTitle: "AES-256 & 472 Tests",
+    badge: "Calidad Verificada",
+    title: "WebCrypto AES-256 y 472 Pruebas en 67 Suites",
+    subtitle: "Vitest 5.1.2 y ESLint 10 con cobertura E2E MCP, OAuth y storage",
     description:
-      "Combina el cifrado local AES-GCM de 256 bits con las salvaguardas específicas del servidor MCP: tokens de 15 min, rotación de refresh tokens con detección de reuso y aislamiento <untrusted_user_note>.",
+      "La suite de calidad cierra con 67 suites y 472 pruebas automatizadas PASS en Vitest 5.1.2, además de ESLint 10 sin errores ni warnings. El cifrado local WebCrypto AES-GCM de 256 bits se mantiene con PBKDF2 y aislamiento anti-prompt-injection.",
     bullets: [
-      "Sanitización de campos de usuario contra prompt injection indirecto y limitación de tasa por usuario/IP.",
-      "Políticas RLS estrictas con deleted_at IS NULL, RPC hotfix de borrado suave y validación Zod en cada herramienta.",
-      "61 archivos de prueba automatizados cubriendo E2E MCP, OAuth 2.1, storage de recibos y no-emoji guard.",
+      "Cifrado local WebCrypto AES-GCM 256-bit con derivación PBKDF2 (100,000 iteraciones).",
+      "67 suites y 472 pruebas automatizadas PASS en Vitest 5.1.2; ESLint 10 limpio.",
+      "Aislamiento <untrusted_user_note>, sanitización anti-prompt-injection y validación Zod en cada herramienta.",
+      "Política pública SECURITY.md y comprobantes privados validados por magic bytes (≤ 5 MB).",
     ],
     metricLabel: "Cobertura QA",
-    metricValue: "61 Suites · AES-256",
+    metricValue: "67 Suites · 472 Tests",
     previewType: "security",
   },
 ];
@@ -190,25 +197,98 @@ const ACCOUNT_OPTIONS = [
   { id: "nu", label: "Cuenta Digital Nu ($49,700)", kind: "bank" as const },
 ] as const;
 
-const CHART_SLICES_BY_MODE = {
-  accounts: [
-    { id: "bbva", label: "Banco Principal", pct: 54.5, value: "$67,900", stroke: "#34D399" },
-    { id: "cetes", label: "Reserva Digital", pct: 32.0, value: "$39,870", stroke: "#60A5FA" },
-    { id: "cash", label: "Efectivo Bóveda", pct: 13.5, value: "$16,820", stroke: "#F59E0B" },
-  ],
-  cash: [
-    { id: "b500", label: "Billetes $500", pct: 60.0, value: "$10,000", stroke: "#34D399" },
-    { id: "b200", label: "Billetes $200", pct: 28.5, value: "$4,800", stroke: "#F59E0B" },
-    { id: "coins", label: "Monedas / Cambio", pct: 11.5, value: "$2,020", stroke: "#E07A5F" },
-  ],
-} as const;
-
 const CMD_ITEMS = [
   { key: "+", label: "Nuevo movimiento", section: "Acción", icon: Plus },
   { key: "T", label: "Traspaso entre cuentas", section: "Acción", icon: Coins },
   { key: "Alt+D", label: "Ir a Deudas", section: "Navegar", icon: Wallet },
   { key: "MCP", label: "Ajustes > Conectores IA", section: "Ajustes", icon: Bot },
 ] as const;
+
+const VULN_PHASES = [
+  {
+    label: "Diagnóstico",
+    open: 30,
+    title: "30 alertas de Dependabot",
+    detail: "cross-spawn · undici · react-router · zod · vitest · tar",
+  },
+  {
+    label: "Actualización",
+    open: 12,
+    title: "Upgrade del árbol de dependencias",
+    detail: "react-router 7 · zod 4.6.7 · vitest 5 · tar 8 · undici y cross-spawn parcheados",
+  },
+  {
+    label: "Migración",
+    open: 4,
+    title: "Breaking changes resueltos",
+    detail: "Zod 4 .strict(), límites explícitos en arrays OAuth y APIs de React Router 7",
+  },
+  {
+    label: "Verificación",
+    open: 0,
+    title: "npm audit limpio",
+    detail: "0 vulnerabilidades · 67 suites / 472 pruebas PASS · ESLint 10",
+  },
+] as const;
+
+type UrlCheck =
+  | { ok: true; title: string; detail: string }
+  | { ok: false; title: string; detail: string };
+
+function evaluateImageUrl(raw: string): UrlCheck {
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    return { ok: false, title: "Sin URL", detail: "Introduce una URL externa para validarla." };
+  }
+  if (/[<>"'`]|javascript:\s*/i.test(trimmed)) {
+    return {
+      ok: false,
+      title: "Bloqueada · XSS",
+      detail: "La URL contiene caracteres o esquemas no permitidos.",
+    };
+  }
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    return {
+      ok: false,
+      title: "Bloqueada · formato inválido",
+      detail: "No es una URL absoluta válida.",
+    };
+  }
+  if (parsed.protocol !== "https:") {
+    return {
+      ok: false,
+      title: "Bloqueada · HTTPS requerido",
+      detail: "url-safety.ts solo acepta el protocolo HTTPS.",
+    };
+  }
+  const host = parsed.hostname.toLowerCase();
+  const privateHost =
+    host === "localhost" ||
+    host.endsWith(".localhost") ||
+    host === "0.0.0.0" ||
+    host === "::1" ||
+    host === "[::1]" ||
+    /^127\./.test(host) ||
+    /^10\./.test(host) ||
+    /^192\.168\./.test(host) ||
+    /^169\.254\./.test(host) ||
+    /^172\.(1[6-9]|2\d|3[01])\./.test(host);
+  if (privateHost) {
+    return {
+      ok: false,
+      title: "Bloqueada · SSRF",
+      detail: "El destino apunta a loopback o a una red privada.",
+    };
+  }
+  return {
+    ok: true,
+    title: "URL HTTPS válida",
+    detail: 'Se renderiza con referrerPolicy="no-referrer" y fallback vectorial.',
+  };
+}
 
 export interface ReleaseModalProps {
   open: boolean;
@@ -218,34 +298,40 @@ export interface ReleaseModalProps {
 export function ReleaseModal({ open, onOpenChange }: ReleaseModalProps) {
   const [activeTab, setActiveTab] = useState<string>("mcp");
 
-  // 1. MCP Consent state
+  // 1. MCP v2 consent state
   const [readOnlyMcp, setReadOnlyMcp] = useState(true);
-  const [softDeleteOptIn, setSoftDeleteOptIn] = useState(false);
 
-  // 2. Papelera 30d & Kill Switch state
-  const [killSwitchActive, setKillSwitchActive] = useState(true);
+  // 2. Enriched goals + URL safety state
+  const [goalDescription, setGoalDescription] = useState(
+    "Fondo para cubrir 6 meses de gastos fijos y emergencias médicas."
+  );
+  const [goalImageUrl, setGoalImageUrl] = useState(
+    "https://cdn.financepal.app/goals/fondo-emergencia.webp"
+  );
+
+  // 3. OAuth, Zod 4 & trash state
+  const [unknownOAuthField, setUnknownOAuthField] = useState(false);
+  const [refreshStage, setRefreshStage] = useState<"rotated" | "grace" | "reused">("rotated");
+  const [trashEntity, setTrashEntity] = useState<"transaction" | "goal_folder">("goal_folder");
   const [softDeleteStep, setSoftDeleteStep] = useState<"idle" | "prepared" | "trashed">("idle");
 
-  // 3. Smart Account Filter state
+  // 4. Vulnerability remediation state
+  const [vulnPhase, setVulnPhase] = useState(0);
+
+  // 5. Native Android state
+  const [platformMode, setPlatformMode] = useState<"android" | "web">("android");
+  const [updateCheckStatus, setUpdateCheckStatus] = useState<"ready" | "dismissed">("ready");
+
+  // 6. Smart account filter + Command Palette state
   const [payMethodFilter, setPayMethodFilter] = useState<"Efectivo" | "Tarjeta" | "Transferencia">(
     "Tarjeta"
   );
   const [selectedAccountId, setSelectedAccountId] = useState<string>("");
-
-  // 4. Command Palette state
   const [cmdQuery, setCmdQuery] = useState("");
   const [cmdSelected, setCmdSelected] = useState<string>("+");
 
-  // 5. DonutChart SVG state
-  const [chartMode, setChartMode] = useState<"accounts" | "cash">("accounts");
-  const [activeSliceIdx, setActiveSliceIdx] = useState(0);
-
-  // 6. Auto-Update state
-  const [platformMode, setPlatformMode] = useState<"android" | "web">("android");
-  const [updateCheckStatus, setUpdateCheckStatus] = useState<"ready" | "dismissed">("ready");
-
   // 7. Security live WebCrypto AES-GCM state
-  const [cryptoPlaintext, setCryptoPlaintext] = useState(`FinancePal v${APP_VERSION} MCP`);
+  const [cryptoPlaintext, setCryptoPlaintext] = useState(`FinancePal v${APP_VERSION} MCP v2`);
   const [cryptoOutput, setCryptoOutput] = useState<string | null>(null);
   const [isEncrypting, setIsEncrypting] = useState(false);
 
@@ -305,7 +391,7 @@ export function ReleaseModal({ open, onOpenChange }: ReleaseModalProps) {
     setIsEncrypting(true);
     try {
       const enc = new TextEncoder();
-      const rawKey = enc.encode("financepal_v2_2_local_key_pbkdf2_derivation");
+      const rawKey = enc.encode("financepal_v2_3_local_key_pbkdf2_derivation");
       const keyHash = await window.crypto.subtle.digest("SHA-256", rawKey);
       const key = await window.crypto.subtle.importKey(
         "raw",
@@ -343,8 +429,10 @@ export function ReleaseModal({ open, onOpenChange }: ReleaseModalProps) {
     `${item.label} ${item.section}`.toLowerCase().includes(cmdQuery.toLowerCase())
   );
 
-  const chartSlices = CHART_SLICES_BY_MODE[chartMode];
-  const currentSlice = chartSlices[activeSliceIdx] ?? chartSlices[0];
+  const urlCheck = evaluateImageUrl(goalImageUrl);
+  const zodValid = !unknownOAuthField;
+  const currentVulnPhase = VULN_PHASES[vulnPhase] ?? VULN_PHASES[0];
+  const closedPct = Math.round(((30 - currentVulnPhase.open) / 30) * 100);
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -363,8 +451,8 @@ export function ReleaseModal({ open, onOpenChange }: ReleaseModalProps) {
                 <span className="italic font-semibold text-primary">Finance Pal</span> v{APP_VERSION}
               </Dialog.Title>
               <Dialog.Description className="text-muted-foreground text-xs sm:text-sm mt-1 max-w-xl font-sans">
-                Conector Universal MCP para Claude, ChatGPT y Gemini sobre OAuth 2.1 + PKCE,
-                Papelera de 30 días, filtrado inteligente de cuentas y Command Palette Cmd+K.
+                MCP v2 con 31 herramientas y 5 recursos, metas enriquecidas con imagen HTTPS segura,
+                Zod 4 strict, 0 vulnerabilidades y Capacitor 9 (Android 8.0–16).
               </Dialog.Description>
             </div>
 
@@ -504,7 +592,7 @@ export function ReleaseModal({ open, onOpenChange }: ReleaseModalProps) {
                   </span>
                 </div>
 
-                {/* 1. MCP OAuth 2.1 Consent Live Stage */}
+                {/* 1. MCP v2 Consent Live Stage */}
                 {selectedFeature.previewType === "mcp" && (
                   <div className="space-y-2.5 text-xs font-mono">
                     <div className="p-3 rounded-xl bg-[#0C0C0B] border border-white/10 space-y-2">
@@ -515,22 +603,18 @@ export function ReleaseModal({ open, onOpenChange }: ReleaseModalProps) {
                           ) : (
                             <Lock className="w-3.5 h-3.5 text-[#E07A5F]" strokeWidth={1.75} />
                           )}
-                          <span>Modo Solo Lectura</span>
+                          <span>MCP v2 Consent</span>
                         </span>
                         <button
                           type="button"
-                          onClick={() => {
-                            const next = !readOnlyMcp;
-                            setReadOnlyMcp(next);
-                            if (next) setSoftDeleteOptIn(false);
-                          }}
+                          onClick={() => setReadOnlyMcp((prev) => !prev)}
                           className={`px-2 py-0.5 rounded-md border text-[10px] font-bold cursor-pointer ${
                             readOnlyMcp
                               ? "bg-[#34D399]/15 border-[#34D399]/40 text-[#34D399]"
                               : "bg-[#E07A5F]/15 border-[#E07A5F]/40 text-[#E07A5F]"
                           }`}
                         >
-                          {readOnlyMcp ? "ACTIVO" : "ESCRITURA"}
+                          {readOnlyMcp ? "12 TOOLS LECTURA" : "31 TOOLS TOTAL"}
                         </button>
                       </div>
 
@@ -544,64 +628,227 @@ export function ReleaseModal({ open, onOpenChange }: ReleaseModalProps) {
                     </div>
 
                     <div className="p-2.5 rounded-xl bg-[#0C0C0B] border border-white/10 space-y-1.5 text-[10px]">
-                      <div className="flex justify-between text-[#B0ADA7]">
-                        <span>Scopes concedidos:</span>
+                      <div className="flex justify-between gap-2 text-[#B0ADA7]">
+                        <span>Herramientas:</span>
                         <span className="text-[#EDEDED] tabular-nums">
-                          {readOnlyMcp
-                            ? "6 mcp:read:*"
-                            : softDeleteOptIn
-                            ? "11 scopes (incl. delete:soft)"
-                            : "10 scopes (read + write)"}
+                          {readOnlyMcp ? "12 read" : "31 total (12 read + 19 write)"}
                         </span>
                       </div>
-                      <button
-                        type="button"
-                        disabled={readOnlyMcp}
-                        onClick={() => setSoftDeleteOptIn((p) => !p)}
-                        className={`w-full py-1 px-2 rounded-lg border text-left transition-colors ${
-                          readOnlyMcp
-                            ? "bg-[#1C1C1A]/50 border-white/5 text-[#B0ADA7]/50 cursor-not-allowed"
-                            : softDeleteOptIn
-                            ? "bg-[#E07A5F]/15 border-[#E07A5F]/40 text-[#E07A5F] cursor-pointer"
-                            : "bg-[#1C1C1A] border-white/10 text-[#B0ADA7] cursor-pointer"
-                        }`}
-                      >
-                        mcp:delete:soft ({softDeleteOptIn ? "Opt-in activo" : "Opcional desactivado"})
-                      </button>
+                      <div className="flex justify-between gap-2 text-[#B0ADA7]">
+                        <span>Scopes:</span>
+                        <span className="text-[#EDEDED] tabular-nums">
+                          {readOnlyMcp ? "6 de 12 · mcp:read:*" : "12 (incl. mcp:write:accounts)"}
+                        </span>
+                      </div>
+                      <div className="flex justify-between gap-2 text-[#B0ADA7]">
+                        <span>Recursos:</span>
+                        <span className="text-[#34D399]">5 · catalogs/reference</span>
+                      </div>
+                      <div className="pt-1.5 border-t border-white/10 text-[9px] text-[#B0ADA7] leading-relaxed">
+                        {readOnlyMcp
+                          ? "restore_trash_item habilitable al salir de Solo Lectura."
+                          : "Incluye list_trash y restore_trash_item; el borrado de cuentas sigue bloqueado."}
+                      </div>
+                    </div>
+
+                    <div className="p-2 rounded-lg bg-[#0C0C0B] border border-white/10 text-[9px] text-[#B0ADA7] leading-relaxed">
+                      <span className="text-[#E07A5F]">Fuera de alcance:</span> recibos, perfil, 2FA,
+                      sesiones y borrado de cuentas.
                     </div>
                   </div>
                 )}
 
-                {/* 2. Trash 30d + Kill Switch Stage */}
-                {selectedFeature.previewType === "trash" && (
+                {/* 2. Enriched Goals + URL Safety Stage */}
+                {selectedFeature.previewType === "goals" && (
                   <div className="space-y-2.5 text-xs font-mono">
-                    <div className="p-3 rounded-xl bg-[#0C0C0B] border border-white/10 flex items-center justify-between gap-2">
-                      <div>
-                        <span className="text-[11px] font-semibold text-[#EDEDED] block">
-                          Kill Switch Global MCP
+                    <div className="p-3 rounded-xl bg-[#0C0C0B] border border-white/10 space-y-2">
+                      <div className="flex items-center justify-between text-[10px]">
+                        <span className="inline-flex items-center gap-1.5 text-[#EDEDED] font-semibold">
+                          <FolderKanban className="w-3.5 h-3.5 text-[#34D399]" strokeWidth={1.75} />
+                          Meta enriquecida
                         </span>
-                        <span className="text-[10px] text-[#B0ADA7] tabular-nums">
-                          2 / 5 concesiones activas
+                        <span className="text-[#B0ADA7] tabular-nums">
+                          {goalDescription.length} / 2,000
                         </span>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => setKillSwitchActive((p) => !p)}
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[10px] font-bold cursor-pointer ${
-                          killSwitchActive
-                            ? "bg-[#34D399]/15 border-[#34D399]/40 text-[#34D399]"
-                            : "bg-[#E07A5F]/15 border-[#E07A5F]/40 text-[#E07A5F]"
-                        }`}
-                      >
-                        <Power className="w-3 h-3" strokeWidth={1.75} />
-                        <span>{killSwitchActive ? "Activo" : "Bloqueado"}</span>
-                      </button>
+                      <textarea
+                        value={goalDescription}
+                        onChange={(e) => setGoalDescription(e.target.value)}
+                        maxLength={2000}
+                        rows={2}
+                        aria-label="Descripción de la meta"
+                        className="w-full resize-none px-2.5 py-1.5 rounded-lg bg-[#141413] border border-white/15 text-[#EDEDED] text-[11px] font-sans leading-relaxed focus:outline-none focus:border-[#34D399]"
+                      />
+                      <div className="flex items-center gap-1 text-[9px]">
+                        <span className="px-1.5 py-0.5 rounded bg-[#1C1C1A] border border-white/10 text-[#34D399]">
+                          Carpetas · 20 niveles
+                        </span>
+                        <span className="px-1.5 py-0.5 rounded bg-[#1C1C1A] border border-white/10 text-[#60A5FA]">
+                          Anti-ciclos OK
+                        </span>
+                      </div>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-[#0C0C0B] border border-white/10 space-y-2 text-[10px]">
-                      <div className="flex justify-between">
-                        <span className="text-[#EDEDED]">Café de especialidad (-$45)</span>
-                        <span className="text-[#F59E0B] tabular-nums">
+                    <div className="p-3 rounded-xl bg-[#0C0C0B] border border-white/10 space-y-2">
+                      <div className="flex items-center gap-1.5 text-[10px] text-[#EDEDED] font-semibold">
+                        <ImageIcon className="w-3.5 h-3.5 text-[#F59E0B]" strokeWidth={1.75} />
+                        url-safety.ts · Imagen externa
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <Link2 className="w-3 h-3 text-[#B0ADA7] shrink-0" strokeWidth={1.75} />
+                        <input
+                          type="text"
+                          value={goalImageUrl}
+                          onChange={(e) => setGoalImageUrl(e.target.value)}
+                          aria-label="URL de imagen externa"
+                          className="flex-1 min-w-0 px-2 py-1 rounded-lg bg-[#141413] border border-white/15 text-[#EDEDED] text-[10px] focus:outline-none focus:border-[#34D399]"
+                        />
+                      </div>
+                      <div className="grid grid-cols-3 gap-1">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setGoalImageUrl("https://cdn.financepal.app/goals/fondo-emergencia.webp")
+                          }
+                          className="px-1 py-1 rounded bg-[#1C1C1A] border border-white/10 text-[9px] text-[#34D399] hover:border-[#34D399]/40 cursor-pointer"
+                        >
+                          HTTPS válida
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setGoalImageUrl("https://127.0.0.1:8787/internal.png")}
+                          className="px-1 py-1 rounded bg-[#1C1C1A] border border-white/10 text-[9px] text-[#F59E0B] hover:border-[#F59E0B]/40 cursor-pointer"
+                        >
+                          SSRF local
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setGoalImageUrl("javascript:alert(1)")}
+                          className="px-1 py-1 rounded bg-[#1C1C1A] border border-white/10 text-[9px] text-[#E07A5F] hover:border-[#E07A5F]/40 cursor-pointer"
+                        >
+                          XSS
+                        </button>
+                      </div>
+                      <div
+                        className={`p-2 rounded-lg border text-[9px] leading-relaxed ${
+                          urlCheck.ok
+                            ? "bg-[#34D399]/10 border-[#34D399]/40 text-[#34D399]"
+                            : "bg-[#E07A5F]/10 border-[#E07A5F]/40 text-[#E07A5F]"
+                        }`}
+                      >
+                        <span className="inline-flex items-center gap-1 font-bold">
+                          {urlCheck.ok ? (
+                            <ShieldCheck className="w-3 h-3" strokeWidth={2} />
+                          ) : (
+                            <AlertTriangle className="w-3 h-3" strokeWidth={2} />
+                          )}
+                          {urlCheck.title}
+                        </span>
+                        <span className="block text-[#B0ADA7] mt-0.5">{urlCheck.detail}</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* 3. OAuth, Zod 4 & Trash Stage */}
+                {selectedFeature.previewType === "oauth" && (
+                  <div className="space-y-2 text-xs font-mono">
+                    <div className="p-2.5 rounded-xl bg-[#0C0C0B] border border-white/10 space-y-1.5">
+                      <div className="flex items-center justify-between gap-2 text-[10px]">
+                        <span className="text-[#EDEDED] font-semibold">Zod 4.6.7 · .strict()</span>
+                        <button
+                          type="button"
+                          onClick={() => setUnknownOAuthField((prev) => !prev)}
+                          className={`px-1.5 py-0.5 rounded border text-[9px] cursor-pointer ${
+                            unknownOAuthField
+                              ? "bg-[#E07A5F]/15 border-[#E07A5F]/40 text-[#E07A5F]"
+                              : "bg-[#1C1C1A] border-white/10 text-[#B0ADA7]"
+                          }`}
+                        >
+                          {unknownOAuthField ? "Campo desconocido" : "Payload limpio"}
+                        </button>
+                      </div>
+                      <pre className="text-[9px] leading-relaxed text-[#B0ADA7] bg-[#141413] p-2 rounded-lg border border-white/10 overflow-x-auto">
+{`{
+  "scopes": ["mcp:read:overview", "mcp:write:accounts"],
+  "redirect_uris": ["https://claude.ai/cb"]${unknownOAuthField ? ',\n  "client_secret_legacy": "..."' : ""}
+}`}
+                      </pre>
+                      <div
+                        className={`text-[9px] font-bold ${
+                          zodValid ? "text-[#34D399]" : "text-[#E07A5F]"
+                        }`}
+                      >
+                        {zodValid
+                          ? "PASS · 12 scopes dentro de límite"
+                          : "FAIL · Unrecognized key: client_secret_legacy"}
+                      </div>
+                    </div>
+
+                    <div className="p-2.5 rounded-xl bg-[#0C0C0B] border border-white/10 space-y-1.5">
+                      <div className="flex items-center justify-between text-[10px]">
+                        <span className="text-[#EDEDED] font-semibold">Refresh token</span>
+                        <span className="text-[#F59E0B]">TTL 90d · gracia 120s</span>
+                      </div>
+                      <div className="flex gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => setRefreshStage("rotated")}
+                          className="flex-1 py-1 rounded-lg bg-[#1C1C1A] border border-white/10 text-[9px] text-[#34D399] hover:border-[#34D399]/40 cursor-pointer"
+                        >
+                          Rotar
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setRefreshStage("reused")}
+                          className="flex-1 py-1 rounded-lg bg-[#1C1C1A] border border-white/10 text-[#E07A5F] text-[9px] hover:border-[#E07A5F]/40 cursor-pointer"
+                        >
+                          Simular reuso
+                        </button>
+                      </div>
+                      <p className="text-[9px] text-[#B0ADA7] leading-relaxed">
+                        {refreshStage === "reused"
+                          ? "Reuso detectado: revocación completa de la concesión."
+                          : "Token rotado: ventana atómica de gracia de 120 s activa."}
+                      </p>
+                    </div>
+
+                    <div className="p-2.5 rounded-xl bg-[#0C0C0B] border border-white/10 space-y-1.5">
+                      <div className="flex items-center justify-between gap-1 text-[10px]">
+                        <span className="inline-flex items-center gap-1 text-[#EDEDED] font-semibold">
+                          <Trash2 className="w-3 h-3 text-[#F59E0B]" strokeWidth={1.75} />
+                          Papelera 30d
+                        </span>
+                        <div className="flex gap-1">
+                          <button
+                            type="button"
+                            onClick={() => setTrashEntity("transaction")}
+                            className={`px-1.5 py-0.5 rounded border text-[8px] cursor-pointer ${
+                              trashEntity === "transaction"
+                                ? "bg-[#1C1C1A] border-[#34D399]/40 text-[#34D399]"
+                                : "bg-[#141413] border-white/10 text-[#B0ADA7]"
+                            }`}
+                          >
+                            Movimiento
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setTrashEntity("goal_folder")}
+                            className={`px-1.5 py-0.5 rounded border text-[8px] cursor-pointer ${
+                              trashEntity === "goal_folder"
+                                ? "bg-[#1C1C1A] border-[#60A5FA]/40 text-[#60A5FA]"
+                                : "bg-[#141413] border-white/10 text-[#B0ADA7]"
+                            }`}
+                          >
+                            goal_folders
+                          </button>
+                        </div>
+                      </div>
+                      <div className="flex justify-between text-[9px]">
+                        <span className="text-[#EDEDED]">
+                          {trashEntity === "goal_folder" ? "Carpeta Reserva & Liquidez" : "Café (-$45)"}
+                        </span>
+                        <span className="text-[#F59E0B]">
                           {softDeleteStep === "idle"
                             ? "Activo"
                             : softDeleteStep === "prepared"
@@ -609,43 +856,201 @@ export function ReleaseModal({ open, onOpenChange }: ReleaseModalProps) {
                             : "En papelera (30d)"}
                         </span>
                       </div>
-                      <div className="flex gap-1.5">
-                        {softDeleteStep === "idle" && (
-                          <button
-                            type="button"
-                            onClick={() => setSoftDeleteStep("prepared")}
-                            className="flex-1 py-1.5 px-2 rounded-lg bg-[#1C1C1A] border border-white/10 text-[#EDEDED] hover:border-[#F59E0B]/50 cursor-pointer"
-                          >
-                            1. prepare_soft_delete
-                          </button>
-                        )}
-                        {softDeleteStep === "prepared" && (
-                          <button
-                            type="button"
-                            onClick={() => setSoftDeleteStep("trashed")}
-                            className="flex-1 py-1.5 px-2 rounded-lg bg-[#E07A5F] text-[#0C0C0B] font-bold cursor-pointer"
-                          >
-                            2. confirm_soft_delete
-                          </button>
-                        )}
-                        {softDeleteStep === "trashed" && (
-                          <button
-                            type="button"
-                            onClick={() => setSoftDeleteStep("idle")}
-                            className="flex-1 py-1.5 px-2 rounded-lg bg-[#34D399] text-[#0C0C0B] font-bold inline-flex items-center justify-center gap-1 cursor-pointer"
-                          >
-                            <RotateCcw className="w-3 h-3" strokeWidth={2} />
-                            <span>Restaurar de Papelera</span>
-                          </button>
-                        )}
-                      </div>
+                      {softDeleteStep === "idle" && (
+                        <button
+                          type="button"
+                          onClick={() => setSoftDeleteStep("prepared")}
+                          className="w-full py-1 rounded-lg bg-[#1C1C1A] border border-white/10 text-[9px] text-[#EDEDED] hover:border-[#F59E0B]/50 cursor-pointer"
+                        >
+                          1. prepare_soft_delete
+                        </button>
+                      )}
+                      {softDeleteStep === "prepared" && (
+                        <button
+                          type="button"
+                          onClick={() => setSoftDeleteStep("trashed")}
+                          className="w-full py-1 rounded-lg bg-[#E07A5F] text-[#0C0C0B] font-bold text-[9px] cursor-pointer"
+                        >
+                          2. confirm_soft_delete
+                        </button>
+                      )}
+                      {softDeleteStep === "trashed" && (
+                        <button
+                          type="button"
+                          onClick={() => setSoftDeleteStep("idle")}
+                          className="w-full py-1 rounded-lg bg-[#34D399] text-[#0C0C0B] font-bold text-[9px] inline-flex items-center justify-center gap-1 cursor-pointer"
+                        >
+                          <RotateCcw className="w-3 h-3" strokeWidth={2} />
+                          restore_trash_item
+                        </button>
+                      )}
                     </div>
                   </div>
                 )}
 
-                {/* 3. Smart Account Filter Stage */}
-                {selectedFeature.previewType === "smartfilter" && (
+                {/* 4. Zero Vulnerabilities Stage */}
+                {selectedFeature.previewType === "vulns" && (
                   <div className="space-y-2.5 text-xs font-mono">
+                    <div className="grid grid-cols-4 gap-1">
+                      {VULN_PHASES.map((phase, idx) => (
+                        <button
+                          key={phase.label}
+                          type="button"
+                          onClick={() => setVulnPhase(idx)}
+                          className={`py-1 rounded-lg border text-[8px] cursor-pointer ${
+                            vulnPhase === idx
+                              ? "bg-[#1C1C1A] border-[#34D399]/50 text-[#34D399] font-bold"
+                              : "bg-[#0C0C0B] border-white/10 text-[#B0ADA7]"
+                          }`}
+                        >
+                          {phase.label}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="p-3 rounded-xl bg-[#0C0C0B] border border-white/10 space-y-2">
+                      <div className="flex items-end justify-between gap-2">
+                        <div>
+                          <span className="text-[9px] text-[#B0ADA7] block uppercase">Alertas abiertas</span>
+                          <span
+                            className={`text-2xl font-bold tabular-nums ${
+                              currentVulnPhase.open === 0 ? "text-[#34D399]" : "text-[#F59E0B]"
+                            }`}
+                          >
+                            {currentVulnPhase.open}
+                          </span>
+                        </div>
+                        <span className="inline-flex items-center gap-1 text-[10px] text-[#34D399]">
+                          <ShieldCheck className="w-3.5 h-3.5" strokeWidth={1.75} />
+                          npm audit
+                        </span>
+                      </div>
+                      <div className="h-1.5 rounded-full bg-[#1C1C1A] overflow-hidden">
+                        <div
+                          className="h-full bg-[#34D399] rounded-full transition-all duration-300"
+                          style={{ width: `${closedPct}%` }}
+                        />
+                      </div>
+                      <div className="text-[10px] text-[#EDEDED] font-semibold">
+                        {currentVulnPhase.title}
+                      </div>
+                      <p className="text-[9px] text-[#B0ADA7] leading-relaxed">
+                        {currentVulnPhase.detail}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center justify-between text-[9px] px-1">
+                      <span className="inline-flex items-center gap-1 text-[#B0ADA7]">
+                        <Bug className="w-3 h-3 text-[#E07A5F]" strokeWidth={1.75} />
+                        30 alertas Dependabot
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setVulnPhase((prev) => (prev + 1) % VULN_PHASES.length)
+                        }
+                        className="text-[#34D399] hover:underline cursor-pointer"
+                      >
+                        {vulnPhase === VULN_PHASES.length - 1 ? "Reiniciar ↗" : "Avanzar fase →"}
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* 5. Capacitor 9 / SDK 37 Stage */}
+                {selectedFeature.previewType === "native" && (
+                  <div className="space-y-2.5 text-xs font-mono">
+                    <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#0C0C0B] border border-white/10 text-[11px]">
+                      <button
+                        type="button"
+                        onClick={() => setPlatformMode("android")}
+                        className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg transition-colors cursor-pointer ${
+                          platformMode === "android"
+                            ? "bg-[#1C1C1A] text-[#34D399] font-semibold border border-white/10"
+                            : "text-[#B0ADA7] hover:text-[#EDEDED]"
+                        }`}
+                      >
+                        <Smartphone className="w-3 h-3" strokeWidth={1.75} />
+                        <span>Android APK</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPlatformMode("web")}
+                        className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg transition-colors cursor-pointer ${
+                          platformMode === "web"
+                            ? "bg-[#1C1C1A] text-[#EDEDED] font-semibold border border-white/10"
+                            : "text-[#B0ADA7] hover:text-[#EDEDED]"
+                        }`}
+                      >
+                        <Globe className="w-3 h-3" strokeWidth={1.75} />
+                        <span>Web / PWA</span>
+                      </button>
+                    </div>
+
+                    {platformMode === "android" ? (
+                      <div className="p-3 rounded-xl bg-[#0C0C0B] border border-white/10 space-y-2">
+                        <div className="flex items-center justify-between text-[11px]">
+                          <span className="text-[#34D399] font-semibold">
+                            Nueva versión v{APP_VERSION}
+                          </span>
+                          <span className="text-[#B0ADA7] tabular-nums">{APK_SIZE_LABEL}</span>
+                        </div>
+                        <div className="grid grid-cols-2 gap-1 text-[9px]">
+                          <span className="px-1.5 py-1 rounded bg-[#1C1C1A] border border-white/10 text-[#B0ADA7]">
+                            versionCode{" "}
+                            <strong className="text-[#EDEDED]">20300</strong>
+                          </span>
+                          <span className="px-1.5 py-1 rounded bg-[#1C1C1A] border border-white/10 text-[#B0ADA7]">
+                            targetSdk{" "}
+                            <strong className="text-[#EDEDED]">37</strong>
+                          </span>
+                          <span className="px-1.5 py-1 rounded bg-[#1C1C1A] border border-white/10 text-[#B0ADA7]">
+                            Gradle <strong className="text-[#EDEDED]">9.6.0</strong>
+                          </span>
+                          <span className="px-1.5 py-1 rounded bg-[#1C1C1A] border border-white/10 text-[#B0ADA7]">
+                            AGP <strong className="text-[#EDEDED]">9.5.3</strong>
+                          </span>
+                        </div>
+                        <p className="text-[10px] font-sans text-[#B0ADA7] leading-relaxed">
+                          Edge-to-Edge Android 15/16 · minSdk 26. Host verificado{" "}
+                          <code className="text-[#EDEDED]">github.com</code>. SHA-256:{" "}
+                          <span className="tabular-nums text-[#EDEDED]">{APK_SHA256_SHORT}</span>
+                        </p>
+                        <div className="flex items-center gap-2 pt-1">
+                          <button
+                            type="button"
+                            onClick={() => setUpdateCheckStatus("dismissed")}
+                            className="px-2.5 py-1 rounded-lg bg-[#1C1C1A] border border-white/10 text-[10px] text-[#B0ADA7] hover:text-[#EDEDED] cursor-pointer"
+                          >
+                            {updateCheckStatus === "dismissed" ? "Pospuesto (Caché 6h)" : "Luego"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setUpdateCheckStatus("ready")}
+                            className="px-2.5 py-1 rounded-lg bg-[#34D399] text-[#0C0C0B] font-bold text-[10px] cursor-pointer"
+                          >
+                            Descargar APK
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="p-3 rounded-xl bg-[#0C0C0B] border border-white/10 space-y-1.5">
+                        <div className="flex justify-between text-[11px]">
+                          <span className="text-[#B0ADA7]">Versión Web instalada:</span>
+                          <span className="text-[#34D399] font-bold">v{APP_VERSION}</span>
+                        </div>
+                        <p className="text-[10px] font-sans text-[#B0ADA7]">
+                          Sin avisos falsos de descarga APK: la PWA aplica actualizaciones web de
+                          forma transparente.
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* 6. Smart Account Filter + Cmd+K Stage */}
+                {selectedFeature.previewType === "filter" && (
+                  <div className="space-y-2 text-xs font-mono">
                     <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#0C0C0B] border border-white/10 text-[10px]">
                       {(
                         [
@@ -674,56 +1079,53 @@ export function ReleaseModal({ open, onOpenChange }: ReleaseModalProps) {
                       })}
                     </div>
 
-                    <div className="p-3 rounded-xl bg-[#0C0C0B] border border-white/10 space-y-1.5">
-                      <span className="text-[10px] text-[#B0ADA7] block">
+                    <div className="p-2.5 rounded-xl bg-[#0C0C0B] border border-white/10 space-y-1">
+                      <span className="text-[9px] text-[#B0ADA7] block">
                         CUENTAS COMPATIBLES ({compatibleAccounts.length}):
                       </span>
-                      <div className="text-[10px] text-[#F59E0B] pb-1">
+                      <div className="text-[9px] text-[#F59E0B]">
                         {selectedAccountId
                           ? `Seleccionada: ${compatibleAccounts.find((a) => a.id === selectedAccountId)?.label}`
-                          : "Placeholder: \"Selecciona una...\""}
+                          : 'Placeholder: "Selecciona una..."'}
                       </div>
-                      <div className="space-y-1">
-                        {compatibleAccounts.map((acc) => (
-                          <button
-                            key={acc.id}
-                            type="button"
-                            onClick={() => setSelectedAccountId(acc.id)}
-                            className={`w-full text-left px-2.5 py-1.5 rounded-lg border text-[10px] cursor-pointer ${
-                              selectedAccountId === acc.id
-                                ? "bg-[#34D399]/15 border-[#34D399]/40 text-[#34D399] font-semibold"
-                                : "bg-[#1C1C1A] border-white/10 text-[#EDEDED]"
-                            }`}
-                          >
-                            {acc.label}
-                          </button>
-                        ))}
-                      </div>
+                      {compatibleAccounts.map((acc) => (
+                        <button
+                          key={acc.id}
+                          type="button"
+                          onClick={() => setSelectedAccountId(acc.id)}
+                          className={`w-full text-left px-2 py-1 rounded-lg border text-[9px] cursor-pointer ${
+                            selectedAccountId === acc.id
+                              ? "bg-[#34D399]/15 border-[#34D399]/40 text-[#34D399] font-semibold"
+                              : "bg-[#1C1C1A] border-white/10 text-[#EDEDED]"
+                          }`}
+                        >
+                          {acc.label}
+                        </button>
+                      ))}
                     </div>
-                  </div>
-                )}
 
-                {/* 4. Command Palette Cmd+K Stage */}
-                {selectedFeature.previewType === "cmdk" && (
-                  <div className="space-y-2 text-xs font-mono">
-                    <div className="p-2.5 rounded-xl bg-[#0C0C0B] border border-white/10 space-y-2">
-                      <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
+                    <div className="p-2.5 rounded-xl bg-[#0C0C0B] border border-white/10 space-y-1.5">
+                      <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-white/10">
+                        <span className="inline-flex items-center gap-1 text-[9px] text-[#34D399]">
+                          <Command className="w-3 h-3" strokeWidth={1.75} />
+                          Cmd+K
+                        </span>
                         <input
                           type="text"
                           value={cmdQuery}
                           onChange={(e) => setCmdQuery(e.target.value)}
-                          placeholder="Buscar acción o ruta..."
-                          className="flex-1 min-w-0 bg-transparent text-[11px] text-[#EDEDED] placeholder-[#B0ADA7]/60 focus:outline-none"
+                          placeholder="Buscar acción..."
+                          className="flex-1 min-w-0 bg-transparent text-[10px] text-[#EDEDED] placeholder-[#B0ADA7]/60 focus:outline-none"
                         />
                         <button
                           type="button"
                           onClick={() => setCmdQuery("")}
-                          className="px-1.5 py-0.5 rounded bg-[#1C1C1A] border border-white/15 text-[9px] text-[#EDEDED] cursor-pointer shrink-0"
+                          className="px-1.5 py-0.5 rounded bg-[#1C1C1A] border border-white/15 text-[8px] text-[#EDEDED] cursor-pointer shrink-0"
                         >
                           ESC
                         </button>
                       </div>
-                      <div className="space-y-1">
+                      <div className="space-y-0.5">
                         {filteredCmds.map((item) => {
                           const Icon = item.icon;
                           const active = cmdSelected === item.key;
@@ -732,17 +1134,17 @@ export function ReleaseModal({ open, onOpenChange }: ReleaseModalProps) {
                               key={item.key}
                               type="button"
                               onClick={() => setCmdSelected(item.key)}
-                              className={`w-full flex items-center justify-between px-2 py-1.5 rounded-lg text-[10px] cursor-pointer ${
+                              className={`w-full flex items-center justify-between px-1.5 py-1 rounded-lg text-[9px] cursor-pointer ${
                                 active
                                   ? "bg-[#1C1C1A] text-[#34D399]"
                                   : "text-[#B0ADA7] hover:text-[#EDEDED]"
                               }`}
                             >
-                              <span className="inline-flex items-center gap-2 truncate">
-                                <Icon className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
+                              <span className="inline-flex items-center gap-1.5 truncate">
+                                <Icon className="w-3 h-3 shrink-0" strokeWidth={1.75} />
                                 <span className="truncate">{item.label}</span>
                               </span>
-                              <kbd className="px-1.5 py-0.5 rounded bg-[#141413] border border-white/15 text-[9px] text-[#EDEDED] shrink-0">
+                              <kbd className="px-1 py-0.5 rounded bg-[#141413] border border-white/15 text-[8px] text-[#EDEDED] shrink-0">
                                 {item.key}
                               </kbd>
                             </button>
@@ -753,175 +1155,7 @@ export function ReleaseModal({ open, onOpenChange }: ReleaseModalProps) {
                   </div>
                 )}
 
-                {/* 5. DonutChart SVG & 99 SVG Icons Stage */}
-                {selectedFeature.previewType === "charts" && (
-                  <div className="space-y-2.5 text-xs">
-                    <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#0C0C0B] border border-white/10 text-[10px] font-mono">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setChartMode("accounts");
-                          setActiveSliceIdx(0);
-                        }}
-                        className={`py-1 rounded-lg cursor-pointer ${
-                          chartMode === "accounts"
-                            ? "bg-[#1C1C1A] text-[#34D399] font-bold"
-                            : "text-[#B0ADA7]"
-                        }`}
-                      >
-                        Saldos Cuentas
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setChartMode("cash");
-                          setActiveSliceIdx(0);
-                        }}
-                        className={`py-1 rounded-lg cursor-pointer ${
-                          chartMode === "cash"
-                            ? "bg-[#1C1C1A] text-[#F59E0B] font-bold"
-                            : "text-[#B0ADA7]"
-                        }`}
-                      >
-                        Arqueo Efectivo
-                      </button>
-                    </div>
-
-                    <div className="p-3 rounded-xl bg-[#0C0C0B] border border-white/10 flex items-center gap-3">
-                      <div className="relative w-20 h-20 shrink-0">
-                        <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
-                          {chartSlices.reduce<{ els: React.ReactNode[]; offset: number }>(
-                            (acc, s, i) => {
-                              const dash = Math.max(s.pct - 1.5, 1);
-                              acc.els.push(
-                                <circle
-                                  key={s.id}
-                                  cx="50"
-                                  cy="50"
-                                  r="36"
-                                  fill="none"
-                                  pathLength={100}
-                                  stroke={s.stroke}
-                                  strokeWidth={activeSliceIdx === i ? 14 : 10}
-                                  strokeDasharray={`${dash} ${100 - dash}`}
-                                  strokeDashoffset={-acc.offset}
-                                  opacity={activeSliceIdx === i ? 1 : 0.6}
-                                  onClick={() => setActiveSliceIdx(i)}
-                                  className="cursor-pointer transition-all"
-                                />
-                              );
-                              return { els: acc.els, offset: acc.offset + s.pct };
-                            },
-                            { els: [], offset: 0 }
-                          ).els}
-                        </svg>
-                        <div className="absolute inset-0 flex items-center justify-center pointer-events-none font-mono text-[11px] font-bold tabular-nums">
-                          {currentSlice.pct.toFixed(1)}%
-                        </div>
-                      </div>
-
-                      <div className="flex-1 min-w-0 space-y-1">
-                        {chartSlices.map((s, idx) => (
-                          <button
-                            key={s.id}
-                            type="button"
-                            onClick={() => setActiveSliceIdx(idx)}
-                            className={`w-full flex items-center justify-between text-[10px] font-mono py-0.5 px-1 rounded cursor-pointer ${
-                              activeSliceIdx === idx ? "bg-[#1C1C1A] text-[#EDEDED]" : "text-[#B0ADA7]"
-                            }`}
-                          >
-                            <span className="truncate">{s.label}</span>
-                            <span className="tabular-nums font-bold shrink-0">{s.value}</span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between px-2 py-1.5 rounded-lg bg-[#0C0C0B] border border-white/10 text-[10px] font-mono text-[#B0ADA7]">
-                      <span className="inline-flex items-center gap-1.5 text-[#34D399]">
-                        <Utensils className="w-3 h-3" strokeWidth={1.75} />
-                        <Home className="w-3 h-3" strokeWidth={1.75} />
-                        <Landmark className="w-3 h-3" strokeWidth={1.75} />
-                        <span>99 Iconos SVG</span>
-                      </span>
-                      <span>0 emojis</span>
-                    </div>
-                  </div>
-                )}
-
-                {/* 6. Android In-App Update Stage */}
-                {selectedFeature.previewType === "update" && (
-                  <div className="space-y-2.5 text-xs font-mono">
-                    <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#0C0C0B] border border-white/10 text-[11px]">
-                      <button
-                        type="button"
-                        onClick={() => setPlatformMode("android")}
-                        className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg transition-colors cursor-pointer ${
-                          platformMode === "android"
-                            ? "bg-[#1C1C1A] text-[#34D399] font-semibold border border-white/10"
-                            : "text-[#B0ADA7] hover:text-[#EDEDED]"
-                        }`}
-                      >
-                        <Smartphone className="w-3 h-3" strokeWidth={1.75} />
-                        <span>Android APK</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setPlatformMode("web")}
-                        className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg transition-colors cursor-pointer ${
-                          platformMode === "web"
-                            ? "bg-[#1C1C1A] text-[#EDEDED] font-semibold border border-white/10"
-                            : "text-[#B0ADA7] hover:text-[#EDEDED]"
-                        }`}
-                      >
-                        <span>Web / PWA</span>
-                      </button>
-                    </div>
-
-                    {platformMode === "android" ? (
-                      <div className="p-3 rounded-xl bg-[#0C0C0B] border border-white/10 space-y-2">
-                        <div className="flex items-center justify-between text-[11px]">
-                          <span className="text-[#34D399] font-semibold">
-                            Nueva versión v{APP_VERSION}
-                          </span>
-                          <span className="text-[#B0ADA7] tabular-nums">{APK_SIZE_LABEL}</span>
-                        </div>
-                        <p className="text-[11px] font-sans text-[#B0ADA7] leading-relaxed">
-                          Host confiable verificado (<code className="text-[#EDEDED]">github.com</code>).
-                          SHA-256: <span className="tabular-nums text-[#EDEDED]">{APK_SHA256_SHORT}</span>
-                        </p>
-                        <div className="flex items-center gap-2 pt-1">
-                          <button
-                            type="button"
-                            onClick={() => setUpdateCheckStatus("dismissed")}
-                            className="px-2.5 py-1 rounded-lg bg-[#1C1C1A] border border-white/10 text-[10px] text-[#B0ADA7] hover:text-[#EDEDED] cursor-pointer"
-                          >
-                            {updateCheckStatus === "dismissed" ? "Pospuesto (Caché 6h)" : "Luego"}
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setUpdateCheckStatus("ready")}
-                            className="px-2.5 py-1 rounded-lg bg-[#34D399] text-[#0C0C0B] font-bold text-[10px] cursor-pointer"
-                          >
-                            Descargar APK
-                          </button>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="p-3 rounded-xl bg-[#0C0C0B] border border-white/10 space-y-1.5">
-                        <div className="flex justify-between text-[11px]">
-                          <span className="text-[#B0ADA7]">Versión Web instalada:</span>
-                          <span className="text-[#34D399] font-bold">v{APP_VERSION}</span>
-                        </div>
-                        <p className="text-[11px] font-sans text-[#B0ADA7]">
-                          Sin avisos falsos de descarga APK: la PWA aplica actualizaciones web de forma transparente.
-                        </p>
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* 7. Security Live Stage (Real WebCrypto AES-GCM + Prompt Injection Guard + 61 suites) */}
+                {/* 7. Security Live Stage (WebCrypto AES-GCM + 67 suites / 472 tests) */}
                 {selectedFeature.previewType === "security" && (
                   <div className="space-y-2 text-xs font-mono">
                     <div className="flex gap-1.5">
@@ -955,8 +1189,19 @@ export function ReleaseModal({ open, onOpenChange }: ReleaseModalProps) {
                       <code className="text-[#F59E0B]">&lt;untrusted_user_note&gt;</code>
                     </div>
 
+                    <div className="p-2.5 rounded-xl bg-[#0C0C0B] border border-white/10 space-y-1">
+                      <div className="flex items-center justify-between text-[10px]">
+                        <span className="text-[#EDEDED] font-semibold">67 suites · 472 pruebas</span>
+                        <span className="text-[#34D399] font-bold">PASS</span>
+                      </div>
+                      <p className="text-[9px] text-[#B0ADA7]">
+                        Vitest 5.1.2 · ESLint 10 · E2E MCP, OAuth 2.1, storage de recibos y no-emoji
+                        guard.
+                      </p>
+                    </div>
+
                     <div className="flex items-center justify-between text-[10px] pt-1 text-[#B0ADA7]">
-                      <span>61 suites verificadas</span>
+                      <span>AES-GCM 256 · PBKDF2 100k</span>
                       <a
                         href={SECURITY_POLICY_URL}
                         target="_blank"

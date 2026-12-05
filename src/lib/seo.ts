@@ -106,9 +106,9 @@ export const HOME_FAQS: FaqItem[] = [
   },
   {
     category: "Conectores IA (MCP)",
-    question: "¿Cómo funciona el Conector Universal MCP para Claude, ChatGPT y Gemini?",
+    question: "¿Cómo funciona el Conector Universal MCP v2 para Claude, ChatGPT y Gemini?",
     answer:
-      "El conector MCP remoto es 100% opcional y requiere tu autorización explícita mediante OAuth 2.1 + PKCE (S256) y verificación 2FA cuando está activa. Abre en modo Solo Lectura por defecto, aplica borrado suave en 2 pasos (120 s) con Papelera de 30 días e incluye un Kill Switch global para revocar el acceso al instante.",
+      "El conector MCP v2 remoto es 100% opcional y requiere tu autorización explícita mediante OAuth 2.1 + PKCE (S256) y verificación 2FA cuando está activa. Ofrece 31 herramientas (12 de lectura y 19 de escritura), 5 recursos, 3 prompts y 12 alcances OAuth 2.1, incluyendo mcp:write:accounts para alta y edición de cuentas. Abre en modo Solo Lectura por defecto, permite consultar movimientos hasta 365 días (máximo 50 filas por llamada), aplica borrado suave en 2 pasos (120 s) con Papelera de 30 días e incluye un Kill Switch global. Por diseño quedan fuera de alcance los comprobantes privados, el perfil, las contraseñas, el 2FA, las sesiones y la eliminación de cuentas.",
   },
   {
     category: "Funcionamiento Offline",
@@ -120,7 +120,7 @@ export const HOME_FAQS: FaqItem[] = [
     category: "Plataformas y Descarga",
     question: "¿En qué dispositivos puedo usar Finance Pal?",
     answer:
-      "Puedes instalar el archivo oficial APK directamente en cualquier teléfono o tablet con Android 8.0 o superior —con detector automático de nuevas versiones en GitHub Releases dentro de la app— o abrir la versión Web/PWA desde iOS (iPhone/iPad), Windows, macOS o Linux sin depender de tiendas intermediarias.",
+      "Puedes instalar el archivo oficial APK directamente en cualquier teléfono o tablet con Android 8.0 (API 26) o superior, incluyendo Android 16 con Edge-to-Edge gracias a Capacitor 9, y con detector automático de nuevas versiones en GitHub Releases dentro de la app. También puedes abrir la versión Web/PWA desde iOS (iPhone/iPad), Windows, macOS o Linux sin depender de tiendas intermediarias.",
   },
   {
     category: "Respaldo y Cifrado",

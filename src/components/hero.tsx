@@ -99,10 +99,10 @@ export function Hero({ version, githubUrl }: { version: string; githubUrl: strin
               combina la disciplina de un{" "}
               <EditorialHighlight>cuaderno financiero de alta dirección</EditorialHighlight> con{" "}
               almacenamiento <EditorialHighlight>100% Local-First</EditorialHighlight>,{" "}
-              <EditorialHighlight>Conector Universal MCP</EditorialHighlight> (Claude, ChatGPT y
-              Gemini) en Solo Lectura con OAuth 2.1,{" "}
-              <EditorialHighlight>99 iconos SVG adaptativos</EditorialHighlight> y criptografía{" "}
-              <EditorialHighlight>WebCrypto AES-GCM de 256 bits</EditorialHighlight>.
+              <EditorialHighlight>MCP v2 con 31 herramientas</EditorialHighlight> (Claude, ChatGPT
+              y Gemini) en Solo Lectura por defecto con OAuth 2.1,{" "}
+              <EditorialHighlight>metas enriquecidas con imágenes HTTPS seguras</EditorialHighlight>{" "}
+              y criptografía <EditorialHighlight>WebCrypto AES-GCM de 256 bits</EditorialHighlight>.
             </p>
 
             {/* Botones de Acción con Micro-Física Táctil y Alineación Óptica */}
@@ -149,9 +149,9 @@ export function Hero({ version, githubUrl }: { version: string; githubUrl: strin
             <div className="fp-hero-enter-delay-2 pt-6 mt-4 border-t border-border grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6">
               {[
                 { label: "Criptografía Local", value: "AES-256", sub: "PBKDF2 100k rondas" },
-                { label: "Protocolo IA Seguro", value: "MCP OAuth 2.1", sub: "Solo Lectura · 2FA aal2" },
-                { label: "Iconografía SVG", value: "99 Iconos", sub: "Cero emojis en UI V2" },
-                { label: "Suite Verificada", value: "61 Suites", sub: "Vitest + E2E · WCAG AAA" },
+                { label: "Conector IA MCP v2", value: "31 Tools", sub: "12 lectura · 19 escritura" },
+                { label: "Auditoría Dependencias", value: "0 Vulnerab.", sub: "30 alertas cerradas · Zod 4" },
+                { label: "Suite Verificada", value: "472 Tests", sub: "67 suites · Vitest 5" },
               ].map((stat) => (
                 <div key={stat.label} className="space-y-1 group cursor-default">
                   <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-muted-foreground block truncate">
@@ -195,7 +195,7 @@ export function Hero({ version, githubUrl }: { version: string; githubUrl: strin
                 </button>
               </div>
 
-              {/* Selector segmentado de vista (4 módulos interactivos v2.2.0) */}
+              {/* Selector segmentado de vista (4 módulos interactivos v2.3.0) */}
               <div
                 role="tablist"
                 aria-label="Vistas del cuaderno interactivo"
@@ -438,8 +438,8 @@ export function Hero({ version, githubUrl }: { version: string; githubUrl: strin
                         <span className="text-[11px] text-muted-foreground block">
                           {mcpKillSwitch
                             ? mcpReadOnly
-                              ? "6 scopes mcp:read:* activos (2FA aal2)"
-                              : "Lectura + Escritura y borrado TTL 120s"
+                              ? "12 tools read · 6 de 12 scopes mcp:read:* (2FA aal2)"
+                              : "31 tools total · 12 scopes (incl. mcp:write:accounts)"
                             : "Acceso MCP suspendido inmediatamente"}
                         </span>
                       </div>
@@ -456,7 +456,7 @@ export function Hero({ version, githubUrl }: { version: string; githubUrl: strin
                       <div className="p-1.5 rounded-lg bg-card border border-border">
                         <span className="text-muted-foreground block">HERRAMIENTAS</span>
                         <span className="font-bold text-foreground">
-                          {privacyMask ? "••" : mcpReadOnly ? "8 read" : "18 total"}
+                          {privacyMask ? "••" : mcpReadOnly ? "12 read" : "31 total"}
                         </span>
                       </div>
                       <div className="p-1.5 rounded-lg bg-card border border-border">
@@ -524,7 +524,7 @@ export function Hero({ version, githubUrl }: { version: string; githubUrl: strin
               <div className="pt-3 border-t border-border flex items-center justify-between text-[11px] font-mono text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5">
                   <Check className="w-3.5 h-3.5 text-primary" strokeWidth={2} />
-                  <span>MCP OAuth 2.1 · 99 SVG</span>
+                  <span>MCP v2 · 31 Tools · 99 SVG</span>
                 </span>
                 <span>SQLite · IDB · v{version}</span>
               </div>

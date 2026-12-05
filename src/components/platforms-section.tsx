@@ -33,7 +33,7 @@ export function PlatformsSection() {
             <div className="pt-4 border-t border-border divide-y divide-border text-xs font-mono-tabular">
               <div className="py-3 flex items-center justify-between">
                 <span className="text-muted-foreground">Persistencia Móvil</span>
-                <span className="text-foreground font-semibold">Capacitor SQLite Nativo</span>
+                <span className="text-foreground font-semibold">Capacitor 9 SQLite Nativo</span>
               </div>
               <div className="py-3 flex items-center justify-between">
                 <span className="text-muted-foreground">Persistencia Escritorio</span>
@@ -67,22 +67,23 @@ export function PlatformsSection() {
                       </div>
                     </div>
                     <span className="hidden sm:inline-flex px-2.5 py-1 rounded-lg bg-muted border border-border text-[11px] font-mono-tabular text-muted-foreground">
-                      Android 8.0 – 15
+                      Android 8.0 – 16 (API 26–37)
                     </span>
                   </div>
 
                   <p className="text-sm text-muted-foreground editorial-text-hover leading-relaxed max-w-[65ch]">
-                    Instala el binario oficial compilado con Capacitor o fija la PWA en tu pantalla
-                    de inicio. Opera con motor{" "}
+                    Instala el binario oficial compilado con{" "}
+                    <EditorialHighlight>Capacitor 9 y Edge-to-Edge</EditorialHighlight> (SDK 37) o
+                    fija la PWA en tu pantalla de inicio. Opera con motor{" "}
                     <EditorialHighlight>SQLite de latencia cero</EditorialHighlight>, verificador
                     in-app contra GitHub Releases y 99 iconos SVG adaptativos sin emojis.
                   </p>
 
                   <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 text-xs text-foreground">
                     {[
+                      "Capacitor 9 · Edge-to-Edge",
+                      "Android 8.0 – 16 (API 26–37)",
                       "Auto-Update GitHub Releases",
-                      "Cajón táctil Android fluido",
-                      "Icono nativo v2 sin rastreo",
                     ].map((item) => (
                       <li
                         key={item}
@@ -139,14 +140,15 @@ export function PlatformsSection() {
                   <p className="text-sm text-muted-foreground editorial-text-hover leading-relaxed max-w-[65ch]">
                     Ejecuta Finance Pal directamente desde tu navegador de escritorio para sesiones
                     de auditoría anual con <EditorialHighlight>Command Palette Cmd+K</EditorialHighlight>,
-                    conector opcional MCP para Claude, ChatGPT y Gemini, y{" "}
+                    conector opcional <EditorialHighlight>MCP v2 (31 herramientas)</EditorialHighlight>{" "}
+                    para Claude, ChatGPT y Gemini, y{" "}
                     <EditorialHighlight>exportación inmediata a CSV o JSON</EditorialHighlight>.
                   </p>
 
                   <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 text-xs text-foreground">
                     {[
                       "Command Palette Cmd+K y atajos",
-                      "Conector MCP OAuth 2.1 opcional",
+                      "MCP v2 · 31 herramientas",
                       "Sincronización E2E opcional",
                     ].map((item) => (
                       <li

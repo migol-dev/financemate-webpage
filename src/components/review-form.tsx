@@ -171,7 +171,7 @@ export function ReviewForm({ onSubmitted }: { onSubmitted?: () => void }) {
           name="comment"
           className="fp-input resize-none"
           rows={3}
-          placeholder="Cuéntanos qué módulo te ha sido más útil (balance, metas, deudas, privacidad offline)..."
+          placeholder="Cuéntanos qué te gustó más (presupuestos, metas, deudas, reportes en PDF, uso sin internet)..."
           value={comment}
           onChange={(e) => setComment(e.target.value)}
           minLength={5}

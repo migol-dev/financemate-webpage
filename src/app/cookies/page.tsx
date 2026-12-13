@@ -22,7 +22,7 @@ export default function CookiesPage() {
     <LegalShell
       title="Política de Cookies y Almacenamiento Local"
       subtitle="Conoce con total claridad qué claves y tecnologías de almacenamiento (Cookies, localStorage, sessionStorage e IndexedDB) utiliza Finance Pal con fines estrictamente técnicos."
-      lastUpdated="4 de diciembre de 2026"
+      lastUpdated="13 de diciembre de 2026"
       readTime="7 min"
     >
       <section className="space-y-4">
@@ -89,11 +89,11 @@ export default function CookiesPage() {
               </tr>
               <tr>
                 <td className="p-3 font-mono text-primary font-medium break-all">
-                  financepal_v2_3_0_announcement_dismissed
+                  financepal_v2_4_0_announcement_dismissed
                 </td>
                 <td className="p-3 font-mono text-xs">localStorage</td>
                 <td className="p-3">
-                  Oculta el banner superior de novedades de la edición v2.3.0 una vez descartado por el visitante.
+                  Oculta el banner superior de novedades de la edición v2.4.0 una vez descartado por el visitante.
                 </td>
                 <td className="p-3 font-mono-tabular text-xs">Hasta nuevo lanzamiento mayor</td>
               </tr>
@@ -130,8 +130,8 @@ export default function CookiesPage() {
         <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
           <li>
             <strong className="text-foreground">Bóveda Local y Caché (<code className="font-mono text-primary">finance-pal-query-cache</code> / IndexedDB):</strong>{" "}
-            Almacena tus cuentas, movimientos, metas y deudas cifrados en cliente con WebCrypto AES-GCM de 256 bits. No
-            se envía a ningún servidor salvo que actives sincronización opcional en la nube.
+            Almacena tus cuentas, presupuestos mensuales, movimientos, metas y deudas cifrados en cliente con WebCrypto
+            AES-GCM de 256 bits. No se envía a ningún servidor salvo que actives sincronización opcional en la nube.
           </li>
           <li>
             <strong className="text-foreground">Tema Visual Síncrono (<code className="font-mono text-primary">fp-theme-pref</code>):</strong>{" "}

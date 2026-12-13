@@ -74,18 +74,18 @@ export function ReviewsSection({ initialReviews }: { initialReviews: Review[] })
           <ScrollReveal className="lg:col-span-5 space-y-6">
             <div className="space-y-3">
               <span className="inline-block text-xs font-mono uppercase tracking-widest text-primary font-semibold">
-                04 / BITÁCORA DE LA COMUNIDAD
+                04 / OPINIONES DE LA COMUNIDAD
               </span>
               <h2 className="font-display-v2 font-bold text-fluid-h2 text-foreground text-balance">
-                Voces que eligieron{" "}
+                Personas reales que{" "}
                 <EditorialHighlight className="italic font-semibold text-primary">
-                  soberanía financiera
-                </EditorialHighlight>
-                .
+                  tomaron el control
+                </EditorialHighlight>{" "}
+                de su dinero.
               </h2>
               <p className="text-muted-foreground editorial-text-hover text-sm sm:text-base leading-relaxed max-w-[58ch] text-pretty">
-                Personas reales que administran su patrimonio sin suscripciones forzosas ni venta de
-                hábitos de consumo a terceros.
+                Usuarios que organizan sus gastos, metas y presupuestos sin pagar suscripciones ni
+                compartir sus datos con terceros.
               </p>
             </div>
 
@@ -162,14 +162,14 @@ export function ReviewsSection({ initialReviews }: { initialReviews: Review[] })
             <div className="rounded-2xl bg-card p-6 sm:p-10 border border-border editorial-surface">
               <div className="mb-8 pb-5 border-b border-border">
                 <span className="text-xs font-mono uppercase tracking-widest text-primary font-semibold mb-1.5 block">
-                  Registro Público Moderado
+                  Comparte tu experiencia
                 </span>
                 <h3 className="font-display font-bold text-2xl sm:text-3xl text-foreground tracking-tight">
-                  Publica tu testimonio sobre Finance Pal
+                  Cuéntanos cómo te va con Finance Pal
                 </h3>
                 <p className="text-muted-foreground text-sm mt-1.5 max-w-[60ch]">
-                  Comparte qué módulo (balance, metas jerárquicas o bóveda offline) te ha resultado
-                  más valioso en tu organización diaria.
+                  Platícanos qué función —presupuestos, metas, deudas o reportes en PDF— te ayuda
+                  más en tu día a día.
                 </p>
               </div>
               <ReviewForm onSubmitted={refresh} />

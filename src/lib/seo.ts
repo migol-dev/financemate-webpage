@@ -80,6 +80,9 @@ export const KEYWORDS = [
   "app de finanzas privada",
   "finanzas personales codigo abierto",
   "finanzas personales mcp",
+  "presupuesto mensual por categoria",
+  "exportar gastos a pdf",
+  "exportar gastos a excel",
   "conector claude chatgpt gemini finanzas",
   "regla 50 30 20",
   "fondo de emergencia",
@@ -93,45 +96,45 @@ export interface FaqItem {
 
 export const HOME_FAQS: FaqItem[] = [
   {
-    category: "Precio y Licencia",
+    category: "Precio",
     question: "¿Finance Pal es realmente gratis y sin anuncios?",
     answer:
-      "Sí. Finance Pal es 100% gratuito, no incluye anuncios publicitarios, suscripciones ocultas ni muros de pago. Su código fuente está publicado bajo licencia abierta MIT en GitHub para que cualquier persona pueda auditarlo.",
+      "Sí. Finance Pal es 100% gratuito, no tiene anuncios, suscripciones ni funciones bloqueadas. Además es un proyecto de código abierto, así que cualquiera puede comprobar cómo funciona.",
   },
   {
-    category: "Privacidad y Seguridad",
-    question: "¿Dónde se guardan mis datos financieros y bancarios?",
+    category: "Privacidad",
+    question: "¿Dónde se guarda mi información y tengo que conectar mi banco?",
     answer:
-      "Todos tus ingresos, gastos, metas y deudas se almacenan exclusivamente en la memoria interna de tu propio dispositivo (arquitectura 100% Local-First). Finance Pal no envía tus registros financieros a servidores externos ni pide contraseñas bancarias.",
+      "Todo se guarda directamente en la memoria de tu teléfono o computadora. Nunca te pedimos contraseñas bancarias ni enviamos tus gastos a servidores comerciales.",
   },
   {
-    category: "Conectores IA (MCP)",
-    question: "¿Cómo funciona el Conector Universal MCP v2 para Claude, ChatGPT y Gemini?",
+    category: "Presupuestos",
+    question: "¿Cómo funcionan los nuevos presupuestos mensuales con alertas?",
     answer:
-      "El conector MCP v2 remoto es 100% opcional y requiere tu autorización explícita mediante OAuth 2.1 + PKCE (S256) y verificación 2FA cuando está activa. Ofrece 31 herramientas (12 de lectura y 19 de escritura), 5 recursos, 3 prompts y 12 alcances OAuth 2.1, incluyendo mcp:write:accounts para alta y edición de cuentas. Abre en modo Solo Lectura por defecto, permite consultar movimientos hasta 365 días (máximo 50 filas por llamada), aplica borrado suave en 2 pasos (120 s) con Papelera de 30 días e incluye un Kill Switch global. Por diseño quedan fuera de alcance los comprobantes privados, el perfil, las contraseñas, el 2FA, las sesiones y la eliminación de cuentas.",
+      "Puedes fijar un límite mensual para cualquier categoría (como comida, salidas o transporte). La app va sumando tus gastos reales del mes, te avisa al llegar al 80% y te advierte antes de guardar un gasto si estás por pasarte.",
   },
   {
-    category: "Funcionamiento Offline",
-    question: "¿Funciona sin conexión a internet?",
+    category: "Reportes",
+    question: "¿Puedo exportar mis gastos a PDF o Excel?",
     answer:
-      "Sí. Tanto la aplicación nativa para Android (APK) como la aplicación web progresiva (PWA) operan de forma íntegra sin conexión a internet. Puedes registrar movimientos, consultar gráficas y organizar metas en modo avión.",
+      "Sí. Con un toque puedes descargar un reporte mensual limpio en PDF o un archivo compatible con Excel y Google Sheets. Si quieres compartirlo sin mostrar cantidades, puedes activar el modo privado para ocultar los montos.",
   },
   {
-    category: "Plataformas y Descarga",
-    question: "¿En qué dispositivos puedo usar Finance Pal?",
+    category: "Sin internet",
+    question: "¿Funciona sin conexión a internet y en qué equipos está disponible?",
     answer:
-      "Puedes instalar el archivo oficial APK directamente en cualquier teléfono o tablet con Android 8.0 (API 26) o superior, incluyendo Android 16 con Edge-to-Edge gracias a Capacitor 9, y con detector automático de nuevas versiones en GitHub Releases dentro de la app. También puedes abrir la versión Web/PWA desde iOS (iPhone/iPad), Windows, macOS o Linux sin depender de tiendas intermediarias.",
+      "Sí. Funciona al 100% sin internet incluso en modo avión. Puedes instalar la app en teléfonos y tablets Android (8 o superior), o abrirla al instante desde el navegador en iPhone, iPad, Windows, Mac o Linux.",
   },
   {
-    category: "Respaldo y Cifrado",
-    question: "¿Cómo protejo o transfiero mis datos si cambio de teléfono?",
+    category: "Asistente IA",
+    question: "¿Es obligatorio conectar Claude, ChatGPT o Gemini?",
     answer:
-      "Finance Pal integra un motor criptográfico WebCrypto AES-GCM de 256 bits con derivación PBKDF2 (100,000 iteraciones). Puedes exportar copias de seguridad cifradas y restaurarlas en segundos, o activar la sincronización opcional con almacenamiento endurecido para comprobantes JPEG, PNG y WebP.",
+      "Para nada, es 100% opcional. Si algún día quieres preguntarle a tu asistente de IA favorito cómo van tus gastos o cuánto ahorraste, puedes vincularlo con permiso de solo lectura y apagarlo cuando quieras con un solo botón.",
   },
   {
-    category: "Alcance Regulatorio",
-    question: "¿Finance Pal es un banco o se conecta a mis cuentas bancarias?",
+    category: "Respaldo y control",
+    question: "¿Qué pasa si cambio de teléfono o quiero borrar mi cuenta?",
     answer:
-      "No. Finance Pal es un cuaderno patrimonial personal de registro manual, equivalente a una hoja de cálculo privada de alta precisión. No capta fondos, no realiza transferencias ni solicita credenciales de banca electrónica.",
+      "Puedes exportar una copia de respaldo protegida con contraseña para pasar tus datos a otro equipo en segundos. Y si activaste el respaldo opcional en la nube y quieres irte, puedes borrar tu cuenta, registros y fotos de tickets para siempre desde Ajustes.",
   },
 ];

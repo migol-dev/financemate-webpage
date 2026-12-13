@@ -62,9 +62,9 @@ const ANDROID_STEPS = [
   },
   {
     step: "03",
-    title: "Inicia sin cuenta y actualiza in-app",
+    title: "Inicia sin cuenta y aprovecha v2.4.0",
     detail:
-      `Abre Finance Pal y registra gastos, metas y deudas sin internet. La v${APP_VERSION} incluye detector automático contra GitHub Releases, MCP v2 con 31 herramientas y metas con imágenes HTTPS seguras.`,
+      `Abre Finance Pal y organiza tus presupuestos mensuales con alertas, gastos, traspasos, metas y reportes en PDF o Excel sin internet. La v${APP_VERSION} incluye avisos automáticos de nuevas versiones dentro de la app.`,
   },
 ];
 
@@ -246,10 +246,9 @@ export default function DescargarPage() {
                 </div>
 
                 <div className="p-4 rounded-xl bg-muted/60 border border-border text-xs sm:text-sm leading-relaxed text-muted-foreground">
-                  <strong className="text-foreground">Actualización desde v2.2.0:</strong> instala
-                  manualmente el APK v{APP_VERSION} una vez. Esta edición corrige el{" "}
-                  <code className="font-mono text-primary">versionCode 20300</code> nativo y
-                  restablece las futuras detecciones automáticas desde GitHub Releases.
+                  <strong className="text-foreground">¿Actualizas desde una versión anterior?</strong>{" "}
+                  Instala el APK v{APP_VERSION} encima de tu versión actual: tus cuentas,
+                  movimientos, metas y deudas se migran automáticamente sin perder ningún dato.
                 </div>
               </div>
 

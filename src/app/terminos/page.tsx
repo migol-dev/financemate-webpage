@@ -22,7 +22,7 @@ export default function TerminosPage() {
     <LegalShell
       title="Términos y Condiciones de Uso"
       subtitle="Condiciones generales que regulan el acceso, descarga y utilización del ecosistema Finance Pal (Sitio Web, PWA, App Android y Servidor MCP)."
-      lastUpdated="4 de diciembre de 2026"
+      lastUpdated="13 de diciembre de 2026"
       readTime="9 min"
     >
       <section className="space-y-4">
@@ -105,8 +105,9 @@ export default function TerminosPage() {
             transferencias reales de dinero.
           </li>
           <li>
-            <strong className="text-foreground">Sin asesoría financiera ni fiscal:</strong> Ninguna métrica, gráfica o
-            proyección constituye recomendación de inversión, contable ni tributaria.
+            <strong className="text-foreground">Sin asesoría financiera ni fiscal:</strong> Ninguna métrica, gráfica,
+            presupuesto mensual, reporte exportado (PDF o CSV) o proyección constituye recomendación de inversión, contable
+            ni tributaria.
           </li>
           <li>
             <strong className="text-foreground">Registros autogestionados:</strong> &ldquo;Cuentas&rdquo;, &ldquo;CLABE&rdquo;,
@@ -202,7 +203,9 @@ export default function TerminosPage() {
         </p>
         <p className="text-muted-foreground">
           El Desarrollador no garantiza disponibilidad ininterrumpida de proveedores externos (Vercel, Supabase, GitHub o
-          clientes de IA terceros). El Usuario es responsable de conservar respaldos propios mediante exportación JSON/CSV.
+          clientes de IA terceros). El Usuario es responsable de conservar respaldos propios mediante exportación
+          JSON/CSV/PDF, y puede eliminar definitivamente su cuenta sincronizada en cualquier momento desde{" "}
+          <em>Ajustes &gt; Seguridad</em>.
         </p>
       </section>
 

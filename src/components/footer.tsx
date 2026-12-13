@@ -16,9 +16,8 @@ export function Footer({ repoUrl }: { repoUrl: string }) {
             <BrandLogo size="sm" versionText={`v${APP_VERSION}`} />
 
             <p className="text-muted-foreground text-xs leading-relaxed max-w-sm">
-              Cuaderno de gestión patrimonial personal construido bajo la filosofía{" "}
-              <span className="italic font-serif text-foreground">Warm Editorial Wealth</span> y
-              arquitectura Local-First. Tus finanzas permanecen en tu dispositivo.
+              Tu app de finanzas personales, gratuita, privada y sin anuncios. Tus datos viven en tu
+              propio dispositivo y funcionan sin internet.
             </p>
 
             <div className="pt-1 flex flex-col gap-1.5 text-[11px] text-muted-foreground font-mono">

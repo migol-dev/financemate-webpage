@@ -30,24 +30,24 @@ export const revalidate = 3600;
 const FALLBACK_GALLERY: GalleryImage[] = [
   {
     id: "fallback-1",
-    title: "Panel de control patrimonial, Command Palette Cmd+K y gráficos SVG DonutChart",
-    description: "Balance neto del mes, distribución por cuentas, accesos rápidos de teclado y tasa de ahorro de un vistazo.",
+    title: "Inicio y presupuestos mensuales con alertas",
+    description: "Balance disponible, entradas y gastos del mes, y barras claras de cuánto llevas usado en cada categoría.",
     image_url: "/gallery/placeholder-dashboard.svg",
     sort_order: 0,
     created_at: "",
   },
   {
     id: "fallback-2",
-    title: "Filtrado inteligente de cuentas, registro rápido y comprobantes privados",
-    description: "Selector contextual que filtra cuentas por método de pago, 99 iconos SVG sin emojis y recibos comprimidos.",
+    title: "Movimientos, traspasos entre cuentas y reportes PDF o Excel",
+    description: "Registra gastos en segundos, mueve dinero entre tus cuentas sin alterar tu balance y exporta reportes listos.",
     image_url: "/gallery/placeholder-movements.svg",
     sort_order: 1,
     created_at: "",
   },
   {
     id: "fallback-3",
-    title: "MCP v2 con 31 herramientas, Metas enriquecidas y Papelera de 30 días",
-    description: "Conector universal para Claude, ChatGPT y Gemini en Solo Lectura con 12 scopes, descripción buscable e imágenes HTTPS no-referrer en metas.",
+    title: "Metas de ahorro en carpetas y control de deudas",
+    description: "Organiza metas por prioridad con notas e imágenes, y lleva el historial de lo que debes o te deben.",
     image_url: "/gallery/placeholder-goals.svg",
     sort_order: 2,
     created_at: "",
@@ -112,7 +112,7 @@ export default async function Home() {
       <ReleaseAnnouncement />
       <Navbar />
       <main id="top">
-        <Hero version={release.version} githubUrl={REPO_URL} />
+        <Hero version={release.version} />
         <PlatformsSection />
         <Gallery images={gallery} />
         <Features />

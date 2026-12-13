@@ -1,31 +1,32 @@
-import { Lock, Database, ShieldCheck, ArrowUpRight, GitBranch, Tag, Star } from "lucide-react";
-import { SECURITY_POLICY_URL } from "@/lib/release";
+import { Lock, Database, ShieldCheck, ArrowUpRight, Tag, Star } from "lucide-react";
+import { APP_VERSION, SECURITY_POLICY_URL } from "@/lib/release";
 import { EditorialHighlight, ScrollReveal } from "@/components/editorial-motion";
+import { OpenDossierButton } from "@/components/open-dossier-button";
 
 const SECURITY_LAYERS = [
   {
-    code: "CAPA 01 · CIFRADO EN CLIENTE",
-    icon: Lock,
-    accentClass: "text-editorial-emerald",
-    title: "WebCrypto AES-GCM 256 + PBKDF2",
-    desc: "Derivación de llaves locales mediante 100,000 iteraciones PBKDF2-SHA256. Tus balances y conceptos se cifran con vector IV único antes de tocar el disco.",
-    spec: "Llave derivada en memoria local · 0 bytes en texto plano",
-  },
-  {
-    code: "CAPA 02 · SOBERANÍA DE ALMACENAMIENTO",
+    code: "01 · PRIVACIDAD REAL",
     icon: Database,
-    accentClass: "text-editorial-cobalt",
-    title: "100% Local-First (SQLite & IndexedDB)",
-    desc: "La base de datos reside físicamente en tu dispositivo. La aplicación opera de por vida sin conexión a internet ni dependencia de servidores externos.",
-    spec: "Latencia de lectura < 1 ms · Autonomía perpetua · 67 suites / 472 pruebas",
+    accentClass: "text-editorial-emerald",
+    title: "Tus datos se quedan en tu dispositivo",
+    desc: "Todo lo que anotas vive en la memoria de tu propio teléfono o computadora. No conectamos tus cuentas bancarias, no mostramos anuncios y no vendemos tu información.",
+    spec: "Sin anuncios · Sin rastreadores · Funciona sin internet",
   },
   {
-    code: "CAPA 03 · MCP V2, RECIBOS & RLS",
+    code: "02 · DISCRECIÓN POR DEFECTO",
+    icon: Lock,
+    accentClass: "text-editorial-cobalt",
+    title: "Protegida frente a miradas y accidentes",
+    desc: "Oculta tus saldos en público con un toque, recibe alertas de presupuestos o pagos sin mostrar montos en la pantalla bloqueada y recupera lo que borres durante 30 días.",
+    spec: "Alertas sin cifras · Modo discreto · Papelera de 30 días",
+  },
+  {
+    code: "03 · LIBERTAD TOTAL",
     icon: ShieldCheck,
     accentClass: "text-editorial-amber",
-    title: "MCP v2 Seguro, Zero-Knowledge & Papelera 30d",
-    desc: "MCP v2 opera opcionalmente vía OAuth 2.1 + PKCE con 12 scopes (incl. mcp:write:accounts), 31 herramientas y validación Zod 4 .strict(). Mantiene Gateway RPCs cero-PII, aislamiento contra prompt injection, recibos ≤ 5 MB y Kill Switch.",
-    spec: "0 vulnerabilidades en npm audit y Dependabot · 67 suites / 472 pruebas · SECURITY.md",
+    title: "Exporta tus datos o borra tu cuenta cuando quieras",
+    desc: "Baja tu historial completo en PDF, Excel o copia de respaldo. Y si activaste el respaldo en la nube, puedes eliminar tu cuenta, datos y fotos de tickets para siempre desde Ajustes.",
+    spec: "Reportes PDF y Excel · Eliminación definitiva desde Ajustes",
   },
 ];
 
@@ -34,45 +35,47 @@ export function GithubSection({ repoUrl }: { repoUrl: string }) {
     <section id="seguridad" className="fp-cv-section py-12 sm:py-16 lg:py-24 border-b border-border relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Columna Izquierda: Manifiesto Criptográfico y Código Abierto (5 Columnas) */}
+          {/* Columna Izquierda: Transparencia y Código Abierto (5 Columnas) */}
           <ScrollReveal className="lg:col-span-5 space-y-6">
             <div className="space-y-3">
               <span className="inline-block text-xs font-mono uppercase tracking-widest text-primary font-semibold">
-                06 / ARQUITECTURA CRIPTOGRÁFICA
+                06 / PRIVACIDAD Y TRANSPARENCIA
               </span>
               <h2 className="font-display-v2 font-bold text-fluid-h2 text-foreground text-balance">
-                Privacidad verificable{" "}
+                Tu privacidad protegida{" "}
                 <EditorialHighlight className="italic font-semibold text-primary">
-                  por código
+                  de verdad
                 </EditorialHighlight>
-                , no por promesas.
+                , no solo con promesas.
               </h2>
               <p className="text-muted-foreground editorial-text-hover text-sm sm:text-base leading-relaxed max-w-[58ch] text-pretty">
-                Tus estados financieros jamás se venden ni se analizan en servidores externos. La
-                seguridad de Finance Pal es{" "}
-                <EditorialHighlight>públicamente auditable bajo licencia MIT</EditorialHighlight>.
+                Finance Pal no vive de vender datos ni de suscripciones sorpresa. Todo el proyecto
+                es{" "}
+                <EditorialHighlight>abierto y verificable en GitHub</EditorialHighlight>, y si
+                quieres revisar los detalles técnicos de la versión {APP_VERSION}, los tienes a un
+                clic en el dossier.
               </p>
             </div>
 
-            {/* Ficha de Auditoría GitHub */}
+            {/* Ficha de Transparencia */}
             <div className="rounded-2xl bg-card border border-border p-6 editorial-surface space-y-5">
               <div className="flex items-center justify-between">
                 <div>
                   <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground block">
-                    Repositorio Oficial
+                    Proyecto Abierto
                   </span>
                   <h3 className="font-display font-bold text-xl text-foreground">
-                    Código Abierto y Transparente
+                    Código abierto y verificable
                   </h3>
                 </div>
                 <span className="px-2.5 py-1 rounded-lg bg-muted border border-border text-xs font-mono text-primary font-semibold">
-                  MIT
+                  Gratis
                 </span>
               </div>
 
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                Inspecciona la implementación de WebCrypto, sigue las versiones estables y verifica
-                los binarios compilados directamente en GitHub.
+                Cualquier persona puede revisar cómo funciona la app, consultar el historial de
+                cambios o explorar la ficha técnica completa de la actualización v{APP_VERSION}.
               </p>
 
               <div className="flex flex-col min-[420px]:flex-row flex-wrap gap-2.5">
@@ -82,12 +85,13 @@ export function GithubSection({ repoUrl }: { repoUrl: string }) {
                   rel="noreferrer"
                   className="btn-primary ps-5 pe-4 py-2.5 text-xs justify-center group"
                 >
-                  <span>Inspeccionar repositorio</span>
+                  <span>Ver en GitHub</span>
                   <ArrowUpRight
                     className="w-3.5 h-3.5 transition-transform duration-150 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     strokeWidth={2}
                   />
                 </a>
+                <OpenDossierButton label={`Ver ficha técnica v${APP_VERSION}`} />
                 <a
                   href={`${repoUrl}/releases`}
                   target="_blank"
@@ -95,16 +99,7 @@ export function GithubSection({ repoUrl }: { repoUrl: string }) {
                   className="btn-ghost px-4 py-2.5 text-xs justify-center"
                 >
                   <Tag className="w-3.5 h-3.5 text-primary" strokeWidth={1.75} />
-                  <span>Consultar versiones</span>
-                </a>
-                <a
-                  href={`${repoUrl}/branches`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-ghost px-4 py-2.5 text-xs justify-center"
-                >
-                  <GitBranch className="w-3.5 h-3.5 text-muted-foreground" strokeWidth={1.75} />
-                  <span>Ver ramas activas</span>
+                  <span>Versiones</span>
                 </a>
                 <a
                   href={SECURITY_POLICY_URL}
@@ -113,18 +108,18 @@ export function GithubSection({ repoUrl }: { repoUrl: string }) {
                   className="btn-ghost px-4 py-2.5 text-xs justify-center"
                 >
                   <ShieldCheck className="w-3.5 h-3.5 text-editorial-emerald" strokeWidth={1.75} />
-                  <span>SECURITY.md</span>
+                  <span>Seguridad</span>
                 </a>
               </div>
 
               <div className="pt-3 border-t border-border flex items-center gap-2 text-xs text-muted-foreground font-mono">
                 <Star className="w-3.5 h-3.5 text-editorial-amber fill-current" />
-                <span>Otorga una estrella en GitHub para respaldar el desarrollo libre</span>
+                <span>¿Te ayuda la app? Apoya el proyecto con una estrella en GitHub</span>
               </div>
             </div>
           </ScrollReveal>
 
-          {/* Columna Derecha: Capas Criptográficas De-Boxed con Filetes de 1px (7 Columnas) */}
+          {/* Columna Derecha: 3 garantías claras para cualquier usuario (7 Columnas) */}
           <ScrollReveal delay={0.1} className="lg:col-span-7">
             <div className="divide-y divide-border border-y border-border">
               {SECURITY_LAYERS.map((layer) => {

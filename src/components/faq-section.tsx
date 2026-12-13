@@ -28,9 +28,8 @@ export function FaqSection() {
             </h2>
 
             <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-              Todo lo que necesitas saber sobre cómo funciona nuestra app de finanzas
-              personales sin conexión, dónde viven tus datos y cómo verificar el código
-              abierto.
+              Todo lo que necesitas saber sobre cómo usar Finance Pal sin conexión, dónde se
+              guarda tu información y cómo aprovechar sus funciones gratuitas.
             </p>
 
             {/* Enlaces Internos de Autoridad Semántica */}

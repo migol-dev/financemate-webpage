@@ -4,7 +4,7 @@ import { FEATURES_DATA } from "@/lib/features";
 import { getAllBlogPosts } from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date("2026-12-04T03:40:00Z");
+  const now = new Date("2026-12-13T06:51:29Z");
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {

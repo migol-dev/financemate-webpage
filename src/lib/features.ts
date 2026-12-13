@@ -43,9 +43,9 @@ export const FEATURES_DATA: FeaturePageData[] = [
     title: "App para Controlar Gastos e Ingresos Diarios sin Fricción",
     metaTitle: "App para Controlar Gastos e Ingresos Gratis y Offline",
     metaDescription:
-      "Registra y clasifica tus gastos diarios e ingresos en segundos con Finance Pal. Filtrado inteligente de cuentas, Command Palette Cmd+K, 99 iconos SVG y recibos privados de 5 MB.",
+      "Registra y clasifica tus gastos diarios, ingresos y traspasos entre cuentas en segundos con Finance Pal. Atajos rápidos, adjunto de recibos y exportación a PDF o Excel.",
     heroSubtitle:
-      "Un libro mayor personal diseñado para registrar cada movimiento en menos de cinco segundos, filtrar cuentas compatibles según método de pago, usar atajos Cmd+K y adjuntar comprobantes privados.",
+      "Un libro mayor personal diseñado para registrar cada movimiento en menos de cinco segundos, hacer traspasos exactos entre cuentas, adjuntar tickets y exportar tus datos a PDF o Excel.",
     keywords: [
       "app para controlar gastos",
       "control de gastos personales",
@@ -54,22 +54,22 @@ export const FEATURES_DATA: FeaturePageData[] = [
       "gestor de gastos e ingresos",
       "gastos hormiga",
     ],
-    updatedAt: "2026-12-04",
+    updatedAt: "2026-12-13",
     keyMetrics: [
       {
-        label: "Iconografía & Cmd+K",
-        value: "99 SVG",
-        detail: "Atajos (+, T, Alt+D) sin emojis en toda la UI V2",
+        label: "Traspasos",
+        value: "Exactos",
+        detail: "Mueve dinero entre cuentas sin alterar tu balance real",
       },
       {
-        label: "Filtro Contextual",
-        value: "0 Cruces",
-        detail: "Cuentas compatibles por método + QuickSheet CLABE",
+        label: "Exportación",
+        value: "PDF y Excel",
+        detail: "Reportes listos desde Movimientos o Anual",
       },
       {
         label: "Recibos Privados",
         value: "≤ 5 MB",
-        detail: "Validación magic bytes y refs sb:receipts",
+        detail: "Comprobantes optimizados y privados en tu cuenta",
       },
     ],
     problemStatement: {
@@ -77,7 +77,7 @@ export const FEATURES_DATA: FeaturePageData[] = [
       paragraphs: [
         "La mayoría de las personas abandona el registro de gastos durante la segunda semana porque las aplicaciones convencionales exigen clasificar cada café en submenús confusos, muestran publicidad invasiva o requieren sincronización en la nube con tiempos de carga lentos.",
         "Por otro lado, depender únicamente del estado de cuenta bancario impide ver los pagos en efectivo, mezcla transferencias propias con gastos reales y entrega tu historial de consumo a intermediarios comerciales.",
-        "Finance Pal resuelve esta fricción con filtrado inteligente de cuentas en /movimientos y QuickTransactionSheet: al elegir Efectivo muestra solo caja; al elegir Tarjeta o Transferencia filtra únicamente cuentas bancarias compatibles (mostrando 'Selecciona una...' si tienes varias), junto a 99 iconos SVG, Command Palette Cmd+K y recibos comprimidos localmente.",
+        "Finance Pal resuelve esta fricción con un flujo rápido y filtrado inteligente por cuenta: al elegir efectivo muestra solo caja; al elegir tarjeta o transferencia muestra únicamente cuentas bancarias compatibles, permite registrar traspasos entre cuentas propias sin alterar tu patrimonio real y exporta tu vista filtrada en PDF o Excel.",
       ],
     },
     architectureSteps: [
@@ -151,43 +151,44 @@ export const FEATURES_DATA: FeaturePageData[] = [
     code: "MOD-02",
     category: "Visión Macroeconómica",
     shortTitle: "Presupuesto Personal",
-    title: "App de Presupuesto Personal y Balance Patrimonial Mensual",
-    metaTitle: "App de Presupuesto Personal Gratis | Balance, DonutChart y Tasa de Ahorro",
+    title: "App de Presupuestos Mensuales y Balance Patrimonial",
+    metaTitle: "App de Presupuesto Personal Gratis | Límites Mensuales, Alertas y PDF",
     metaDescription:
-      "Organiza tu presupuesto mensual con gráficos DonutChart SVG al 100.0% exacto, arqueo de efectivo por denominación, tasa de ahorro y visibilidad completa de cuentas.",
+      "Organiza tus presupuestos mensuales por categoría con alertas preventivas al 80% y 100%, gráficas claras de cuentas y reportes mensuales en PDF o Excel.",
     heroSubtitle:
-      "Transforma ingresos y gastos aislados en un diagnóstico financiero claro: balance neto mensual, DonutChart SVG exacto de cuentas y arqueo por denominación.",
+      "Fija límites mensuales por categoría, recibe alertas discretas antes de pasarte y descarga un reporte mensual en PDF o Excel con tu balance neto.",
     keywords: [
       "app de presupuesto personal",
       "presupuesto mensual app",
+      "presupuesto por categoria",
       "organizar finanzas personales",
       "calcular tasa de ahorro",
       "regla 50 30 20 app",
       "flujo de caja personal",
     ],
-    updatedAt: "2026-12-04",
+    updatedAt: "2026-12-13",
     keyMetrics: [
       {
-        label: "Métricas Clave",
-        value: "4 KPI",
-        detail: "Balance neto, ingresos, gastos y consulta MCP Solo Lectura",
+        label: "Presupuestos",
+        value: "80% / 100%",
+        detail: "Alertas preventivas por categoría y aviso al guardar",
       },
       {
-        label: "DonutChart SVG",
-        value: "100.0%",
-        detail: "Distribución exacta de cuentas y efectivo",
+        label: "Reportes",
+        value: "PDF y Excel",
+        detail: "Resumen mensual con presupuestos vs. gasto real",
       },
       {
         label: "Modo Discreto",
         value: "1 Toque",
-        detail: "Oculta importes sensibles frente a terceros",
+        detail: "Oculta montos en pantalla, alertas y reportes",
       },
     ],
     problemStatement: {
       heading: "Un presupuesto útil no es una cárcel de restricciones, sino un mapa de decisiones",
       paragraphs: [
-        "La razón principal por la que los presupuestos tradicionales fallan es la falta de visibilidad inmediata sobre el margen de maniobra real del mes y el saldo real repartido entre tus distintas cuentas bancarias y efectivo físico.",
-        "El panel de Finance Pal consolida tu actividad en un resumen macroeconómico en 4 columnas con gráficos DonutChart SVG interactivos que garantizan suma exacta al 100.0%, desglose de efectivo por billetes y monedas, y análisis opcional mediante el Conector Universal MCP en Solo Lectura.",
+        "La razón principal por la que los presupuestos tradicionales fallan es enterarte demasiado tarde de que ya te pasaste del límite o mezclar traspasos entre tus propias cuentas como si fueran gastos reales.",
+        "En Finance Pal v2.4 puedes crear presupuestos mensuales por categoría en /presupuestos, recibir un aviso en tiempo real antes de confirmar un gasto si superas el umbral del 80% o 100%, consultar tus gráficas de cuentas y exportar tu reporte mensual completo en PDF o Excel.",
       ],
     },
     architectureSteps: [
@@ -269,29 +270,29 @@ export const FEATURES_DATA: FeaturePageData[] = [
       "calculadora de ahorro diario",
       "fondo de emergencia app",
     ],
-    updatedAt: "2026-12-04",
+    updatedAt: "2026-12-13",
     keyMetrics: [
       {
         label: "Descripción",
         value: "2,000 car.",
-        detail: "Campo buscable persistente en cada meta",
+        detail: "Notas buscables persistentes en cada meta",
       },
       {
         label: "Carpetas",
         value: "20 Niveles",
-        detail: "Anidación con validación anti-ciclos",
+        detail: "Organización jerárquica y Drag & Drop",
       },
       {
-        label: "Imagen Externa",
+        label: "Imagen Segura",
         value: "HTTPS",
-        detail: "Anti-SSRF/XSS · referrerPolicy no-referrer",
+        detail: "Validación automática con respaldo vectorial",
       },
     ],
     problemStatement: {
       heading: "Ahorrar sin un objetivo estructurado suele terminar en gasto diferido",
       paragraphs: [
         "Guardar «lo que sobre a fin de mes» rara vez funciona. Cuando el dinero ahorrado no tiene nombre, prioridad ni fecha objetivo, cualquier compra impulsiva parece justificada.",
-        "En Finance Pal v2.3 evolucionamos el módulo de metas con descripciones buscables de hasta 2,000 caracteres, carpetas anidadas hasta 20 niveles con validación anti-ciclos, imágenes externas HTTPS validadas contra SSRF/XSS (referrerPolicy no-referrer) y ordenamiento Drag & Drop dentro de la navegación fluida Inicio -> Movimientos -> Metas -> Deudas.",
+        "El módulo de metas te permite añadir descripciones buscables de hasta 2,000 caracteres, organizar carpetas anidadas por proyecto, incluir imágenes externas seguras y reordenar tus prioridades con Drag & Drop.",
       ],
     },
     architectureSteps: [
@@ -316,10 +317,10 @@ export const FEATURES_DATA: FeaturePageData[] = [
     ],
     highlights: [
       {
-        tag: "JERARQUÍA V2.3",
+        tag: "CARPETAS",
         title: "Carpetas anidadas de hasta 20 niveles",
         description:
-          "Divide proyectos grandes en etapas alcanzables dentro de carpetas anidadas con validación anti-ciclos y soporte completo para teclado y pantalla táctil.",
+          "Divide proyectos grandes en etapas alcanzables dentro de carpetas anidadas y soporte completo para teclado y pantalla táctil.",
       },
       {
         tag: "RITMO PREDICTIVO",
@@ -331,7 +332,7 @@ export const FEATURES_DATA: FeaturePageData[] = [
         tag: "IMAGEN HTTPS",
         title: "Imágenes externas validadas",
         description:
-          "url-safety.ts exige HTTPS, bloquea destinos SSRF/XSS y renderiza la imagen con referrerPolicy no-referrer y fallback vectorial.",
+          "Las imágenes HTTPS se verifican automáticamente para proteger tu privacidad y muestran un icono limpio si no hay conexión.",
       },
     ],
     relatedBlogSlugs: [
@@ -373,12 +374,12 @@ export const FEATURES_DATA: FeaturePageData[] = [
       "metodo bola de nieve deudas",
       "registro de abonos",
     ],
-    updatedAt: "2026-12-04",
+    updatedAt: "2026-12-13",
     keyMetrics: [
       {
         label: "Acceso Directo",
-        value: "Barra V2.3",
-        detail: "Promovida a BottomNavV2 y atajo rápido Alt+D",
+        value: "Barra Principal",
+        detail: "Acceso en un toque y atajo rápido Alt+D",
       },
       {
         label: "Amortización",
@@ -388,7 +389,7 @@ export const FEATURES_DATA: FeaturePageData[] = [
       {
         label: "Protección",
         value: "Papelera 30d",
-        detail: "Borrado suave en 2 pasos (120s) + Bola de Nieve / Avalancha",
+        detail: "Recuperación ante borrado + Bola de Nieve / Avalancha",
       },
     ],
     problemStatement: {
@@ -477,7 +478,7 @@ export const FEATURES_DATA: FeaturePageData[] = [
       "app de finanzas codigo abierto",
       "cifrado aes gcm 256 finanzas",
     ],
-    updatedAt: "2026-12-04",
+    updatedAt: "2026-12-13",
     keyMetrics: [
       {
         label: "Cifrado de Respaldo",
@@ -485,21 +486,21 @@ export const FEATURES_DATA: FeaturePageData[] = [
         detail: "WebCrypto AES-GCM + PBKDF2 100,000 rondas",
       },
       {
-        label: "Conectores IA",
-        value: "MCP v2 · 31 Tools",
-        detail: "12 Scopes OAuth 2.1 · Solo Lectura · 2FA aal2 · Kill Switch",
+        label: "Privacidad & Cuenta",
+        value: "Borrado Real",
+        detail: "Alertas sin montos, modo privado PDF/CSV y baja definitiva en Ajustes",
       },
       {
-        label: "Calidad & SECURITY",
-        value: "0 Vulnerabilidades",
-        detail: "npm audit limpio · 472 Pruebas · 67 suites · SECURITY.md",
+        label: "Calidad & Audit Gate",
+        value: "537 Pruebas",
+        detail: "90 suites PASS · Audit Gate 100/100 · 0 vulnerabilidades",
       },
     ],
     problemStatement: {
       heading: "Tu patrimonio personal no debería ser el producto de una empresa de datos",
       paragraphs: [
         "La mayoría de las aplicaciones financieras «gratuitas» monetizan tus datos: exigen crear una cuenta en sus servidores, almacenan tu historial de ingresos y gastos en texto plano en la nube y comparten perfiles de consumo con redes publicitarias o brókers de crédito.",
-        "Finance Pal adopta arquitectura 100% Local-First bajo licencia MIT y política pública SECURITY.md: cifrado WebCrypto AES-256 en cliente, comprobantes privados validados por magic bytes (receipts_hardening) y un Conector Universal MCP v2 opcional con 31 herramientas y 12 scopes, protegido por OAuth 2.1 + PKCE, verificación 2FA (aal2), modo Solo Lectura por defecto, borrado suave en 2 pasos (120s), Papelera de 30 días y Kill Switch instantáneo. La auditoría de dependencias registra 0 vulnerabilidades y la suite suma 67 suites / 472 pruebas automatizadas.",
+        "Finance Pal adopta arquitectura 100% Local-First bajo licencia MIT y política pública SECURITY.md: cifrado WebCrypto AES-256 en cliente, notificaciones y exportaciones privadas por defecto (sin exponer montos en pantalla bloqueada ni en reportes discretos), eliminación definitiva y auditable de cuenta desde Ajustes > Seguridad y Conector Universal MCP v2 opcional en Solo Lectura con Kill Switch. La suite suma 90 suites y 537 pruebas automatizadas con 0 vulnerabilidades.",
       ],
     },
     architectureSteps: [

@@ -4,30 +4,33 @@ import React, { useState } from "react";
 import {
   Download,
   ArrowUpRight,
-  ShieldCheck,
   Sparkles,
   Eye,
   EyeOff,
   Check,
-  Lock,
   PieChart,
   Landmark,
   Wallet,
   Coins,
   Bot,
   Power,
-  Trash2,
+  FileSpreadsheet,
+  FileText,
+  SlidersHorizontal,
+  AlertTriangle,
+  Plus,
+  RotateCcw,
 } from "lucide-react";
 import { EditorialHighlight, ScrollParallaxStage } from "@/components/editorial-motion";
-import { openReleaseModal } from "@/components/release-announcement";
+import { openReleaseModal, prefetchReleaseModal } from "@/components/release-announcement";
 
-type LedgerMode = "patrimonio" | "mcp" | "cuentas" | "cifrado";
+type LedgerMode = "resumen" | "presupuestos" | "cuentas" | "reportes";
 
 const ACCOUNT_SLICES = [
   {
     id: "banco",
     label: "Banco Principal",
-    rule: "Tarjeta · Transferencia CLABE",
+    rule: "Tarjeta y transferencias",
     amount: "$62,400.00",
     pct: 50.1,
     colorVar: "hsl(var(--semantic-income))",
@@ -37,8 +40,8 @@ const ACCOUNT_SLICES = [
   },
   {
     id: "reserva",
-    label: "Reserva Digital",
-    rule: "Solo Transferencia / Otro",
+    label: "Ahorro Digital",
+    rule: "Reserva separada",
     amount: "$49,700.00",
     pct: 39.9,
     colorVar: "hsl(var(--semantic-invest))",
@@ -48,8 +51,8 @@ const ACCOUNT_SLICES = [
   },
   {
     id: "efectivo",
-    label: "Efectivo & Arqueo",
-    rule: "Efectivo · Automático",
+    label: "Efectivo en Mano",
+    rule: "Billetes y monedas",
     amount: "$12,490.00",
     pct: 10.0,
     colorVar: "hsl(var(--semantic-warning))",
@@ -59,60 +62,70 @@ const ACCOUNT_SLICES = [
   },
 ] as const;
 
-export function Hero({ version, githubUrl }: { version: string; githubUrl: string }) {
-  const [ledgerMode, setLedgerMode] = useState<LedgerMode>("patrimonio");
+export function Hero({ version }: { version: string }) {
+  const [ledgerMode, setLedgerMode] = useState<LedgerMode>("resumen");
   const [privacyMask, setPrivacyMask] = useState(false);
   const [activeSliceId, setActiveSliceId] = useState<string>("banco");
-  const [mcpReadOnly, setMcpReadOnly] = useState(true);
-  const [mcpKillSwitch, setMcpKillSwitch] = useState(true);
-  const [activeMcpClient, setActiveMcpClient] = useState<"Claude" | "ChatGPT" | "Gemini">("Claude");
+  const [extraFoodSpend, setExtraFoodSpend] = useState(0);
+  const [reportTab, setReportTab] = useState<"export" | "ai">("export");
+  const [hideExportAmounts, setHideExportAmounts] = useState(false);
+  const [aiReadOnly, setAiReadOnly] = useState(true);
+  const [aiEnabled, setAiEnabled] = useState(true);
+  const [activeAiClient, setActiveAiClient] = useState<"Claude" | "ChatGPT" | "Gemini">("Claude");
 
   const activeSlice =
     ACCOUNT_SLICES.find((slice) => slice.id === activeSliceId) ?? ACCOUNT_SLICES[0];
 
+  const foodLimit = 3200;
+  const foodSpent = 2450 + extraFoodSpend;
+  const foodPct = Math.round((foodSpent / foodLimit) * 100);
+  const foodStatus =
+    foodPct >= 100 ? "exceeded" : foodPct >= 80 ? "warning" : "ok";
+
+  const formatMoney = (val: number) =>
+    `$${val.toLocaleString("en-US")}`;
+
   return (
     <section id="top" className="relative pt-8 pb-16 lg:pt-14 lg:pb-24 border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Composición Asimétrica de 12 Columnas (7 Columnas Manifiesto / 5 Columnas Escenario Interactivo) */}
+        {/* Composición Asimétrica de 12 Columnas (7 Columnas Presentación / 5 Columnas Vista Previa) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Columna Editorial Principal (7 Columnas — De-Boxed sobre el lienzo, pintado inmediato LCP) */}
+          {/* Columna Principal (7 Columnas) */}
           <div className="lg:col-span-7 space-y-6 text-left">
             <div className="fp-hero-enter inline-flex items-center gap-2 px-3 py-1 rounded-full bg-muted border border-border text-xs font-mono text-muted-foreground">
-              <span className="text-primary font-semibold">00 / MANIFIESTO</span>
+              <span className="text-primary font-semibold">Gratis y sin anuncios</span>
               <span>·</span>
-              <span>Cero servidores intermediarios</span>
+              <span>Funciona sin internet</span>
             </div>
 
             <h1 className="font-display-v2 font-bold text-fluid-hero text-foreground tracking-[-0.035em] leading-[1.04] text-balance">
               <span className="block text-xs sm:text-sm font-mono font-semibold uppercase tracking-[0.14em] text-primary mb-3">
-                Finance Pal · App de Finanzas Personales Gratis y Privada
+                Finance Pal · Tu app de finanzas personales gratis y privada
               </span>
-              Claridad patrimonial y{" "}
+              Ordena tu dinero con{" "}
               <EditorialHighlight className="italic font-semibold text-primary">
-                soberanía total
-              </EditorialHighlight>{" "}
-              en tu propio dispositivo.
+                claridad y calma
+              </EditorialHighlight>
+              , siempre en tu dispositivo.
             </h1>
 
             <p className="text-muted-foreground editorial-text-hover text-base sm:text-lg max-w-[60ch] leading-relaxed text-pretty font-sans">
-              La relación con tu dinero exige serenidad intelectual, no ruido visual. Finance Pal{" "}
-              combina la disciplina de un{" "}
-              <EditorialHighlight>cuaderno financiero de alta dirección</EditorialHighlight> con{" "}
-              almacenamiento <EditorialHighlight>100% Local-First</EditorialHighlight>,{" "}
-              <EditorialHighlight>MCP v2 con 31 herramientas</EditorialHighlight> (Claude, ChatGPT
-              y Gemini) en Solo Lectura por defecto con OAuth 2.1,{" "}
-              <EditorialHighlight>metas enriquecidas con imágenes HTTPS seguras</EditorialHighlight>{" "}
-              y criptografía <EditorialHighlight>WebCrypto AES-GCM de 256 bits</EditorialHighlight>.
+              Anota gastos en segundos, pon{" "}
+              <EditorialHighlight>límites mensuales con alertas</EditorialHighlight>, ahorra para
+              tus <EditorialHighlight>metas</EditorialHighlight>, lleva el control de tus{" "}
+              <EditorialHighlight>deudas</EditorialHighlight> y descarga{" "}
+              <EditorialHighlight>reportes listos en PDF o Excel</EditorialHighlight>. Sin conectar
+              tus bancos, sin publicidad y gratis para siempre.
             </p>
 
-            {/* Botones de Acción con Micro-Física Táctil y Alineación Óptica */}
+            {/* Botones de Acción */}
             <div className="fp-hero-enter-delay-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
               <a
                 href="#descarga"
                 className="inline-flex items-center justify-center gap-2.5 ps-6 pe-5 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-primary-foreground bg-primary hover:brightness-105 tactile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring group"
                 style={{ boxShadow: "var(--shadow-border)" }}
               >
-                <span>Descargar APK v{version}</span>
+                <span>Descargar para Android v{version}</span>
                 <Download
                   className="w-4 h-4 transition-transform duration-150 ease-out group-hover:translate-y-0.5"
                   strokeWidth={2}
@@ -125,9 +138,9 @@ export function Hero({ version, githubUrl }: { version: string; githubUrl: strin
                 target="_blank"
                 className="inline-flex items-center justify-center gap-2.5 ps-5 pe-4 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-foreground bg-card hover:bg-muted border border-border hover:border-primary/40 tactile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring group"
               >
-                <span>Abrir Web App</span>
+                <span>Usar en el navegador</span>
                 <span className="text-[11px] px-2 py-0.5 rounded-md bg-muted text-primary font-mono border border-border">
-                  PWA
+                  Web
                 </span>
                 <ArrowUpRight
                   className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-transform duration-150 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -138,20 +151,23 @@ export function Hero({ version, githubUrl }: { version: string; githubUrl: strin
               <button
                 type="button"
                 onClick={() => openReleaseModal()}
+                onMouseEnter={() => prefetchReleaseModal()}
+                onFocus={() => prefetchReleaseModal()}
+                onTouchStart={() => prefetchReleaseModal()}
                 className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted/70 tactile-press cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <Sparkles className="w-4 h-4 text-editorial-amber" strokeWidth={1.75} />
-                <span>Explorar dossier v{version}</span>
+                <span>Novedades y ficha técnica v{version}</span>
               </button>
             </div>
 
-            {/* Telemetría De-Boxed sobre el lienzo con líneas divisorias de 1px */}
+            {/* Indicadores claros para cualquier usuario */}
             <div className="fp-hero-enter-delay-2 pt-6 mt-4 border-t border-border grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6">
               {[
-                { label: "Criptografía Local", value: "AES-256", sub: "PBKDF2 100k rondas" },
-                { label: "Conector IA MCP v2", value: "31 Tools", sub: "12 lectura · 19 escritura" },
-                { label: "Auditoría Dependencias", value: "0 Vulnerab.", sub: "30 alertas cerradas · Zod 4" },
-                { label: "Suite Verificada", value: "472 Tests", sub: "67 suites · Vitest 5" },
+                { label: "Costo", value: "$0", sub: "Gratis y sin anuncios" },
+                { label: "Sin internet", value: "100% Offline", sub: "Incluso en modo avión" },
+                { label: "Reportes", value: "PDF y Excel", sub: "Listos en un toque" },
+                { label: "Privacidad", value: "Solo tuyo", sub: "Sin conectar bancos" },
               ].map((stat) => (
                 <div key={stat.label} className="space-y-1 group cursor-default">
                   <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-muted-foreground block truncate">
@@ -166,24 +182,24 @@ export function Hero({ version, githubUrl }: { version: string; githubUrl: strin
             </div>
           </div>
 
-          {/* Columna de Escenario Interactivo (5 Columnas — Cuaderno de Auditoría en Vivo) */}
+          {/* Columna de Vista Previa Interactiva (5 Columnas) */}
           <ScrollParallaxStage intensity={16} className="lg:col-span-5">
             <div className="rounded-2xl bg-card border border-border border-t-white/15 p-4 sm:p-6 editorial-surface space-y-4 sm:space-y-5">
-              {/* Cabecera del inspector */}
+              {/* Cabecera */}
               <div className="flex items-center justify-between gap-2 pb-4 border-b border-border">
                 <div className="min-w-0 flex-1">
                   <span className="text-[10px] font-mono uppercase tracking-widest text-primary font-semibold block truncate">
-                    Inspector Patrimonial Interactivo
+                    Vista previa interactiva
                   </span>
                   <h2 className="font-display font-bold text-base sm:text-lg text-foreground tracking-tight truncate">
-                    Hoja de Balance Mensual
+                    Tu mes en Finance Pal
                   </h2>
                 </div>
                 <button
                   type="button"
                   onClick={() => setPrivacyMask((p) => !p)}
-                  aria-label={privacyMask ? "Mostrar importes" : "Ocultar importes (Modo Privado)"}
-                  title="Probar modo de privacidad instantáneo"
+                  aria-label={privacyMask ? "Mostrar importes" : "Ocultar importes (Modo Discreto)"}
+                  title="Probar modo discreto al instante"
                   className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-muted border border-border text-xs font-mono text-muted-foreground hover:text-foreground tactile-press cursor-pointer shrink-0"
                 >
                   {privacyMask ? (
@@ -191,21 +207,21 @@ export function Hero({ version, githubUrl }: { version: string; githubUrl: strin
                   ) : (
                     <Eye className="w-3.5 h-3.5 text-primary" strokeWidth={1.75} />
                   )}
-                  <span>{privacyMask ? "Discreto" : "Visible"}</span>
+                  <span>{privacyMask ? "Oculto" : "Modo discreto"}</span>
                 </button>
               </div>
 
-              {/* Selector segmentado de vista (4 módulos interactivos v2.3.0) */}
+              {/* Selector de 4 vistas amigables */}
               <div
                 role="tablist"
-                aria-label="Vistas del cuaderno interactivo"
+                aria-label="Vistas de ejemplo de Finance Pal"
                 className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-muted border border-border text-[10px] sm:text-xs font-medium"
               >
                 {[
-                  { id: "patrimonio", label: "Balance", icon: Sparkles },
-                  { id: "mcp", label: "MCP IA", icon: Bot },
+                  { id: "resumen", label: "Resumen", icon: Sparkles },
+                  { id: "presupuestos", label: "Límites", icon: SlidersHorizontal },
                   { id: "cuentas", label: "Cuentas", icon: PieChart },
-                  { id: "cifrado", label: "AES-256", icon: ShieldCheck },
+                  { id: "reportes", label: "PDF e IA", icon: FileText },
                 ].map((tab) => {
                   const Icon = tab.icon;
                   const active = ledgerMode === tab.id;
@@ -229,13 +245,13 @@ export function Hero({ version, githubUrl }: { version: string; githubUrl: strin
                 })}
               </div>
 
-              {/* Contenido del escenario según pestaña */}
-              {ledgerMode === "patrimonio" && (
+              {/* 1. Resumen */}
+              {ledgerMode === "resumen" && (
                 <div className="space-y-4">
                   <div className="pb-4 border-b border-border flex flex-wrap items-baseline justify-between gap-2">
                     <div className="min-w-0">
                       <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-muted-foreground block truncate">
-                        Patrimonio Neto Consolidado
+                        Dinero disponible total
                       </span>
                       <div className="font-display font-bold text-2xl sm:text-4xl text-foreground font-mono-tabular tracking-tight mt-1 truncate">
                         {privacyMask ? "••••••••" : "$124,590.00"}
@@ -246,12 +262,11 @@ export function Hero({ version, githubUrl }: { version: string; githubUrl: strin
                     </span>
                   </div>
 
-                  {/* Matriz Semántica Financiera con líneas de 1px */}
                   <div className="divide-y divide-border text-xs">
                     <div className="py-2.5 flex items-center justify-between gap-2 editorial-text-hover">
                       <div className="flex items-center gap-2 min-w-0">
                         <span className="w-2 h-2 rounded-full bg-editorial-emerald shrink-0" />
-                        <span className="font-medium text-foreground truncate">Ingresos y Liquidez</span>
+                        <span className="font-medium text-foreground truncate">Ingresos del mes</span>
                       </div>
                       <span className="font-mono-tabular font-semibold text-editorial-emerald shrink-0 text-right">
                         {privacyMask ? "••••••" : "+$48,200.00"}
@@ -260,7 +275,7 @@ export function Hero({ version, githubUrl }: { version: string; githubUrl: strin
                     <div className="py-2.5 flex items-center justify-between gap-2 editorial-text-hover">
                       <div className="flex items-center gap-2 min-w-0">
                         <span className="w-2 h-2 rounded-full bg-editorial-terracotta shrink-0" />
-                        <span className="font-medium text-foreground truncate">Egresos Operativos (15 SVG)</span>
+                        <span className="font-medium text-foreground truncate">Gastos del mes</span>
                       </div>
                       <span className="font-mono-tabular font-semibold text-editorial-terracotta shrink-0 text-right">
                         {privacyMask ? "••••••" : "-$16,410.00"}
@@ -269,7 +284,7 @@ export function Hero({ version, githubUrl }: { version: string; githubUrl: strin
                     <div className="py-2.5 flex items-center justify-between gap-2 editorial-text-hover">
                       <div className="flex items-center gap-2 min-w-0">
                         <span className="w-2 h-2 rounded-full bg-editorial-cobalt shrink-0" />
-                        <span className="font-medium text-foreground truncate">Inversión &amp; Reserva Activa</span>
+                        <span className="font-medium text-foreground truncate">Ahorro y reservas</span>
                       </div>
                       <span className="font-mono-tabular font-semibold text-editorial-cobalt shrink-0 text-right">
                         {privacyMask ? "••••••" : "$92,800.00"}
@@ -277,10 +292,9 @@ export function Hero({ version, githubUrl }: { version: string; githubUrl: strin
                     </div>
                   </div>
 
-                  {/* Barra con desaceleración exponencial (.spring-bar) */}
                   <div className="pt-2 space-y-1.5">
                     <div className="flex justify-between text-[11px] font-mono text-muted-foreground">
-                      <span>Tasa de retención mensual</span>
+                      <span>Porcentaje ahorrado este mes</span>
                       <span className="text-foreground font-semibold tabular-nums">65.9%</span>
                     </div>
                     <div className="h-2 w-full rounded-full bg-muted overflow-hidden p-0.5 border border-border">
@@ -290,11 +304,116 @@ export function Hero({ version, githubUrl }: { version: string; githubUrl: strin
                 </div>
               )}
 
+              {/* 2. Presupuestos Mensuales (Novedad v2.4.0) */}
+              {ledgerMode === "presupuestos" && (
+                <div className="space-y-3 text-xs">
+                  <div className="flex items-center justify-between gap-2 pb-1 border-b border-border text-[11px] font-mono text-muted-foreground">
+                    <span className="truncate">PRESUPUESTOS DEL MES · NUEVO v2.4</span>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {extraFoodSpend > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => setExtraFoodSpend(0)}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-muted border border-border text-[10px] text-muted-foreground hover:text-foreground cursor-pointer tactile-press"
+                          title="Reiniciar prueba"
+                        >
+                          <RotateCcw className="w-2.5 h-2.5" strokeWidth={1.75} />
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setExtraFoodSpend((v) => Math.min(v + 150, 900))}
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-primary text-primary-foreground text-[10px] font-semibold cursor-pointer tactile-press"
+                      >
+                        <Plus className="w-2.5 h-2.5" strokeWidth={2.2} />
+                        <span>Probar gasto $150</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Categoría interactiva: Alimentación */}
+                  <div className="p-3 rounded-xl bg-muted/60 border border-border space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-foreground">Alimentación</span>
+                      <span
+                        className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full border border-border bg-card ${
+                          foodStatus === "exceeded"
+                            ? "text-editorial-terracotta"
+                            : foodStatus === "warning"
+                            ? "text-editorial-amber"
+                            : "text-editorial-emerald"
+                        }`}
+                      >
+                        {foodStatus === "exceeded"
+                          ? `${foodPct}% · Límite superado`
+                          : foodStatus === "warning"
+                          ? `${foodPct}% · Aviso al 80%`
+                          : `${foodPct}% · En orden`}
+                      </span>
+                    </div>
+                    <div className="h-2 w-full rounded-full bg-card overflow-hidden border border-border">
+                      <div
+                        className={`h-full rounded-full spring-bar ${
+                          foodStatus === "exceeded"
+                            ? "bg-editorial-terracotta"
+                            : foodStatus === "warning"
+                            ? "bg-editorial-amber"
+                            : "bg-editorial-emerald"
+                        }`}
+                        style={{ width: `${Math.min(foodPct, 100)}%` }}
+                      />
+                    </div>
+                    <div className="flex justify-between text-[11px] font-mono-tabular text-muted-foreground">
+                      <span>Gastado: {privacyMask ? "••••" : formatMoney(foodSpent)}</span>
+                      <span>Límite: {privacyMask ? "••••" : formatMoney(foodLimit)}</span>
+                    </div>
+
+                    {foodStatus !== "ok" && (
+                      <div
+                        className={`mt-1 px-2.5 py-1.5 rounded-lg border text-[11px] flex items-center gap-1.5 ${
+                          foodStatus === "exceeded"
+                            ? "bg-card border-editorial-terracotta/40 text-editorial-terracotta"
+                            : "bg-card border-editorial-amber/40 text-editorial-amber"
+                        }`}
+                      >
+                        <AlertTriangle className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
+                        <span>
+                          {foodStatus === "exceeded"
+                            ? "La app te avisa antes de guardar que ya pasaste tu límite."
+                            : "Alerta preventiva: superaste el 80% de tu límite mensual."}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Otras 2 categorías fijas de referencia */}
+                  <div className="divide-y divide-border">
+                    {[
+                      { name: "Salidas y ocio", spent: "$1,260", limit: "$1,500", pct: 84, bar: "bg-editorial-amber", text: "text-editorial-amber", label: "84% · Cerca del límite" },
+                      { name: "Transporte", spent: "$780", limit: "$1,400", pct: 56, bar: "bg-editorial-emerald", text: "text-editorial-emerald", label: "56% · En orden" },
+                    ].map((row) => (
+                      <div key={row.name} className="py-2.5 space-y-1.5">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="font-medium text-foreground">{row.name}</span>
+                          <span className={`font-mono-tabular text-[11px] font-semibold ${row.text}`}>
+                            {privacyMask ? "••••" : `${row.spent} / ${row.limit}`} · {row.label}
+                          </span>
+                        </div>
+                        <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
+                          <div className={`h-full rounded-full ${row.bar}`} style={{ width: `${row.pct}%` }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* 3. Cuentas */}
               {ledgerMode === "cuentas" && (
                 <div className="space-y-3 text-xs">
                   <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground pb-1 border-b border-border">
-                    <span className="truncate">DONUTCHART SVG · DISTRIBUCIÓN</span>
-                    <span className="text-primary font-semibold tabular-nums shrink-0">100.0% exacto</span>
+                    <span className="truncate">REPARTO DE TU DINERO</span>
+                    <span className="text-primary font-semibold tabular-nums shrink-0">100% total</span>
                   </div>
 
                   <div className="flex items-center gap-4 p-3 rounded-xl bg-muted/60 border border-border">
@@ -340,14 +459,14 @@ export function Hero({ version, githubUrl }: { version: string; githubUrl: strin
                           {activeSlice.pct.toFixed(1)}%
                         </span>
                         <span className="text-[9px] font-mono text-muted-foreground uppercase">
-                          Cuota
+                          Del total
                         </span>
                       </div>
                     </div>
 
                     <div className="flex-1 min-w-0 space-y-1">
                       <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground block">
-                        Cuenta seleccionada
+                        Cuenta elegida
                       </span>
                       <div className={`font-semibold text-sm truncate ${activeSlice.textClass}`}>
                         {activeSlice.label}
@@ -355,8 +474,8 @@ export function Hero({ version, githubUrl }: { version: string; githubUrl: strin
                       <div className="font-mono-tabular font-bold text-base text-foreground">
                         {privacyMask ? "••••••" : activeSlice.amount}
                       </div>
-                      <div className="text-[10px] font-mono text-muted-foreground truncate">
-                        Regla QuickSheet: {activeSlice.rule}
+                      <div className="text-[11px] text-muted-foreground truncate">
+                        {activeSlice.rule}
                       </div>
                     </div>
                   </div>
@@ -389,144 +508,161 @@ export function Hero({ version, githubUrl }: { version: string; githubUrl: strin
                       );
                     })}
                   </div>
+
+                  <p className="text-[11px] text-muted-foreground pt-1">
+                    Si mueves dinero entre tus propias cuentas, tu total real se mantiene intacto.
+                  </p>
                 </div>
               )}
 
-              {ledgerMode === "mcp" && (
+              {/* 4. Reportes PDF/Excel y Asistente IA opcional */}
+              {ledgerMode === "reportes" && (
                 <div className="space-y-3 text-xs">
-                  <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground pb-1 border-b border-border">
-                    <span className="truncate">CONECTOR MCP · OAUTH 2.1 + PKCE</span>
+                  <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-muted border border-border text-[11px] font-medium">
                     <button
                       type="button"
-                      onClick={() => setMcpKillSwitch((prev) => !prev)}
-                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[10px] font-semibold cursor-pointer tactile-press shrink-0 ${
-                        mcpKillSwitch
-                          ? "bg-muted border-border text-editorial-emerald"
-                          : "bg-muted border-border text-editorial-terracotta"
+                      onClick={() => setReportTab("export")}
+                      className={`py-1.5 px-2 rounded-lg inline-flex items-center justify-center gap-1.5 cursor-pointer tactile-press ${
+                        reportTab === "export"
+                          ? "bg-card text-foreground font-semibold border border-border shadow-xs"
+                          : "text-muted-foreground hover:text-foreground"
                       }`}
                     >
-                      <Power className="w-3 h-3" strokeWidth={1.75} />
-                      <span>{mcpKillSwitch ? "Kill Switch: ON" : "Kill Switch: OFF"}</span>
+                      <FileSpreadsheet className="w-3.5 h-3.5 text-primary" strokeWidth={1.75} />
+                      <span>PDF y Excel</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setReportTab("ai")}
+                      className={`py-1.5 px-2 rounded-lg inline-flex items-center justify-center gap-1.5 cursor-pointer tactile-press ${
+                        reportTab === "ai"
+                          ? "bg-card text-foreground font-semibold border border-border shadow-xs"
+                          : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      <Bot className="w-3.5 h-3.5 text-editorial-cobalt" strokeWidth={1.75} />
+                      <span>Asistente IA</span>
                     </button>
                   </div>
 
-                  {/* Clientes IA autorizados */}
-                  <div className="grid grid-cols-3 gap-1.5 font-mono text-[11px]">
-                    {(["Claude", "ChatGPT", "Gemini"] as const).map((client) => (
-                      <button
-                        key={client}
-                        type="button"
-                        onClick={() => setActiveMcpClient(client)}
-                        className={`py-1.5 px-2 rounded-lg border text-center cursor-pointer tactile-press truncate ${
-                          activeMcpClient === client
-                            ? "bg-card text-foreground border-primary font-semibold"
-                            : "bg-muted/60 text-muted-foreground border-border hover:text-foreground"
-                        }`}
-                      >
-                        {client}
-                      </button>
-                    ))}
-                  </div>
-
-                  {/* Controles de seguridad Solo Lectura */}
-                  <div className="p-3.5 rounded-xl bg-muted/60 border border-border space-y-2.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="min-w-0">
-                        <span className="font-semibold text-foreground block truncate">
-                          Modo Solo Lectura ({activeMcpClient})
-                        </span>
-                        <span className="text-[11px] text-muted-foreground block">
-                          {mcpKillSwitch
-                            ? mcpReadOnly
-                              ? "12 tools read · 6 de 12 scopes mcp:read:* (2FA aal2)"
-                              : "31 tools total · 12 scopes (incl. mcp:write:accounts)"
-                            : "Acceso MCP suspendido inmediatamente"}
-                        </span>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setMcpReadOnly((prev) => !prev)}
-                        className="px-2.5 py-1 rounded-lg bg-card border border-border text-[11px] font-mono font-semibold text-primary cursor-pointer tactile-press shrink-0"
-                      >
-                        {mcpReadOnly ? "Solo Lectura" : "Escritura"}
-                      </button>
-                    </div>
-
-                    <div className="pt-2 border-t border-border grid grid-cols-3 gap-2 text-[10px] font-mono-tabular text-center">
-                      <div className="p-1.5 rounded-lg bg-card border border-border">
-                        <span className="text-muted-foreground block">HERRAMIENTAS</span>
-                        <span className="font-bold text-foreground">
-                          {privacyMask ? "••" : mcpReadOnly ? "12 read" : "31 total"}
-                        </span>
-                      </div>
-                      <div className="p-1.5 rounded-lg bg-card border border-border">
-                        <span className="text-muted-foreground block">CONCESIONES</span>
-                        <span className="font-bold text-foreground">3 / 5 máx</span>
-                      </div>
-                      <div className="p-1.5 rounded-lg bg-card border border-border flex flex-col items-center justify-center">
-                        <span className="text-muted-foreground inline-flex items-center gap-1">
-                          <Trash2 className="w-2.5 h-2.5" strokeWidth={1.75} />
-                          PAPELERA
-                        </span>
-                        <span className="font-bold text-editorial-amber">30 días</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {ledgerMode === "cifrado" && (
-                <div className="space-y-3 text-xs font-mono">
-                  <div className="p-3.5 rounded-xl bg-muted/60 border border-border space-y-2">
-                    <div className="flex items-center justify-between gap-2 text-foreground font-semibold">
-                      <span className="inline-flex items-center gap-1.5 truncate">
-                        <Lock className="w-3.5 h-3.5 text-primary shrink-0" strokeWidth={1.75} />
-                        <span className="truncate">Bóveda Local WebCrypto</span>
-                      </span>
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-card border border-border text-primary shrink-0">
-                        VERIFICADO
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-muted-foreground font-sans leading-relaxed">
-                      Cada registro se cifra en tu dispositivo antes de guardarse en SQLite o
-                      IndexedDB; los comprobantes se comprimen a 5 MB con refs privadas sb:receipts.
-                    </p>
-                    <div className="pt-2 border-t border-border space-y-1 text-[11px] tabular-nums">
-                      <div className="flex justify-between gap-2">
-                        <span className="text-muted-foreground">Algoritmo:</span>
-                        <span className="text-foreground">AES-GCM 256-bit</span>
-                      </div>
-                      <div className="flex justify-between gap-2">
-                        <span className="text-muted-foreground">Derivación KDF:</span>
-                        <span className="text-foreground">PBKDF2 · 100,000 iter.</span>
-                      </div>
-                      <div className="flex justify-between gap-2">
-                        <span className="text-muted-foreground">Comprobantes:</span>
-                        <span className="text-foreground">Magic Bytes · ≤ 5 MB</span>
-                      </div>
-                      <div className="flex justify-between gap-2">
-                        <span className="text-muted-foreground">Divulgación:</span>
-                        <a
-                          href={`${githubUrl}/blob/main/SECURITY.md`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-editorial-emerald font-semibold hover:underline"
+                  {reportTab === "export" ? (
+                    <div className="p-3.5 rounded-xl bg-muted/60 border border-border space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <div>
+                          <span className="font-semibold text-foreground block">
+                            Reporte mensual listo para compartir
+                          </span>
+                          <span className="text-[11px] text-muted-foreground">
+                            Descarga en PDF limpio o tabla para Excel
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setHideExportAmounts((v) => !v)}
+                          className={`px-2 py-1 rounded-lg border text-[10px] font-mono cursor-pointer tactile-press shrink-0 ${
+                            hideExportAmounts
+                              ? "bg-card border-editorial-amber/50 text-editorial-amber font-semibold"
+                              : "bg-card border-border text-muted-foreground"
+                          }`}
                         >
-                          SECURITY.md ↗
-                        </a>
+                          {hideExportAmounts ? "Montos ocultos" : "Ocultar montos"}
+                        </button>
+                      </div>
+
+                      <div className="space-y-1.5 pt-2 border-t border-border text-[11px]">
+                        {[
+                          { label: "Resumen de ingresos y gastos", val: hideExportAmounts ? "••••" : "+$31,790" },
+                          { label: "Presupuestos vs. gasto real", val: hideExportAmounts ? "••••" : "85% usado" },
+                          { label: "Gastos por categoría", val: "15 categorías" },
+                          { label: "Principales movimientos del mes", val: "Sin traspasos" },
+                        ].map((row) => (
+                          <div key={row.label} className="flex items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-1.5 text-foreground">
+                              <Check className="w-3 h-3 text-primary shrink-0" strokeWidth={2} />
+                              <span>{row.label}</span>
+                            </span>
+                            <span className="font-mono-tabular text-muted-foreground shrink-0">{row.val}</span>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="flex items-center gap-2 pt-1 text-[10px] font-mono">
+                        <span className="px-2 py-1 rounded-md bg-card border border-border text-primary font-semibold">
+                          PDF Mensual
+                        </span>
+                        <span className="px-2 py-1 rounded-md bg-card border border-border text-foreground font-semibold">
+                          Excel (CSV)
+                        </span>
                       </div>
                     </div>
-                  </div>
+                  ) : (
+                    <div className="p-3.5 rounded-xl bg-muted/60 border border-border space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-semibold text-foreground">Conexión opcional con tu IA</span>
+                        <button
+                          type="button"
+                          onClick={() => setAiEnabled((prev) => !prev)}
+                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[10px] font-semibold cursor-pointer tactile-press shrink-0 ${
+                            aiEnabled
+                              ? "bg-card border-border text-editorial-emerald"
+                              : "bg-card border-border text-editorial-terracotta"
+                          }`}
+                        >
+                          <Power className="w-3 h-3" strokeWidth={1.75} />
+                          <span>{aiEnabled ? "Activado" : "Apagado"}</span>
+                        </button>
+                      </div>
+
+                      <div className="grid grid-cols-3 gap-1.5 font-mono text-[11px]">
+                        {(["Claude", "ChatGPT", "Gemini"] as const).map((client) => (
+                          <button
+                            key={client}
+                            type="button"
+                            onClick={() => setActiveAiClient(client)}
+                            className={`py-1.5 px-2 rounded-lg border text-center cursor-pointer tactile-press truncate ${
+                              activeAiClient === client
+                                ? "bg-card text-foreground border-primary font-semibold"
+                                : "bg-card/60 text-muted-foreground border-border hover:text-foreground"
+                            }`}
+                          >
+                            {client}
+                          </button>
+                        ))}
+                      </div>
+
+                      <div className="flex items-center justify-between gap-2 pt-1 border-t border-border">
+                        <div className="min-w-0">
+                          <span className="font-medium text-foreground block truncate">
+                            Permiso para {activeAiClient}
+                          </span>
+                          <span className="text-[11px] text-muted-foreground block">
+                            {aiEnabled
+                              ? aiReadOnly
+                                ? "Solo puede responder preguntas sobre tus gastos."
+                                : "Puede ayudarte a anotar movimientos si tú lo autorizas."
+                              : "Desconectado con un toque."}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setAiReadOnly((prev) => !prev)}
+                          className="px-2.5 py-1 rounded-lg bg-card border border-border text-[11px] font-semibold text-primary cursor-pointer tactile-press shrink-0"
+                        >
+                          {aiReadOnly ? "Solo lectura" : "Puede anotar"}
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
 
-              {/* Pie del cuaderno */}
+              {/* Pie de la vista previa */}
               <div className="pt-3 border-t border-border flex items-center justify-between text-[11px] font-mono text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5">
                   <Check className="w-3.5 h-3.5 text-primary" strokeWidth={2} />
-                  <span>MCP v2 · 31 Tools · 99 SVG</span>
+                  <span>Gratis · Sin anuncios · Sin internet</span>
                 </span>
-                <span>SQLite · IDB · v{version}</span>
+                <span>v{version}</span>
               </div>
             </div>
           </ScrollParallaxStage>

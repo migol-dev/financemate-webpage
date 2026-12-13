@@ -1,8 +1,9 @@
 import { ArrowUpRight, Smartphone } from "lucide-react";
 import type { ReleaseInfo } from "@/lib/types";
-import { APK_SHA256_SHORT, APK_SIZE_LABEL } from "@/lib/release";
+import { APK_SIZE_LABEL } from "@/lib/release";
 import { EditorialHighlight, ScrollReveal } from "@/components/editorial-motion";
 import { DownloadCta } from "@/components/download-cta";
+import { OpenDossierButton } from "@/components/open-dossier-button";
 
 interface DownloadSectionProps {
   release: ReleaseInfo;
@@ -23,15 +24,15 @@ export function DownloadSection({ release, repoUrl }: DownloadSectionProps) {
             <div className="p-6 sm:p-8 rounded-2xl bg-card border border-border editorial-surface flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="space-y-1.5">
                 <span className="inline-block text-xs font-mono uppercase tracking-widest text-primary font-semibold">
-                  Ejecución Instantánea en Navegador
+                  Sin instalar nada
                 </span>
                 <h3 className="font-display font-bold text-2xl text-foreground">
-                  ¿Prefieres auditar tus finanzas sin instalar nada?
+                  ¿Prefieres usarla directo en tu navegador?
                 </h3>
                 <p className="text-muted-foreground editorial-text-hover text-sm max-w-[60ch]">
-                  La edición web de Finance Pal corre directamente en tu navegador con{" "}
-                  <EditorialHighlight>almacenamiento local IndexedDB</EditorialHighlight> y
-                  sincronización cifrada opcional.
+                  Abre Finance Pal al instante desde computadora o iPhone. Tus datos{" "}
+                  <EditorialHighlight>se guardan en tu propio equipo</EditorialHighlight> y puedes
+                  activar respaldo en la nube cuando quieras.
                 </p>
               </div>
               <div className="shrink-0 w-full md:w-auto">
@@ -62,27 +63,29 @@ export function DownloadSection({ release, repoUrl }: DownloadSectionProps) {
                 {/* Info side (7 Columnas) */}
                 <div className="lg:col-span-7 space-y-6">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-muted text-primary border border-border text-xs font-mono font-semibold uppercase tracking-wider">
-                    07 / DISTRIBUCIÓN OFICIAL ANDROID
+                    08 / DESCARGA GRATUITA
                   </div>
                   <h2 className="font-display-v2 font-bold text-fluid-h2 text-foreground text-balance">
                     Instala Finance Pal{" "}
                     <EditorialHighlight className="italic font-semibold text-primary">
                       v{release.version}
                     </EditorialHighlight>{" "}
-                    en tu dispositivo.
+                    en tu celular.
                   </h2>
                   <p className="text-muted-foreground editorial-text-hover text-sm sm:text-base max-w-[60ch] leading-relaxed">
-                    El paquete APK oficial es compatible desde Android 8.0 Oreo (API 26) hasta
-                    Android 16 (SDK 37) con <EditorialHighlight>Capacitor 9 Edge-to-Edge</EditorialHighlight>{" "}
-                    y opera <EditorialHighlight>100% desconectado de la red</EditorialHighlight>.
+                    El instalador oficial para Android pesa solo{" "}
+                    <EditorialHighlight>{APK_SIZE_LABEL}</EditorialHighlight>, funciona desde Android
+                    8 en adelante y opera{" "}
+                    <EditorialHighlight>100% sin internet</EditorialHighlight> para que anotes tus
+                    gastos donde estés.
                   </p>
 
                   {/* Specs grid */}
                   <div className="grid grid-cols-1 min-[420px]:grid-cols-3 gap-2.5 sm:gap-3 text-xs font-mono-tabular">
                     {[
-                      { label: "Edición", value: `v${release.version} · ${APK_SIZE_LABEL}` },
-                      { label: "Plataforma", value: "Android 8.0 – 16" },
-                      { label: "Licencia", value: "MIT Auditable" },
+                      { label: "Versión", value: `v${release.version} · ${APK_SIZE_LABEL}` },
+                      { label: "Compatible", value: "Android 8 o superior" },
+                      { label: "Precio", value: "Gratis para siempre" },
                     ].map((item) => (
                       <div
                         key={item.label}
@@ -103,8 +106,12 @@ export function DownloadSection({ release, repoUrl }: DownloadSectionProps) {
                     releasesPageUrl={releasesPageUrl}
                   />
 
-                  <div className="text-[11px] text-muted-foreground pt-2 border-t border-border font-mono-tabular">
-                    ✓ SHA-256 ({APK_SHA256_SHORT}...) verificado · Binario oficial: financemate.apk (v{release.version})
+                  <div className="text-[11px] text-muted-foreground pt-2 border-t border-border font-mono-tabular flex flex-wrap items-center gap-2">
+                    <span>✓ Descarga directa y oficial desde GitHub ·</span>
+                    <OpenDossierButton
+                      variant="link"
+                      label="Ver ficha técnica y verificación en el dossier"
+                    />
                   </div>
                 </div>
 
@@ -116,19 +123,19 @@ export function DownloadSection({ release, repoUrl }: DownloadSectionProps) {
                     </div>
                     <div>
                       <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground block">
-                        Protocolo de Instalación
+                        Guía Rápida
                       </span>
                       <h3 className="font-display font-bold text-base text-foreground">
-                        Puesta en marcha en 3 pasos
+                        Instálala en 3 pasos
                       </h3>
                     </div>
                   </div>
 
                   <ol className="divide-y divide-border text-xs text-muted-foreground">
                     {[
-                      "Descarga el archivo financemate.apk en tu teléfono Android.",
-                      'Autoriza la instalación desde tu navegador cuando el sistema lo solicite.',
-                      "Opera sin cuentas obligatorias; v2.3.0 incluye actualizador in-app en GitHub, MCP v2 con 31 herramientas y metas con imágenes HTTPS seguras.",
+                      "Pulsa «Descargar APK directo» para bajar la app en tu teléfono Android.",
+                      "Abre el archivo descargado y confirma la instalación si tu navegador te pide permiso.",
+                      "Empieza al instante sin registrarte: crea tus presupuestos mensuales, anota gastos y exporta reportes PDF o Excel cuando quieras.",
                     ].map((step, i) => (
                       <li key={i} className="py-3 flex items-start gap-3">
                         <span className="w-5 h-5 rounded-md bg-card text-primary border border-border flex items-center justify-center font-mono-tabular font-bold text-[11px] shrink-0">
@@ -140,10 +147,9 @@ export function DownloadSection({ release, repoUrl }: DownloadSectionProps) {
                   </ol>
 
                   <div className="p-3.5 rounded-xl bg-card border border-border text-[11px] leading-relaxed text-muted-foreground">
-                    <strong className="text-foreground">¿Vienes de la v2.2.0?</strong> Instala
-                    manualmente el APK v{release.version} una vez: corrige el{" "}
-                    <code className="font-mono text-primary">versionCode 20300</code> nativo y
-                    restablece las futuras detecciones automáticas in-app.
+                    <strong className="text-foreground">¿Ya usabas una versión anterior?</strong>{" "}
+                    Instala el nuevo archivo v{release.version} encima de tu app actual: conservarás
+                    todos tus movimientos, cuentas, metas y deudas intactos.
                   </div>
                 </div>
               </div>

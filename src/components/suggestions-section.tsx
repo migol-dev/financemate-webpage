@@ -43,17 +43,17 @@ function ReportForm({ type }: { type: ReportType }) {
       <div className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-muted/60 p-8 text-center">
         <CheckCircle2 className="h-9 w-9 text-primary" />
         <p className="font-display font-bold text-lg text-foreground">
-          {type === "bug" ? "Reporte técnico registrado" : "Propuesta registrada"}
+          {type === "bug" ? "Reporte enviado" : "Idea enviada"}
         </p>
         <p className="text-sm text-muted-foreground">
-          Gracias por contribuir a la evolución de Finance Pal.
+          Gracias por ayudarnos a mejorar Finance Pal.
         </p>
         <button
           type="button"
           className="mt-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-foreground bg-card border border-border hover:bg-muted tactile-press cursor-pointer"
           onClick={() => setStatus("idle")}
         >
-          Registrar otro mensaje
+          Enviar otro mensaje
         </button>
       </div>
     );
@@ -67,7 +67,7 @@ function ReportForm({ type }: { type: ReportType }) {
             htmlFor="report-author-name"
             className="block text-xs font-mono uppercase tracking-wider text-foreground mb-1.5 font-semibold"
           >
-            Nombre o Usuario GitHub
+            Tu nombre o apodo
           </label>
           <input
             id="report-author-name"
@@ -75,7 +75,7 @@ function ReportForm({ type }: { type: ReportType }) {
             type="text"
             autoComplete="name"
             className="fp-input"
-            placeholder="Ej. Marco Dev"
+            placeholder="Ej. Ana López"
             value={name}
             onChange={(e) => setName(e.target.value)}
           />
@@ -85,7 +85,7 @@ function ReportForm({ type }: { type: ReportType }) {
             htmlFor="report-app-version"
             className="block text-xs font-mono uppercase tracking-wider text-foreground mb-1.5 font-semibold"
           >
-            Versión de Finance Pal
+            Versión que usas
           </label>
           <select
             id="report-app-version"
@@ -94,11 +94,11 @@ function ReportForm({ type }: { type: ReportType }) {
             value={version}
             onChange={(e) => setVersion(e.target.value)}
           >
-            <option value={`v${APP_VERSION}`}>{`v${APP_VERSION} (Versión actual estable)`}</option>
-            <option value="v2.2.0">v2.2.0 (Anterior)</option>
+            <option value={`v${APP_VERSION}`}>{`v${APP_VERSION} (Versión actual)`}</option>
+            <option value="v2.3.0">v2.3.0 (Anterior)</option>
+            <option value="v2.2.0">v2.2.0</option>
             <option value="v2.1.0">v2.1.0</option>
-            <option value="v2.0.0">v2.0.0</option>
-            <option value="pwa-web">PWA / Web App / Conector MCP</option>
+            <option value="pwa-web">Versión Web / Navegador</option>
           </select>
         </div>
       </div>
@@ -107,7 +107,7 @@ function ReportForm({ type }: { type: ReportType }) {
           htmlFor="report-title"
           className="block text-xs font-mono uppercase tracking-wider text-foreground mb-1.5 font-semibold"
         >
-          {type === "bug" ? "Resumen del Error *" : "Título de tu Idea *"}
+          {type === "bug" ? "Resumen del problema *" : "Título de tu idea *"}
         </label>
         <input
           id="report-title"
@@ -116,8 +116,8 @@ function ReportForm({ type }: { type: ReportType }) {
           className="fp-input"
           placeholder={
             type === "bug"
-              ? "Ej. La app se cierra al abrir Metas"
-              : "Ej. Añadir widgets para pantalla de inicio"
+              ? "Ej. No pude abrir un reporte en mi celular"
+              : "Ej. Añadir recordatorios de pago cada quincena"
           }
           value={title}
           onChange={(e) => setTitle(e.target.value)}
@@ -131,7 +131,7 @@ function ReportForm({ type }: { type: ReportType }) {
           htmlFor="report-description"
           className="block text-xs font-mono uppercase tracking-wider text-foreground mb-1.5 font-semibold"
         >
-          Detalle Descriptivo *
+          Cuéntanos los detalles *
         </label>
         <textarea
           id="report-description"
@@ -140,8 +140,8 @@ function ReportForm({ type }: { type: ReportType }) {
           rows={4}
           placeholder={
             type === "bug"
-              ? "Describe qué pasó, qué esperabas y cómo reproducirlo..."
-              : "Cuéntanos tu idea a detalle, caso de uso o comportamiento esperado..."
+              ? "Cuéntanos qué estabas haciendo, qué pasó y en qué teléfono o navegador ocurrió..."
+              : "Cuéntanos cómo te gustaría que funcionara y para qué te ayudaría..."
           }
           value={description}
           onChange={(e) => setDescription(e.target.value)}
@@ -152,7 +152,7 @@ function ReportForm({ type }: { type: ReportType }) {
       </div>
       {status === "error" && (
         <p role="alert" className="text-xs font-medium text-editorial-terracotta">
-          No se pudo registrar el mensaje. Verifica tu conexión e inténtalo de nuevo.
+          No se pudo enviar el mensaje. Revisa tu conexión e inténtalo de nuevo.
         </p>
       )}
       <button
@@ -161,7 +161,7 @@ function ReportForm({ type }: { type: ReportType }) {
         className="w-full sm:w-auto btn-primary ps-6 pe-5 justify-center disabled:opacity-60 disabled:cursor-not-allowed group"
       >
         {status === "loading" && <Loader2 className="h-4 w-4 animate-spin" />}
-        <span>{type === "bug" ? "Enviar reporte técnico" : "Enviar propuesta de mejora"}</span>
+        <span>{type === "bug" ? "Enviar reporte" : "Enviar idea"}</span>
         <ArrowRight
           className="w-4 h-4 transition-transform duration-150 ease-out group-hover:translate-x-0.5"
           strokeWidth={2}
@@ -171,7 +171,7 @@ function ReportForm({ type }: { type: ReportType }) {
       <p className="text-[11px] text-muted-foreground mt-2 flex items-start gap-1.5 leading-relaxed">
         <Lock className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" strokeWidth={2} />
         <span>
-          Al enviar este formulario, aceptas que los datos proporcionados se utilicen para dar seguimiento técnico a tu reporte conforme a nuestra{" "}
+          Al enviar este formulario aceptas que usemos tu mensaje únicamente para mejorar la app conforme a nuestra{" "}
           <Link
             href="/privacidad"
             target="_blank"
@@ -180,7 +180,7 @@ function ReportForm({ type }: { type: ReportType }) {
           >
             Política de Privacidad
           </Link>
-          . No compartimos tu información con terceros ni la usamos con fines comerciales.
+          . Nunca compartimos tus datos con terceros.
         </span>
       </p>
     </form>
@@ -197,28 +197,28 @@ export function SuggestionsSection() {
           {/* Columna de Contexto (5 Columnas) */}
           <ScrollReveal className="lg:col-span-5 space-y-5">
             <span className="inline-block text-xs font-mono uppercase tracking-widest text-primary font-semibold">
-              05 / CANAL DE INGENIERÍA ABIERTO
+              05 / TU OPINIÓN IMPORTA
             </span>
             <h2 className="font-display-v2 font-bold text-fluid-h2 text-foreground text-balance">
-              Buzón de{" "}
+              ¿Tienes una idea o{" "}
               <EditorialHighlight className="italic font-semibold text-primary">
-                mejora continua
-              </EditorialHighlight>{" "}
-              y auditoría.
+                encontraste un problema
+              </EditorialHighlight>
+              ?
             </h2>
             <p className="text-muted-foreground editorial-text-hover text-sm sm:text-base leading-relaxed max-w-[58ch] text-pretty">
-              ¿Detectaste una anomalía en la versión v{APP_VERSION} o propones un nuevo indicador
-              patrimonial? Cada entrada es revisada directamente por el autor del proyecto.
+              ¿Algo no funcionó como esperabas en la versión v{APP_VERSION} o te gustaría ver una
+              nueva función? Cada mensaje llega directo al creador de Finance Pal.
             </p>
 
             <div className="pt-4 border-t border-border divide-y divide-border text-xs font-mono">
               <div className="py-3 flex items-center gap-2 text-foreground">
                 <Check className="w-3.5 h-3.5 text-primary shrink-0" strokeWidth={2.2} />
-                <span>Revisión semanal de propuestas por migol-dev</span>
+                <span>Leemos todas tus ideas y reportes cada semana</span>
               </div>
               <div className="py-3 flex items-center gap-2 text-foreground">
                 <Check className="w-3.5 h-3.5 text-primary shrink-0" strokeWidth={2.2} />
-                <span>Seguimiento transparente en el roadmap de GitHub</span>
+                <span>Las mejoras más pedidas llegan en nuevas versiones</span>
               </div>
             </div>
           </ScrollReveal>
@@ -226,7 +226,6 @@ export function SuggestionsSection() {
           {/* Columna de Formulario (7 Columnas) */}
           <ScrollReveal delay={0.1} className="lg:col-span-7">
             <div className="rounded-2xl bg-card p-6 sm:p-10 border border-border editorial-surface">
-              {/* Tabs con radios concéntricos: contenedor rounded-xl, botones rounded-lg */}
               <div
                 role="tablist"
                 aria-label="Tipo de envío"
@@ -247,7 +246,7 @@ export function SuggestionsSection() {
                     className={`w-4 h-4 ${tab === "suggestion" ? "text-editorial-amber" : ""}`}
                     strokeWidth={tab === "suggestion" ? 2 : 1.75}
                   />
-                  <span>Proponer funcionalidad</span>
+                  <span>Proponer una idea</span>
                 </button>
                 <button
                   type="button"
@@ -264,7 +263,7 @@ export function SuggestionsSection() {
                     className={`w-4 h-4 ${tab === "bug" ? "text-editorial-terracotta" : ""}`}
                     strokeWidth={tab === "bug" ? 2 : 1.75}
                   />
-                  <span>Reportar anomalía</span>
+                  <span>Reportar un problema</span>
                 </button>
               </div>
 

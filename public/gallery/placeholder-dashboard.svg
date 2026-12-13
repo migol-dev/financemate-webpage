@@ -3,27 +3,27 @@
   <rect x="20" y="28" width="320" height="54" rx="14" fill="#141413" stroke="#2A2A28" />
   <rect x="34" y="42" width="26" height="26" rx="8" fill="#1F7A5A" />
   <text x="47" y="60" font-family="Georgia,serif" font-size="11" font-weight="bold" fill="#FAF8F5" text-anchor="middle">FP</text>
-  <text x="72" y="50" font-family="monospace" font-size="9" fill="#B0ADA7">CUADERNO V2.3 · CMD+K</text>
-  <text x="72" y="66" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#EDEDED">Patrimonio Neto</text>
+  <text x="72" y="50" font-family="monospace" font-size="9" fill="#B0ADA7">FINANCE PAL V2.4 · INICIO</text>
+  <text x="72" y="66" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#EDEDED">Tu Resumen del Mes</text>
   <rect x="20" y="98" width="320" height="172" rx="20" fill="#141413" stroke="#2A2A28" />
   <text x="38" y="124" font-family="monospace" font-size="10" fill="#B0ADA7">BALANCE DISPONIBLE</text>
   <text x="38" y="160" font-family="Georgia,serif" font-size="30" font-weight="bold" fill="#EDEDED">$124,590.00</text>
   <line x1="38" y1="182" x2="322" y2="182" stroke="#2A2A28" />
-  <text x="38" y="206" font-family="monospace" font-size="10" fill="#B0ADA7">Ingresos</text>
+  <text x="38" y="206" font-family="monospace" font-size="10" fill="#B0ADA7">Entradas</text>
   <text x="38" y="226" font-family="monospace" font-size="13" font-weight="bold" fill="#34D399">+$48,200</text>
-  <text x="148" y="206" font-family="monospace" font-size="10" fill="#B0ADA7">Egresos</text>
+  <text x="148" y="206" font-family="monospace" font-size="10" fill="#B0ADA7">Gastos</text>
   <text x="148" y="226" font-family="monospace" font-size="13" font-weight="bold" fill="#E07A5F">-$16,410</text>
-  <text x="248" y="206" font-family="monospace" font-size="10" fill="#B0ADA7">Reserva</text>
+  <text x="248" y="206" font-family="monospace" font-size="10" fill="#B0ADA7">Ahorro</text>
   <text x="248" y="226" font-family="monospace" font-size="13" font-weight="bold" fill="#60A5FA">$92,800</text>
   <rect x="20" y="286" width="320" height="148" rx="18" fill="#141413" stroke="#2A2A28" />
-  <circle cx="88" cy="360" r="36" fill="none" stroke="#2A2A28" stroke-width="10" />
-  <circle cx="88" cy="360" r="36" fill="none" stroke="#34D399" stroke-width="10" stroke-dasharray="118 226" transform="rotate(-90 88 360)" />
-  <circle cx="88" cy="360" r="36" fill="none" stroke="#60A5FA" stroke-width="10" stroke-dasharray="72 226" stroke-dashoffset="-122" transform="rotate(-90 88 360)" />
-  <circle cx="88" cy="360" r="36" fill="none" stroke="#F59E0B" stroke-width="10" stroke-dasharray="28 226" stroke-dashoffset="-198" transform="rotate(-90 88 360)" />
-  <text x="88" y="364" font-family="monospace" font-size="11" font-weight="bold" fill="#EDEDED" text-anchor="middle">100.0%</text>
-  <text x="148" y="338" font-family="monospace" font-size="11" fill="#34D399">● Banco Principal 54.5%</text>
-  <text x="148" y="364" font-family="monospace" font-size="11" fill="#60A5FA">● Cetes Reserva 32.0%</text>
-  <text x="148" y="390" font-family="monospace" font-size="11" fill="#F59E0B">● Efectivo Físico 13.5%</text>
+  <text x="38" y="314" font-family="monospace" font-size="10" fill="#B0ADA7">PRESUPUESTOS DEL MES</text>
+  <text x="322" y="314" font-family="monospace" font-size="10" font-weight="bold" fill="#34D399" text-anchor="end">NUEVO V2.4</text>
+  <text x="38" y="344" font-family="sans-serif" font-size="12" font-weight="bold" fill="#EDEDED">Alimentación · $2,450 / $3,200</text>
+  <rect x="38" y="356" width="284" height="8" rx="4" fill="#1C1C1A" />
+  <rect x="38" y="356" width="218" height="8" rx="4" fill="#34D399" />
+  <text x="38" y="392" font-family="sans-serif" font-size="12" font-weight="bold" fill="#EDEDED">Salidas y ocio · $1,260 / $1,500</text>
+  <rect x="38" y="404" width="284" height="8" rx="4" fill="#1C1C1A" />
+  <rect x="38" y="404" width="238" height="8" rx="4" fill="#F59E0B" />
   <rect x="20" y="652" width="320" height="44" rx="14" fill="#141413" stroke="#2A2A28" />
   <text x="52" y="678" font-family="monospace" font-size="10" font-weight="bold" fill="#34D399">Inicio</text>
   <text x="112" y="678" font-family="monospace" font-size="10" fill="#B0ADA7">Movs</text>

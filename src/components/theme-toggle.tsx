@@ -96,11 +96,11 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     >
       <span className="relative inline-flex h-4 w-4 items-center justify-center" aria-hidden="true">
         <Sun
-          className="h-4 w-4 text-editorial-amber absolute transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] opacity-0 scale-50 -rotate-45 dark:opacity-100 dark:scale-100 dark:rotate-0"
+          className="h-4 w-4 text-editorial-amber absolute transition-[transform,opacity] duration-200 fp-ease-spring opacity-0 scale-50 -rotate-45 dark:opacity-100 dark:scale-100 dark:rotate-0"
           strokeWidth={1.75}
         />
         <Moon
-          className="h-4 w-4 text-foreground/80 absolute transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] opacity-100 scale-100 rotate-0 dark:opacity-0 dark:scale-50 dark:rotate-45"
+          className="h-4 w-4 text-foreground/80 absolute transition-[transform,opacity] duration-200 fp-ease-spring opacity-100 scale-100 rotate-0 dark:opacity-0 dark:scale-50 dark:rotate-45"
           strokeWidth={1.75}
         />
       </span>

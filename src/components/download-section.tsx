@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ShieldCheck, Smartphone } from "lucide-react";
 import type { ReleaseInfo } from "@/lib/types";
-import { APK_SHA256_SHORT, APK_SIZE_LABEL } from "@/lib/release";
+import { APK_SHA256, APK_SHA256_SHORT, APK_SIZE_LABEL } from "@/lib/release";
 import { EditorialHighlight, ScrollReveal } from "@/components/editorial-motion";
 import { DownloadCta } from "@/components/download-cta";
 import { OpenDossierButton } from "@/components/open-dossier-button";
+import { CopyShaButton } from "@/components/copy-sha-button";
 
 interface DownloadSectionProps {
   release: ReleaseInfo;
@@ -79,7 +80,8 @@ export function DownloadSection({ release, repoUrl }: DownloadSectionProps) {
                       (huella SHA-256 <code className="font-mono text-foreground">{APK_SHA256_SHORT}</code>).
                     </p>
                   </div>
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pl-6 font-mono text-xs">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pl-6 font-mono text-xs">
+                    <CopyShaButton sha256={APK_SHA256} className="min-h-[44px] sm:min-h-[34px] py-1.5" />
                     <Link
                       href="/descargar#verificacion"
                       className="inline-flex items-center min-h-[44px] sm:min-h-[32px] text-primary font-semibold hover:underline underline-offset-4 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

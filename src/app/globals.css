@@ -401,160 +401,12 @@ html[data-perf="lite"] .fp-dialog-overlay {
   contain-intrinsic-size: auto 750px;
 }
 
-/* 3D Cylindrical Carousel */
-.carousel-stage {
-  perspective: 1800px;
-  perspective-origin: center center;
+/* Curva táctil editorial unificada */
+.fp-ease-spring {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
-.carousel-phone {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  -webkit-font-smoothing: subpixel-antialiased;
-  -moz-osx-font-smoothing: auto;
-  transition: transform 0.6s cubic-bezier(0.25, 1, 0.35, 1),
-              opacity 0.6s cubic-bezier(0.25, 1, 0.35, 1);
-}
-.carousel-phone.active,
-.carousel-phone.prev,
-.carousel-phone.next {
-  will-change: transform, opacity;
-}
-.carousel-phone.active {
-  transform: translateX(-50%) translateZ(0px);
-  z-index: 30;
-  opacity: 1;
-  pointer-events: auto;
-}
-.carousel-phone.prev {
-  transform: translateX(calc(-50% - 320px)) translateZ(-80px) rotateY(22deg) scale(0.82);
-  z-index: 10;
-  opacity: 0.48;
-  cursor: pointer;
-}
-.carousel-phone.next {
-  transform: translateX(calc(-50% + 320px)) translateZ(-80px) rotateY(-22deg) scale(0.82);
-  z-index: 10;
-  opacity: 0.48;
-  cursor: pointer;
-}
-.carousel-phone.hidden-phone {
-  transform: translateX(-50%) translateZ(-250px) scale(0.5);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Tier ligero (2.5D glide sin perspectiva 3D pesada ni rasterización de ángulo) */
-html[data-perf="lite"] .carousel-stage {
-  perspective: none;
-}
-html[data-perf="lite"] .carousel-phone {
-  transform-style: flat;
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-              opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-}
-html[data-perf="lite"] .carousel-phone.active {
-  transform: translate3d(-50%, 0, 0) scale(1);
-}
-html[data-perf="lite"] .carousel-phone.prev {
-  transform: translate3d(calc(-50% - 300px), 0, 0) scale(0.84);
-  opacity: 0.48;
-}
-html[data-perf="lite"] .carousel-phone.next {
-  transform: translate3d(calc(-50% + 300px), 0, 0) scale(0.84);
-  opacity: 0.48;
-}
-html[data-perf="lite"] .carousel-phone.hidden-phone {
-  transform: translate3d(-50%, 0, 0) scale(0.72);
-  opacity: 0;
-  visibility: hidden;
-}
-
-@media (max-width: 768px) {
-  .carousel-phone.active {
-    transform: translateX(-50%) translateZ(0px);
-  }
-  .carousel-phone.prev {
-    transform: translateX(calc(-50% - 140px)) translateZ(-80px) rotateY(22deg) scale(0.78);
-    opacity: 0.4;
-  }
-  .carousel-phone.next {
-    transform: translateX(calc(-50% + 140px)) translateZ(-80px) rotateY(-22deg) scale(0.78);
-    opacity: 0.4;
-  }
-  html[data-perf="lite"] .carousel-phone.active {
-    transform: translate3d(-50%, 0, 0) scale(1);
-  }
-  html[data-perf="lite"] .carousel-phone.prev {
-    transform: translate3d(calc(-50% - 130px), 0, 0) scale(0.8);
-    opacity: 0.4;
-  }
-  html[data-perf="lite"] .carousel-phone.next {
-    transform: translate3d(calc(-50% + 130px), 0, 0) scale(0.8);
-    opacity: 0.4;
-  }
-}
-
-@media (max-width: 640px) {
-  .carousel-phone.prev {
-    transform: translateX(calc(-50% - 95px)) translateZ(-80px) rotateY(18deg) scale(0.76);
-    opacity: 0.35;
-  }
-  .carousel-phone.next {
-    transform: translateX(calc(-50% + 95px)) translateZ(-80px) rotateY(-18deg) scale(0.76);
-    opacity: 0.35;
-  }
-  html[data-perf="lite"] .carousel-phone.prev {
-    transform: translate3d(calc(-50% - 90px), 0, 0) scale(0.78);
-    opacity: 0.35;
-  }
-  html[data-perf="lite"] .carousel-phone.next {
-    transform: translate3d(calc(-50% + 90px), 0, 0) scale(0.78);
-    opacity: 0.35;
-  }
-}
-
-@media (max-width: 420px) {
-  .carousel-phone.prev {
-    transform: translateX(calc(-50% - 75px)) translateZ(-80px) rotateY(16deg) scale(0.74);
-    opacity: 0.3;
-  }
-  .carousel-phone.next {
-    transform: translateX(calc(-50% + 75px)) translateZ(-80px) rotateY(-16deg) scale(0.74);
-    opacity: 0.3;
-  }
-  html[data-perf="lite"] .carousel-phone.prev {
-    transform: translate3d(calc(-50% - 72px), 0, 0) scale(0.75);
-    opacity: 0.3;
-  }
-  html[data-perf="lite"] .carousel-phone.next {
-    transform: translate3d(calc(-50% + 72px), 0, 0) scale(0.75);
-    opacity: 0.3;
-  }
-}
-
-@media (max-width: 380px) {
-  .carousel-phone.prev {
-    transform: translateX(calc(-50% - 60px)) translateZ(-80px) rotateY(14deg) scale(0.72);
-    opacity: 0.25;
-  }
-  .carousel-phone.next {
-    transform: translateX(calc(-50% + 60px)) translateZ(-80px) rotateY(-14deg) scale(0.72);
-    opacity: 0.25;
-  }
-  html[data-perf="lite"] .carousel-phone.prev {
-    transform: translate3d(calc(-50% - 58px), 0, 0) scale(0.73);
-    opacity: 0.25;
-  }
-  html[data-perf="lite"] .carousel-phone.next {
-    transform: translate3d(calc(-50% + 58px), 0, 0) scale(0.73);
-    opacity: 0.25;
-  }
+.fp-ease-glide {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Respect reduced motion intentionally: suppress spatial/ambient loops while keeping clear state feedback */
@@ -575,8 +427,7 @@ html[data-perf="lite"] .carousel-phone.hidden-phone {
   .tactile-press:active:not(:disabled) {
     transform: none !important;
   }
-  .spring-bar,
-  .carousel-phone {
+  .spring-bar {
     transition: none !important;
   }
   .fp-reveal {

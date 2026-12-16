@@ -129,7 +129,7 @@ export function Navbar() {
     <>
       <header
         inert={hidden && !open ? true : undefined}
-        className={`sticky top-0 z-50 glass-panel border-b border-border pt-[env(safe-area-inset-top)] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`sticky top-0 z-50 glass-panel border-b border-border pt-[env(safe-area-inset-top)] transition-transform duration-300 fp-ease-glide ${
           hidden && !open ? "-translate-y-full" : "translate-y-0"
         }`}
       >
@@ -247,13 +247,13 @@ export function Navbar() {
             >
               <span className="relative inline-flex w-5 h-5 items-center justify-center" aria-hidden="true">
                 <Menu
-                  className={`w-5 h-5 absolute transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`w-5 h-5 absolute transition-[transform,opacity] duration-200 fp-ease-spring ${
                     open ? "opacity-0 scale-50 rotate-45" : "opacity-100 scale-100 rotate-0"
                   }`}
                   strokeWidth={2}
                 />
                 <X
-                  className={`w-5 h-5 absolute transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`w-5 h-5 absolute transition-[transform,opacity] duration-200 fp-ease-spring ${
                     open ? "opacity-100 scale-100 rotate-0" : "opacity-0 scale-50 -rotate-45"
                   }`}
                   strokeWidth={2}

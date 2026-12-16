@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T06:05:00.000Z",
+  "title": "Design System: Finance Pal Editorial Wealth",
+  "extensions": {
+    "colorMeta": {
+      "emerald-editorial": {
+        "role": "primary",
+        "displayName": "Esmeralda Editorial",
+        "canonical": "hsl(159 59% 30%)",
+        "tonalRamp": ["#022c22", "#064e3b", "#065f46", "#047857", "#1F7A5A", "#10b981", "#34d399", "#a7f3d0"]
+      },
+      "alabaster-canvas": {
+        "role": "neutral",
+        "displayName": "Warm Alabaster",
+        "canonical": "hsl(40 33% 97%)",
+        "tonalRamp": ["#191918", "#45423D", "#6E6A63", "#B0ADA7", "#E4E0D8", "#F2EFE9", "#FAF8F5", "#FFFFFF"]
+      },
+      "obsidian-canvas": {
+        "role": "neutral",
+        "displayName": "Obsidian Carbon",
+        "canonical": "hsl(60 4% 5%)",
+        "tonalRamp": ["#0C0C0B", "#141413", "#1C1C1A", "#2A2A28", "#45423D", "#8E8D8A", "#B0ADA7", "#EDEDED"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Hero Display (Fraunces)", "purpose": "Hero statements and primary editorial impact." },
+      "headline": { "displayName": "Section Display (Fraunces)", "purpose": "Section headers and article titles." },
+      "body": { "displayName": "UI Body (Plus Jakarta Sans)", "purpose": "Descriptions, forms, and long-form reading." },
+      "label-mono": { "displayName": "Tabular Mono (JetBrains Mono)", "purpose": "Money, percentages, release metadata, and coordinates." }
+    },
+    "shadows": [
+      {
+        "name": "shadow-border",
+        "value": "0px 0px 0px 1px oklch(0 0 0 / 0.06), 0px 1px 2px -1px oklch(0 0 0 / 0.06), 0px 2px 4px 0px oklch(0 0 0 / 0.04)",
+        "purpose": "Subtle physical paper edge elevation in Light Mode."
+      },
+      {
+        "name": "shadow-border-hover",
+        "value": "0px 0px 0px 1px oklch(0 0 0 / 0.11), 0px 4px 12px -2px oklch(0 0 0 / 0.07), 0px 2px 4px 0px oklch(0 0 0 / 0.05)",
+        "purpose": "Interactive hover elevation in Light Mode."
+      }
+    ],
+    "motion": [
+      {
+        "name": "tactile-spring",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "150ms button press and 480ms scroll reveal deceleration."
+      },
+      {
+        "name": "sticky-nav-slide",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "300ms smart sticky navbar hide/reveal."
+      }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "380px" },
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" },
+      { "name": "2xl", "value": "1536px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary conversion CTA for APK download and form submission.",
+      "html": "<button class=\"ds-btn-primary\">Descargar APK</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 14px 24px; border-radius: 12px; background: #1F7A5A; color: #FAF8F5; font-weight: 600; font-size: 14px; border: 0; transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), filter 150ms ease; } .ds-btn-primary:hover { filter: brightness(1.06); } .ds-btn-primary:active { transform: scale(0.96); } .ds-btn-primary:focus-visible { outline: 2px solid #1F7A5A; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary platform CTA for Web App PWA and technical links.",
+      "html": "<button class=\"ds-btn-ghost\">Usar en el navegador</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 14px 24px; border-radius: 12px; background: #F2EFE9; color: #191918; font-weight: 500; font-size: 14px; border: 1px solid #E4E0D8; transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms ease; } .ds-btn-ghost:hover { border-color: rgba(31,122,90,0.4); } .ds-btn-ghost:active { transform: scale(0.96); } .ds-btn-ghost:focus-visible { outline: 2px solid #1F7A5A; outline-offset: 2px; }"
+    },
+    {
+      "name": "Editorial Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "High-contrast form control sized at 16px on mobile.",
+      "html": "<input class=\"ds-input\" placeholder=\"Ej. Andrea G.\" />",
+      "css": ".ds-input { width: 100%; min-height: 44px; padding: 12px 16px; border-radius: 12px; background: #F2EFE9; color: #191918; border: 1px solid #E4E0D8; font-size: 16px; } .ds-input:focus-visible { outline: none; border-color: #1F7A5A; background: #FFFFFF; box-shadow: 0 0 0 2px rgba(31,122,90,0.22); }"
+    },
+    {
+      "name": "Editorial Stage Surface",
+      "kind": "card",
+      "refersTo": "button-ghost",
+      "description": "Single-layer interactive container for App Explorer and Hero Preview.",
+      "html": "<div class=\"ds-surface\">Tu mes en Finance Pal</div>",
+      "css": ".ds-surface { background: #FFFFFF; color: #191918; border: 1px solid #E4E0D8; border-radius: 16px; padding: 24px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 2px 4px rgba(0,0,0,0.04); }"
+    },
+    {
+      "name": "Editorial Status Pill",
+      "kind": "chip",
+      "refersTo": "button-ghost",
+      "description": "Compact monospace badge for version and offline verification.",
+      "html": "<span class=\"ds-chip\">v2.4 · 100% Offline</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 9999px; background: #F2EFE9; color: #1F7A5A; border: 1px solid #E4E0D8; font-family: monospace; font-size: 12px; font-weight: 600; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Editorial Ledger",
+    "overview": "Finance Pal pairs literary editorial calm with financial precision. Rather than cold neon fintech dashboards or noisy SaaS card grids, the interface sits on warm paper (#FAF8F5) during the day and deep obsidian carbon (#0C0C0B) at night, anchored by crisp 1px hairline rules and tabular numerals.",
+    "keyCharacteristics": [
+      "Equal Light (Warm Alabaster) and Dark (Obsidian Carbon) parity with WCAG AAA body/muted ink contrast.",
+      "Single brand accent (Esmeralda Editorial) paired with universal semantic financial signals (income, expense, reserve/invest, warning).",
+      "Editorial index coordinates (01 / ...) used deliberately for chapter rhythm, paired with Fraunces display headings and JetBrains Mono tabular data.",
+      "Interactive live HTML UI previews styled natively for both Light and Dark surfaces."
+    ],
+    "rules": [
+      { "name": "The One-Accent Brand Rule", "body": "Brand controls and primary CTAs use Esmeralda Editorial exclusively; terracotta, cobalt, and amber appear only to communicate financial meaning or alerts.", "section": "colors" },
+      { "name": "The Dual-Theme Parity Rule", "body": "Every interactive product showcase and modal simulator must adapt to both Light and Dark tokens instead of locking onto hardcoded dark hex values.", "section": "colors" }
+    ],
+    "dos": [
+      "Do keep minimum 44x44px hit areas with >= 8px spacing for all interactive mobile and tablet controls.",
+      "Do use tabular-nums on every monetary figure, percentage, and version badge.",
+      "Do test and verify every surface at 1440px, 1024px, 820px, 768px, 390px, and 320px in both Light and Dark themes.",
+      "Do keep animations GPU-composited (transform, opacity) and respect prefers-reduced-motion without erasing useful state feedback."
+    ],
+    "donts": [
+      "Don't wrap every list item or feature in uniform shadowed cards (\"card-itis\"); prefer divide-y hairline lists and asymmetric focal stages.",
+      "Don't introduce framer-motion, unbounded backdrop-filter blur, or transition: all.",
+      "Don't hardcode #0C0C0B or #141413 dark-only mockups inside Light Mode surfaces without semantic theme tokens.",
+      "Don't expose internal SQL/architecture jargon in user-facing copy by default; keep technical specs inside optional progressive disclosure."
+    ]
+  }
+}

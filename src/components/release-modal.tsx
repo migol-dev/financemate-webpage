@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import dynamic from "next/dynamic";
 import { Sparkles, X, Download, ExternalLink, Code2, Users } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
 import {
@@ -11,7 +12,18 @@ import {
   SECURITY_POLICY_URL,
 } from "@/lib/release";
 import { ReleaseUserView } from "@/components/release-dossier/release-user-view";
-import { ReleaseTechView } from "@/components/release-dossier/release-tech-view";
+
+const ReleaseTechView = dynamic(
+  () => import("@/components/release-dossier/release-tech-view").then((m) => m.ReleaseTechView),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="py-10 text-center text-xs font-mono text-muted-foreground">
+        Cargando ficha técnica…
+      </div>
+    ),
+  }
+);
 
 export interface ReleaseModalProps {
   open: boolean;

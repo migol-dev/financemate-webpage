@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { TrackedApkLink } from "@/components/tracked-apk-link";
 import { FEATURES_DATA, getFeatureBySlug } from "@/lib/features";
 import { getAllBlogPosts } from "@/lib/blog";
 import {
@@ -105,25 +106,28 @@ export default async function FeatureDetailPage({
       />
       <JsonLd data={buildFaqSchema(feature.faqs)} />
       <Navbar />
-      <main className="min-h-screen">
+      <main id="main-content" className="min-h-screen">
         {/* Hero Asimétrico del Módulo (7/5 Split) */}
-        <section className="py-14 sm:py-22 border-b border-border">
+        <section className="py-14 sm:py-20 border-b border-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <nav
               aria-label="Ruta de navegación"
               className="mb-8 flex flex-wrap items-center gap-2 text-xs font-mono text-muted-foreground"
             >
-              <Link href="/" className="hover:text-foreground transition-colors">
+              <Link
+                href="/"
+                className="min-h-[44px] inline-flex items-center px-1 hover:text-foreground transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
                 Inicio
               </Link>
-              <span>/</span>
+              <span aria-hidden="true">/</span>
               <Link
                 href="/funciones"
-                className="hover:text-foreground transition-colors"
+                className="min-h-[44px] inline-flex items-center px-1 hover:text-foreground transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 Funciones
               </Link>
-              <span>/</span>
+              <span aria-hidden="true">/</span>
               <span className="text-foreground font-semibold">
                 {feature.shortTitle}
               </span>
@@ -148,21 +152,21 @@ export default async function FeatureDetailPage({
                 </p>
 
                 <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-                  <a
+                  <TrackedApkLink
                     href={APK_DOWNLOAD_URL}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold text-primary-foreground bg-primary hover:brightness-105 tactile-press"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold text-primary-foreground bg-primary hover:brightness-105 tactile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                   >
                     <span>Descargar APK Gratis (v{APP_VERSION})</span>
-                    <Download className="w-4 h-4" strokeWidth={1.75} />
-                  </a>
+                    <Download className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  </TrackedApkLink>
                   <a
                     href={APP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold text-foreground bg-card border border-border hover:border-foreground/30 tactile-press"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold text-foreground bg-card border border-border hover:border-foreground/30 tactile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <span>Abrir en el navegador (PWA)</span>
-                    <ExternalLink className="w-4 h-4" strokeWidth={1.75} />
+                    <ExternalLink className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -357,12 +361,12 @@ export default async function FeatureDetailPage({
                     className="group py-5"
                     open={idx === 0}
                   >
-                    <summary className="flex items-start justify-between gap-4 cursor-pointer list-none">
+                    <summary className="min-h-[44px] flex items-start justify-between gap-4 cursor-pointer list-none rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                       <h3 className="font-display font-bold text-base sm:text-lg text-foreground group-hover:text-primary transition-colors">
                         {faq.question}
                       </h3>
-                      <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border bg-card text-muted-foreground group-open:rotate-45 transition-transform">
-                        <Plus className="w-3.5 h-3.5" strokeWidth={1.75} />
+                      <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-card text-muted-foreground group-open:rotate-45 transition-transform">
+                        <Plus className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
                       </span>
                     </summary>
                     <p className="pt-3 pr-8 text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -384,22 +388,22 @@ export default async function FeatureDetailPage({
               </h2>
               <Link
                 href="/funciones"
-                className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-muted-foreground hover:text-foreground"
+                className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-muted-foreground hover:text-foreground rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring px-1"
               >
-                <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
+                <ArrowLeft className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 <span>Volver al índice de funciones</span>
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-y border-border divide-y sm:divide-y-0 sm:divide-x divide-border">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-y border-border divide-y md:divide-y-0 md:divide-x divide-border">
               {otherFeatures.map((item) => (
                 <Link
                   key={item.slug}
                   href={`/funciones/${item.slug}`}
-                  className="p-6 hover:bg-muted/40 transition-colors group flex flex-col justify-between gap-4"
+                  className="p-6 hover:bg-muted/40 transition-colors group flex flex-col justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
                 >
                   <div className="space-y-1.5">
-                    <span className="text-[11px] font-mono text-primary font-semibold">
+                    <span className="text-xs font-mono text-primary font-semibold">
                       {item.code}
                     </span>
                     <h3 className="font-display font-bold text-base text-foreground group-hover:text-primary transition-colors">
@@ -411,7 +415,7 @@ export default async function FeatureDetailPage({
                   </div>
                   <span className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-foreground group-hover:text-primary">
                     <span>Explorar</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   </span>
                 </Link>
               ))}

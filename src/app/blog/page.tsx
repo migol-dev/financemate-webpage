@@ -35,23 +35,26 @@ export default function BlogIndexPage() {
         ])}
       />
       <Navbar />
-      <main className="min-h-screen">
+      <main id="main-content" className="min-h-screen">
         {/* Cabecera Editorial del Blog (7/5 Split) */}
-        <section className="py-16 sm:py-24 border-b border-border">
+        <section className="py-12 sm:py-16 lg:py-24 border-b border-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <nav
               aria-label="Ruta de navegación"
               className="mb-8 flex items-center gap-2 text-xs font-mono text-muted-foreground"
             >
-              <Link href="/" className="hover:text-foreground transition-colors">
+              <Link
+                href="/"
+                className="min-h-[44px] inline-flex items-center px-1 hover:text-foreground transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
                 Inicio
               </Link>
-              <span>/</span>
+              <span aria-hidden="true">/</span>
               <span className="text-foreground font-semibold">Guías y Blog</span>
             </nav>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end">
-              <div className="lg:col-span-7 space-y-5">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-14 items-end">
+              <div className="md:col-span-7 space-y-5">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-muted border border-border text-xs font-mono text-muted-foreground">
                   <span className="text-primary font-semibold">
                     BIBLIOTECA PATRIMONIAL
@@ -69,19 +72,19 @@ export default function BlogIndexPage() {
                 </h1>
               </div>
 
-              <div className="lg:col-span-5 space-y-4">
+              <div className="md:col-span-5 space-y-4">
                 <p className="text-muted-foreground text-base sm:text-lg leading-relaxed">
                   Metodologías probadas para construir un presupuesto mensual sólido,
                   aplicar la regla 50/30/20, blindar tu fondo de emergencia y salir de
                   deudas con claridad matemática.
                 </p>
                 <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
-                  <UserCheck className="w-4 h-4 text-primary" strokeWidth={1.75} />
+                  <UserCheck className="w-4 h-4 text-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   <span>
                     Redactado y revisado por{" "}
                     <Link
                       href={`/autor/${AUTHOR.slug}`}
-                      className="text-foreground font-semibold hover:text-primary underline underline-offset-4"
+                      className="inline-flex items-center min-h-[44px] py-1 text-foreground font-semibold hover:text-primary underline underline-offset-4 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       {AUTHOR.name}
                     </Link>
@@ -99,27 +102,30 @@ export default function BlogIndexPage() {
               {posts.map((post, idx) => (
                 <article
                   key={post.slug}
-                  className="py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start group"
+                  className="py-10 sm:py-12 grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 items-start group"
                 >
                   {/* Metadatos Monospace (3 Columnas) */}
-                  <div className="lg:col-span-3 space-y-2">
+                  <div className="md:col-span-3 space-y-2">
                     <span className="inline-block font-mono text-xs font-bold uppercase tracking-wider text-primary tabular-nums">
                       0{idx + 1} / {post.category}
                     </span>
                     <div className="flex items-center gap-3 text-xs font-mono text-muted-foreground tabular-nums">
                       <time dateTime={post.updated}>{post.updated}</time>
-                      <span>·</span>
+                      <span aria-hidden="true">·</span>
                       <span className="inline-flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5" strokeWidth={1.75} />
+                        <Clock className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                         {post.readingTimeMinutes} min
                       </span>
                     </div>
                   </div>
 
                   {/* Título y Resumen (7 Columnas) */}
-                  <div className="lg:col-span-7 space-y-3">
+                  <div className="md:col-span-7 space-y-3">
                     <h2 className="font-display-v2 font-bold text-fluid-h2 text-foreground group-hover:text-primary transition-colors text-balance">
-                      <Link href={`/blog/${post.slug}`}>
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        className="inline-block rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
                         {post.title}
                       </Link>
                     </h2>
@@ -130,7 +136,7 @@ export default function BlogIndexPage() {
                       {post.keywords.slice(0, 3).map((kw) => (
                         <span
                           key={kw}
-                          className="px-2.5 py-0.5 rounded-full bg-muted border border-border text-[11px] font-mono text-muted-foreground"
+                          className="px-2.5 py-0.5 rounded-full bg-muted border border-border text-xs font-mono text-muted-foreground"
                         >
                           {kw}
                         </span>
@@ -139,13 +145,13 @@ export default function BlogIndexPage() {
                   </div>
 
                   {/* Enlace de Lectura (2 Columnas) */}
-                  <div className="lg:col-span-2 flex lg:justify-end">
+                  <div className="md:col-span-2 flex md:justify-end">
                     <Link
                       href={`/blog/${post.slug}`}
-                      className="inline-flex items-center justify-center w-full sm:w-auto gap-1.5 px-4 py-2.5 rounded-xl bg-muted/70 group-hover:bg-primary group-hover:text-primary-foreground border border-border text-xs font-semibold text-foreground transition-colors"
+                      className="min-h-[44px] inline-flex items-center justify-center w-full sm:w-auto gap-1.5 px-4 py-2.5 rounded-xl bg-muted/70 group-hover:bg-primary group-hover:text-primary-foreground border border-border text-xs font-semibold text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <span>Leer guía</span>
-                      <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} />
+                      <ArrowUpRight className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                     </Link>
                   </div>
                 </article>
@@ -167,15 +173,15 @@ export default function BlogIndexPage() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-y border-border divide-y sm:divide-y-0 sm:divide-x divide-border">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 border border-border divide-y md:divide-y-0 md:grid-flow-row gap-px bg-border rounded-xl overflow-hidden">
               {FEATURES_DATA.map((feat) => (
                 <Link
                   key={feat.slug}
                   href={`/funciones/${feat.slug}`}
-                  className="p-5 hover:bg-muted/40 transition-colors group flex flex-col justify-between gap-4"
+                  className="bg-background p-5 hover:bg-muted/40 transition-colors group flex flex-col justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
                 >
                   <div className="space-y-1.5">
-                    <span className="text-[11px] font-mono font-semibold text-primary">
+                    <span className="text-xs font-mono font-semibold text-primary">
                       {feat.code}
                     </span>
                     <h3 className="font-display font-bold text-base text-foreground group-hover:text-primary transition-colors">
@@ -187,7 +193,7 @@ export default function BlogIndexPage() {
                   </div>
                   <span className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-foreground group-hover:text-primary">
                     <span>Ver función</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   </span>
                 </Link>
               ))}

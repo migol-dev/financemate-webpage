@@ -63,17 +63,20 @@ export default async function AuthorProfilePage({
         ])}
       />
       <Navbar />
-      <main className="min-h-screen">
-        <section className="py-16 sm:py-24 border-b border-border">
+      <main id="main-content" className="min-h-screen">
+        <section className="py-12 sm:py-16 lg:py-24 border-b border-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <nav
               aria-label="Ruta de navegación"
               className="mb-8 flex items-center gap-2 text-xs font-mono text-muted-foreground"
             >
-              <Link href="/" className="hover:text-foreground transition-colors">
+              <Link
+                href="/"
+                className="min-h-[44px] inline-flex items-center px-1 hover:text-foreground transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
                 Inicio
               </Link>
-              <span>/</span>
+              <span aria-hidden="true">/</span>
               <span className="text-foreground font-semibold">Autor</span>
             </nav>
 
@@ -110,27 +113,27 @@ export default async function AuthorProfilePage({
                     href={AUTHOR.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center w-full sm:w-auto gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs sm:text-sm font-semibold hover:brightness-105"
+                    className="min-h-[44px] inline-flex items-center justify-center w-full sm:w-auto gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs sm:text-sm font-semibold hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <Code2 className="w-4 h-4" strokeWidth={1.75} />
+                    <Code2 className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                     <span>GitHub (@{AUTHOR.alias})</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   </a>
                   <a
                     href={REPO_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center w-full sm:w-auto gap-2 px-4 py-2.5 rounded-xl bg-card border border-border text-xs sm:text-sm font-semibold text-foreground hover:border-foreground/30"
+                    className="min-h-[44px] inline-flex items-center justify-center w-full sm:w-auto gap-2 px-4 py-2.5 rounded-xl bg-card border border-border text-xs sm:text-sm font-semibold text-foreground hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <ShieldCheck className="w-4 h-4 text-primary" strokeWidth={1.75} />
+                    <ShieldCheck className="w-4 h-4 text-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
                     <span>Repositorio de Finance Pal</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   </a>
                   <a
                     href={`mailto:${AUTHOR.email}`}
-                    className="inline-flex items-center justify-center w-full sm:w-auto gap-2 px-4 py-2.5 rounded-xl bg-muted border border-border text-xs sm:text-sm font-mono text-foreground hover:text-primary break-all"
+                    className="min-h-[44px] inline-flex items-center justify-center w-full sm:w-auto gap-2 px-4 py-2.5 rounded-xl bg-muted border border-border text-xs sm:text-sm font-mono text-foreground hover:text-primary break-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <Mail className="w-4 h-4 shrink-0" strokeWidth={1.75} />
+                    <Mail className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                     <span>{AUTHOR.email}</span>
                   </a>
                 </div>
@@ -191,15 +194,20 @@ export default async function AuthorProfilePage({
                       0{idx + 1} · {post.category} · {post.readingTimeMinutes} min
                     </span>
                     <h3 className="font-display font-bold text-lg sm:text-xl text-foreground group-hover:text-primary transition-colors">
-                      <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        {post.title}
+                      </Link>
                     </h3>
                   </div>
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-muted-foreground group-hover:text-primary shrink-0"
+                    className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-muted-foreground group-hover:text-primary shrink-0 rounded px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <span>Leer artículo</span>
-                    <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} />
+                    <ArrowUpRight className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   </Link>
                 </article>
               ))}

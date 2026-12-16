@@ -14,6 +14,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { APP_VERSION, APK_SHA256_SHORT, APK_SIZE_LABEL } from "@/lib/release";
+import { APP_URL } from "@/lib/seo";
 import { AUDIT_GATES, DELETE_STEPS, type ReleaseFeature } from "@/components/release-dossier/release-data";
 
 function escapeCsvCell(raw: string): string {
@@ -614,7 +615,7 @@ export function ReleaseTechPreview({ previewType }: { previewType: ReleaseFeatur
 
       <div className="pt-2 border-t border-border text-center">
         <a
-          href="https://financepal-web.vercel.app"
+          href={APP_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-2 text-xs text-primary hover:underline underline-offset-4 font-sans font-medium rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

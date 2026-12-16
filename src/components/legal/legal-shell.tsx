@@ -42,11 +42,11 @@ export function LegalShell({
     <div className="min-h-screen bg-background text-foreground flex flex-col relative print:bg-white print:text-neutral-900 print:min-h-0">
       {/* Top Header matching Navbar aesthetics */}
       <header className="sticky top-0 z-40 glass-panel border-b border-border print:hidden">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[4.5rem] py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
-          <div className="flex items-center gap-3 sm:gap-6 min-w-0">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-[4.5rem] py-2.5 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-4">
+          <div className="flex items-center gap-2.5 sm:gap-6 min-w-0">
             <Link
               href="/"
-              className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="min-h-[44px] inline-flex items-center shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <BrandLogo size="sm" versionText={APP_SHORT_VERSION} className="sm:hidden" />
               <BrandLogo size="md" versionText={APP_SHORT_VERSION} className="hidden sm:inline-flex" />
@@ -61,7 +61,7 @@ export function LegalShell({
             </Link>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <ThemeToggle />
             <Link
               href="/"
@@ -89,7 +89,8 @@ export function LegalShell({
       {/* Main Container */}
       <main
         id="main-content"
-        className="flex-1 py-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full print:py-4 print:px-0 print:max-w-none"
+        tabIndex={-1}
+        className="scroll-mt-20 flex-1 py-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full focus:outline-none print:py-4 print:px-0 print:max-w-none"
       >
         {/* Navigation Tabs */}
         <nav
@@ -104,7 +105,7 @@ export function LegalShell({
                 key={tab.href}
                 href={tab.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`min-h-[44px] flex-1 min-w-0 lg:min-w-[140px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold tactile-press flex items-center justify-center gap-2 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                className={`min-h-[44px] lg:flex-1 min-w-0 py-2.5 px-3 lg:px-3.5 rounded-xl text-xs sm:text-sm font-semibold tactile-press flex items-center justify-center gap-2 text-center lg:whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   isActive
                     ? "bg-card text-foreground font-bold border border-border shadow-sm"
                     : "text-muted-foreground hover:text-foreground"
@@ -114,7 +115,7 @@ export function LegalShell({
                   aria-hidden="true"
                   className={`w-4 h-4 shrink-0 ${isActive ? "text-primary" : "text-muted-foreground"}`}
                 />
-                <span className="truncate">{tab.label}</span>
+                <span className="truncate lg:overflow-visible lg:text-clip">{tab.label}</span>
               </Link>
             );
           })}

@@ -35,7 +35,7 @@ export default function BlogIndexPage() {
         ])}
       />
       <Navbar />
-      <main id="main-content" className="min-h-screen">
+      <main id="main-content" tabIndex={-1} className="scroll-mt-20 min-h-screen focus:outline-none">
         {/* Cabecera Editorial del Blog (7/5 Split) */}
         <section className="py-12 sm:py-16 lg:py-24 border-b border-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

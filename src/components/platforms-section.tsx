@@ -1,5 +1,6 @@
 import { ArrowDownRight, ArrowUpRight, Smartphone, Monitor, Check } from "lucide-react";
 import { APP_VERSION, APK_SIZE_LABEL } from "@/lib/release";
+import { APP_URL } from "@/lib/seo";
 import { EditorialHighlight, ScrollReveal } from "@/components/editorial-motion";
 
 export function PlatformsSection() {
@@ -164,7 +165,7 @@ export function PlatformsSection() {
                     Windows, Mac, Linux, iPhone y iPad
                   </span>
                   <a
-                    href="https://financepal-web.vercel.app"
+                    href={APP_URL}
                     rel="noopener noreferrer"
                     target="_blank"
                     className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-foreground hover:text-primary transition-colors tactile-press group rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

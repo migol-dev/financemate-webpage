@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, Download, ExternalLink, ShieldCheck } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { TrackedApkLink } from "@/components/tracked-apk-link";
 import { FEATURES_DATA } from "@/lib/features";
 import { REPO_URL, APK_DOWNLOAD_URL, APP_URL, APP_VERSION } from "@/lib/seo";
 import { JsonLd, buildBreadcrumbSchema } from "@/components/seo/json-ld";
@@ -32,7 +33,7 @@ export default function FuncionesIndexPage() {
         ])}
       />
       <Navbar />
-      <main id="main-content" className="min-h-screen">
+      <main id="main-content" tabIndex={-1} className="scroll-mt-20 min-h-screen focus:outline-none">
         {/* Cabecera Editorial De-Boxed (7/5 Split) */}
         <section className="py-16 sm:py-24 border-b border-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -40,7 +41,10 @@ export default function FuncionesIndexPage() {
               aria-label="Ruta de navegación"
               className="mb-8 flex items-center gap-2 text-xs font-mono text-muted-foreground"
             >
-              <Link href="/" className="hover:text-foreground transition-colors">
+              <Link
+                href="/"
+                className="min-h-[44px] inline-flex items-center px-1 hover:text-foreground transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
                 Inicio
               </Link>
               <span>/</span>
@@ -72,21 +76,21 @@ export default function FuncionesIndexPage() {
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                  <a
+                  <TrackedApkLink
                     href={APK_DOWNLOAD_URL}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold text-primary-foreground bg-primary hover:brightness-105 tactile-press"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold text-primary-foreground bg-primary hover:brightness-105 tactile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                   >
                     <span>Descargar APK v{APP_VERSION}</span>
-                    <Download className="w-4 h-4" strokeWidth={1.75} />
-                  </a>
+                    <Download className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                  </TrackedApkLink>
                   <a
                     href={APP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold text-foreground bg-card border border-border hover:border-foreground/30 tactile-press"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold text-foreground bg-card border border-border hover:border-foreground/30 tactile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <span>Abrir Web App PWA</span>
-                    <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.75} />
+                    <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
                   </a>
                 </div>
               </div>

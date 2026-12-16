@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Shield, FileText, Cookie, AlertTriangle, ExternalLink, Mail, ShieldCheck } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import { APP_VERSION } from "@/lib/release";
+import { APP_URL } from "@/lib/seo";
 
 export function Footer({ repoUrl }: { repoUrl: string }) {
   const currentYear = new Date().getFullYear();
@@ -25,14 +26,14 @@ export function Footer({ repoUrl }: { repoUrl: string }) {
                 <span>Desarrollado de forma independiente por</span>
                 <Link
                   href="/autor/migol-dev"
-                  className="inline-flex items-center min-h-[44px] sm:min-h-[32px] text-foreground font-semibold hover:text-primary underline underline-offset-4 transition-colors break-words rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex items-center min-h-[44px] lg:min-h-[32px] text-foreground font-semibold hover:text-primary underline underline-offset-4 transition-colors break-words rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   migol-dev
                 </Link>
               </p>
               <a
                 href="mailto:business.migol.gg@gmail.com"
-                className="inline-flex items-center gap-2 min-h-[44px] sm:min-h-[32px] text-primary font-semibold hover:underline underline-offset-4 transition-colors break-all rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex items-center gap-2 min-h-[44px] lg:min-h-[32px] text-primary font-semibold hover:underline underline-offset-4 transition-colors break-all rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span className="break-all">business.migol.gg@gmail.com</span>
@@ -49,7 +50,7 @@ export function Footer({ repoUrl }: { repoUrl: string }) {
               <li>
                 <Link
                   href="/descargar"
-                  className="min-h-[44px] sm:min-h-[32px] inline-flex items-center gap-1.5 text-foreground/85 hover:text-primary transition-colors break-words rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="min-h-[44px] lg:min-h-[32px] inline-flex items-center gap-1.5 text-foreground/85 hover:text-primary transition-colors break-words rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   Descargar APK y PWA
                 </Link>
@@ -57,7 +58,7 @@ export function Footer({ repoUrl }: { repoUrl: string }) {
               <li>
                 <Link
                   href="/funciones"
-                  className="min-h-[44px] sm:min-h-[32px] inline-flex items-center gap-1.5 text-foreground/85 hover:text-primary transition-colors break-words rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="min-h-[44px] lg:min-h-[32px] inline-flex items-center gap-1.5 text-foreground/85 hover:text-primary transition-colors break-words rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   Funciones y Módulos
                 </Link>
@@ -65,17 +66,17 @@ export function Footer({ repoUrl }: { repoUrl: string }) {
               <li>
                 <Link
                   href="/blog"
-                  className="min-h-[44px] sm:min-h-[32px] inline-flex items-center gap-1.5 text-foreground/85 hover:text-primary transition-colors break-words rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="min-h-[44px] lg:min-h-[32px] inline-flex items-center gap-1.5 text-foreground/85 hover:text-primary transition-colors break-words rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   Guías de Finanzas
                 </Link>
               </li>
               <li>
                 <a
-                  href="https://financepal-web.vercel.app"
+                  href={APP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[44px] sm:min-h-[32px] inline-flex items-center gap-1.5 text-foreground/85 hover:text-primary transition-colors break-words rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="min-h-[44px] lg:min-h-[32px] inline-flex items-center gap-1.5 text-foreground/85 hover:text-primary transition-colors break-words rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <span className="break-words">Web App PWA</span>
                   <ExternalLink className="w-3 h-3 text-muted-foreground shrink-0" aria-hidden="true" />
@@ -86,7 +87,7 @@ export function Footer({ repoUrl }: { repoUrl: string }) {
                   href={repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[44px] sm:min-h-[32px] inline-flex items-center gap-1.5 text-foreground/85 hover:text-primary transition-colors break-words rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="min-h-[44px] lg:min-h-[32px] inline-flex items-center gap-1.5 text-foreground/85 hover:text-primary transition-colors break-words rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <span className="break-words">GitHub</span>
                   <ExternalLink className="w-3 h-3 text-muted-foreground shrink-0" aria-hidden="true" />
@@ -95,7 +96,7 @@ export function Footer({ repoUrl }: { repoUrl: string }) {
               <li>
                 <Link
                   href="/autor/migol-dev"
-                  className="min-h-[44px] sm:min-h-[32px] inline-flex items-center gap-1.5 text-foreground/85 hover:text-primary transition-colors break-words rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="min-h-[44px] lg:min-h-[32px] inline-flex items-center gap-1.5 text-foreground/85 hover:text-primary transition-colors break-words rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   Sobre migol-dev
                 </Link>
@@ -113,7 +114,7 @@ export function Footer({ repoUrl }: { repoUrl: string }) {
               <li>
                 <Link
                   href="/terminos"
-                  className="min-h-[44px] sm:min-h-[32px] inline-flex items-center gap-2 text-foreground/85 hover:text-primary transition-colors group break-words rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="min-h-[44px] lg:min-h-[32px] inline-flex items-center gap-2 text-foreground/85 hover:text-primary transition-colors group break-words rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <FileText className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors shrink-0" aria-hidden="true" />
                   <span className="break-words">Términos y Condiciones</span>
@@ -122,7 +123,7 @@ export function Footer({ repoUrl }: { repoUrl: string }) {
               <li>
                 <Link
                   href="/privacidad"
-                  className="min-h-[44px] sm:min-h-[32px] inline-flex items-center gap-2 text-foreground/85 hover:text-primary transition-colors group break-words rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="min-h-[44px] lg:min-h-[32px] inline-flex items-center gap-2 text-foreground/85 hover:text-primary transition-colors group break-words rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <Shield className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors shrink-0" aria-hidden="true" />
                   <span className="break-words">Política de Privacidad</span>
@@ -131,7 +132,7 @@ export function Footer({ repoUrl }: { repoUrl: string }) {
               <li>
                 <Link
                   href="/cookies"
-                  className="min-h-[44px] sm:min-h-[32px] inline-flex items-center gap-2 text-foreground/85 hover:text-primary transition-colors group break-words rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="min-h-[44px] lg:min-h-[32px] inline-flex items-center gap-2 text-foreground/85 hover:text-primary transition-colors group break-words rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <Cookie className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors shrink-0" aria-hidden="true" />
                   <span className="break-words">Cookies y Almacenamiento</span>
@@ -140,7 +141,7 @@ export function Footer({ repoUrl }: { repoUrl: string }) {
               <li>
                 <Link
                   href="/aviso-legal"
-                  className="min-h-[44px] sm:min-h-[32px] inline-flex items-center gap-2 text-foreground/85 hover:text-primary transition-colors group break-words rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="min-h-[44px] lg:min-h-[32px] inline-flex items-center gap-2 text-foreground/85 hover:text-primary transition-colors group break-words rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <AlertTriangle className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors shrink-0" aria-hidden="true" />
                   <span className="break-words">Aviso Legal y Deslinde</span>
@@ -151,7 +152,7 @@ export function Footer({ repoUrl }: { repoUrl: string }) {
                   href={`${repoUrl}/blob/main/SECURITY.md`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[44px] sm:min-h-[32px] inline-flex items-center gap-2 text-foreground/85 hover:text-primary transition-colors group break-words rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="min-h-[44px] lg:min-h-[32px] inline-flex items-center gap-2 text-foreground/85 hover:text-primary transition-colors group break-words rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <ShieldCheck className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors shrink-0" aria-hidden="true" />
                   <span className="break-words">Política de Seguridad (SECURITY.md)</span>

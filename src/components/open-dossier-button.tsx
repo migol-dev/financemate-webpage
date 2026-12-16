@@ -18,7 +18,7 @@ export function OpenDossierButton({
 }: OpenDossierButtonProps) {
   const baseClass =
     variant === "link"
-      ? "inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[32px] text-primary hover:underline underline-offset-4 font-semibold cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      ? "inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[32px] text-primary hover:underline underline-offset-4 font-semibold cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       : "btn-ghost px-4 py-2.5 text-xs justify-center cursor-pointer";
 
   return (

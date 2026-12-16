@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { Sparkles, X, Download, ExternalLink, Code2, Users } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -11,6 +11,8 @@ import {
   RELEASE_TAG_URL,
   SECURITY_POLICY_URL,
 } from "@/lib/release";
+import { APP_URL } from "@/lib/seo";
+import { TrackedApkLink } from "@/components/tracked-apk-link";
 import { ReleaseUserView } from "@/components/release-dossier/release-user-view";
 
 const ReleaseTechView = dynamic(
@@ -32,6 +34,25 @@ export interface ReleaseModalProps {
 
 export function ReleaseModal({ open, onOpenChange }: ReleaseModalProps) {
   const [audienceMode, setAudienceMode] = useState<"user" | "tech">("user");
+  const userTabRef = useRef<HTMLButtonElement>(null);
+  const techTabRef = useRef<HTMLButtonElement>(null);
+
+  function handleModeKeyDown(e: React.KeyboardEvent<HTMLButtonElement>) {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      const next = audienceMode === "user" ? "tech" : "user";
+      setAudienceMode(next);
+      (next === "user" ? userTabRef : techTabRef).current?.focus();
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      setAudienceMode("user");
+      userTabRef.current?.focus();
+    } else if (e.key === "End") {
+      e.preventDefault();
+      setAudienceMode("tech");
+      techTabRef.current?.focus();
+    }
+  }
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -74,12 +95,15 @@ export function ReleaseModal({ open, onOpenChange }: ReleaseModalProps) {
               className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-muted border border-border max-w-md"
             >
               <button
+                ref={userTabRef}
                 id="release-mode-user"
                 type="button"
                 role="tab"
                 aria-selected={audienceMode === "user"}
                 aria-controls="release-panel-user"
+                tabIndex={audienceMode === "user" ? 0 : -1}
                 onClick={() => setAudienceMode("user")}
+                onKeyDown={handleModeKeyDown}
                 className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer tactile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   audienceMode === "user"
                     ? "bg-card text-foreground border border-border shadow-sm"
@@ -90,12 +114,15 @@ export function ReleaseModal({ open, onOpenChange }: ReleaseModalProps) {
                 <span>Resumen claro</span>
               </button>
               <button
+                ref={techTabRef}
                 id="release-mode-tech"
                 type="button"
                 role="tab"
                 aria-selected={audienceMode === "tech"}
                 aria-controls="release-panel-tech"
+                tabIndex={audienceMode === "tech" ? 0 : -1}
                 onClick={() => setAudienceMode("tech")}
+                onKeyDown={handleModeKeyDown}
                 className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] lg:min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer tactile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   audienceMode === "tech"
                     ? "bg-card text-foreground border border-border shadow-sm"
@@ -150,7 +177,7 @@ export function ReleaseModal({ open, onOpenChange }: ReleaseModalProps) {
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
               <a
-                href="https://financepal-web.vercel.app"
+                href={APP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-ghost px-4 py-2.5 text-xs sm:text-sm"
@@ -158,15 +185,13 @@ export function ReleaseModal({ open, onOpenChange }: ReleaseModalProps) {
                 <ExternalLink className="w-4 h-4 text-primary" strokeWidth={1.75} aria-hidden="true" />
                 <span>Abrir Web App</span>
               </a>
-              <a
+              <TrackedApkLink
                 href={APK_DOWNLOAD_URL}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="btn-primary px-5 py-2.5 text-xs sm:text-sm"
               >
                 <Download className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
                 <span>Descargar APK v{APP_VERSION}</span>
-              </a>
+              </TrackedApkLink>
             </div>
           </div>
         </Dialog.Content>

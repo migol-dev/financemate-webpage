@@ -99,7 +99,6 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
     overflow-x: clip;
   }
 
@@ -396,10 +395,9 @@ html[data-perf="lite"] .fp-dialog-overlay {
   background-color: rgba(0, 0, 0, 0.82);
 }
 
-/* Defer layout/paint de secciones below-the-fold hasta acercarse al viewport */
+/* Mantiene alturas deterministas para navegación precisa por anclas (#descarga, #resenas, #soporte) */
 .fp-cv-section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 750px;
+  position: relative;
 }
 
 /* Curva táctil editorial unificada */

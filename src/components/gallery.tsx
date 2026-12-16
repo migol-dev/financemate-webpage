@@ -27,6 +27,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
   const [current, setCurrent] = useState(0);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const mobileTabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const total = EXPLORER_SLIDES.length;
 
   function prev() {
@@ -48,7 +49,11 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
     setTouchStartX(null);
   };
 
-  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
+  const handleTabKeyDown = (
+    e: React.KeyboardEvent<HTMLButtonElement>,
+    idx: number,
+    refs: React.MutableRefObject<Array<HTMLButtonElement | null>> = tabRefs
+  ) => {
     let nextIdx: number | null = null;
     if (e.key === "ArrowRight" || e.key === "ArrowDown") {
       nextIdx = (idx + 1) % total;
@@ -62,7 +67,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
     if (nextIdx !== null) {
       e.preventDefault();
       setCurrent(nextIdx);
-      tabRefs.current[nextIdx]?.focus();
+      refs.current[nextIdx]?.focus();
     }
   };
 
@@ -113,12 +118,17 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
             return (
               <button
                 key={slide.id}
+                ref={(el) => {
+                  mobileTabRefs.current[idx] = el;
+                }}
+                id={`explorer-tab-mobile-${slide.id}`}
                 type="button"
                 role="tab"
                 aria-selected={active}
                 aria-controls={`explorer-panel-${slide.id}`}
                 tabIndex={active ? 0 : -1}
                 onClick={() => setCurrent(idx)}
+                onKeyDown={(e) => handleTabKeyDown(e, idx, mobileTabRefs)}
                 className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-mono tactile-press cursor-pointer shrink-0 snap-start whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   active
                     ? "bg-card text-foreground font-semibold border border-border shadow-sm"
@@ -257,7 +267,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
             <div
               id={`explorer-panel-${activeSlide.id}`}
               role="tabpanel"
-              aria-labelledby={`explorer-tab-${activeSlide.id}`}
+              aria-labelledby={`explorer-tab-${activeSlide.id} explorer-tab-mobile-${activeSlide.id}`}
               className="max-w-lg mx-auto md:max-w-none"
             >
               <ActiveScreen />

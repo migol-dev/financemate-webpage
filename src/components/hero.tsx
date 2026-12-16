@@ -24,6 +24,7 @@ import {
 import { EditorialHighlight, ScrollParallaxStage } from "@/components/editorial-motion";
 import { openReleaseModal, prefetchReleaseModal } from "@/components/release-announcement";
 import { useDeviceContext } from "@/hooks/use-device-context";
+import { APP_URL } from "@/lib/seo";
 
 type LedgerMode = "resumen" | "presupuestos" | "cuentas" | "reportes";
 
@@ -166,7 +167,7 @@ export function Hero({ version }: { version: string }) {
                 </a>
 
                 <a
-                  href="https://financepal-web.vercel.app"
+                  href={APP_URL}
                   rel="noopener noreferrer"
                   target="_blank"
                   className={
@@ -260,7 +261,7 @@ export function Hero({ version }: { version: string }) {
               <div
                 role="tablist"
                 aria-label="Vistas de ejemplo de Finance Pal"
-                className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 rounded-xl bg-muted border border-border text-xs font-medium"
+                className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-1.5 p-1.5 rounded-xl bg-muted border border-border text-xs font-medium"
               >
                 {LEDGER_TABS.map((tab, idx) => {
                   const Icon = tab.icon;
@@ -286,7 +287,7 @@ export function Hero({ version }: { version: string }) {
                       }`}
                     >
                       <Icon className="w-3.5 h-3.5 shrink-0" strokeWidth={active ? 2 : 1.5} aria-hidden="true" />
-                      <span>{tab.label}</span>
+                      <span className="whitespace-nowrap">{tab.label}</span>
                     </button>
                   );
                 })}

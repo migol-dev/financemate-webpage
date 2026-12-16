@@ -361,7 +361,7 @@ export default async function BlogPostPage({
         ])}
       />
       <Navbar />
-      <main id="main-content" className="min-h-screen">
+      <main id="main-content" tabIndex={-1} className="scroll-mt-20 min-h-screen focus:outline-none">
         {/* Cabecera Editorial del Artículo */}
         <header className="py-12 sm:py-16 lg:py-20 border-b border-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
@@ -501,7 +501,7 @@ export default async function BlogPostPage({
                     <h3 className="font-display font-bold text-lg text-foreground">
                       <Link
                         href={`/autor/${AUTHOR.slug}`}
-                        className="hover:text-primary transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="min-h-[44px] lg:min-h-0 inline-flex items-center hover:text-primary transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         {AUTHOR.name}
                       </Link>

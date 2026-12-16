@@ -199,7 +199,7 @@ export function Features() {
                     {item.href && (
                       <Link
                         href={item.href}
-                        className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-[32px] text-xs font-semibold text-primary hover:underline underline-offset-4 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="inline-flex items-center gap-1 min-h-[44px] lg:min-h-[32px] text-xs font-semibold text-primary hover:underline underline-offset-4 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <span>Explorar módulo</span>
                         <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />

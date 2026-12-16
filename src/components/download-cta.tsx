@@ -63,7 +63,7 @@ export function DownloadCta({ version, downloadUrl, releasesPageUrl }: DownloadC
           href={releasesPageUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[32px] text-xs font-mono font-medium text-muted-foreground hover:text-primary underline underline-offset-4 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-[32px] text-xs font-mono font-medium text-muted-foreground hover:text-primary underline underline-offset-4 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Tag className="w-3.5 h-3.5 text-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
           <span>Ver notas de versión y binarios en GitHub Releases</span>

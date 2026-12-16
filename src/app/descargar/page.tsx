@@ -102,7 +102,7 @@ export default function DescargarPage() {
         ])}
       />
       <Navbar />
-      <main id="main-content" className="min-h-screen">
+      <main id="main-content" tabIndex={-1} className="scroll-mt-20 min-h-screen focus:outline-none">
         {/* Hero Asimétrico de Descarga (7/5 Split) */}
         <section className="py-12 sm:py-16 lg:py-24 border-b border-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -182,7 +182,7 @@ export default function DescargarPage() {
                   <div className="py-3.5 flex flex-col min-[400px]:flex-row min-[400px]:items-baseline justify-between gap-1 min-[400px]:gap-4">
                     <span className="text-muted-foreground">Versión estable</span>
                     <span className="font-mono-tabular font-bold text-foreground break-words">
-                      v{APP_VERSION} · {APK_SIZE_LABEL} (SHA {APK_SHA256_SHORT}…)
+                      v{APP_VERSION} · {APK_SIZE_LABEL} (SHA {APK_SHA256_SHORT})
                     </span>
                   </div>
                   <div className="py-3.5 flex flex-col min-[400px]:flex-row min-[400px]:items-baseline justify-between gap-1 min-[400px]:gap-4">
@@ -197,7 +197,7 @@ export default function DescargarPage() {
                       href={SECURITY_POLICY_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono-tabular font-semibold text-primary hover:underline break-words rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="min-h-[44px] lg:min-h-[32px] inline-flex items-center font-mono-tabular font-semibold text-primary hover:underline break-words rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       AES-GCM 256 · SECURITY.md ↗
                     </a>

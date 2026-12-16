@@ -52,8 +52,13 @@ export default function CookiesPage() {
           Detalle técnico de cada clave y cookie utilizada en el sitio web informativo y portal de descargas:
         </p>
 
-        <div className="overflow-x-auto mt-3 rounded-xl border border-border">
-          <table className="w-full text-left text-xs sm:text-sm border-collapse">
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label="Inventario de cookies y almacenamiento web"
+          className="overflow-x-auto mt-3 rounded-xl border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <table className="min-w-[520px] w-full text-left text-xs sm:text-sm border-collapse">
             <thead>
               <tr className="border-b border-border bg-muted/70 text-foreground font-mono">
                 <th className="p-3">Nombre / Clave</th>

@@ -81,17 +81,17 @@ export function DownloadSection({ release, repoUrl }: DownloadSectionProps) {
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pl-6 font-mono text-xs">
-                    <CopyShaButton sha256={APK_SHA256} className="min-h-[44px] sm:min-h-[34px] py-1.5" />
+                    <CopyShaButton sha256={APK_SHA256} className="min-h-[44px] lg:min-h-[34px] py-1.5" />
                     <Link
                       href="/descargar#verificacion"
-                      className="inline-flex items-center min-h-[44px] sm:min-h-[32px] text-primary font-semibold hover:underline underline-offset-4 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="inline-flex items-center min-h-[44px] lg:min-h-[32px] text-primary font-semibold hover:underline underline-offset-4 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       Verificar SHA-256 y guía completa →
                     </Link>
                     <OpenDossierButton
                       variant="link"
                       label={`Ver novedades v${release.version}`}
-                      className="min-h-[44px] sm:min-h-[32px]"
+                      className="min-h-[44px] lg:min-h-[32px]"
                     />
                   </div>
                 </div>

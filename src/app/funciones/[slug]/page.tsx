@@ -106,7 +106,7 @@ export default async function FeatureDetailPage({
       />
       <JsonLd data={buildFaqSchema(feature.faqs)} />
       <Navbar />
-      <main id="main-content" className="min-h-screen">
+      <main id="main-content" tabIndex={-1} className="scroll-mt-20 min-h-screen focus:outline-none">
         {/* Hero Asimétrico del Módulo (7/5 Split) */}
         <section className="py-14 sm:py-20 border-b border-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

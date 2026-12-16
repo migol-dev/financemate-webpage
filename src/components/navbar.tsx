@@ -8,6 +8,7 @@ import { openReleaseModal, prefetchReleaseModal } from "@/components/release-ann
 import { BrandLogo } from "@/components/brand-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { APP_SHORT_VERSION, APP_VERSION, REPO_URL } from "@/lib/release";
+import { APP_URL } from "@/lib/seo";
 
 const LINKS = [
   { href: "/#plataformas", label: "Plataformas" },
@@ -222,7 +223,8 @@ export function Navbar() {
             <Link
               className="inline-flex items-center gap-2 ps-4 pe-3.5 h-9 rounded-xl text-xs font-semibold text-primary-foreground bg-primary hover:brightness-105 tactile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring group"
               style={{ boxShadow: "var(--shadow-border)" }}
-              href="/#descarga"
+              href="/descargar"
+              aria-current={isNavActive("/descargar") ? "page" : undefined}
             >
               <span>Descargar APK</span>
               <Download
@@ -338,7 +340,8 @@ export function Navbar() {
             {/* Action buttons with touch target >= 44px */}
             <div className="pt-2 border-t border-border/60 grid grid-cols-1 md:grid-cols-2 gap-2.5">
               <Link
-                href="/#descarga"
+                href="/descargar"
+                aria-current={isNavActive("/descargar") ? "page" : undefined}
                 onClick={closeDrawer}
                 className="btn-primary w-full min-h-[44px] justify-center text-sm font-semibold"
               >
@@ -346,7 +349,7 @@ export function Navbar() {
                 <Download className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
               </Link>
               <a
-                href="https://financepal-web.vercel.app"
+                href={APP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-ghost w-full min-h-[44px] justify-center text-sm font-medium"

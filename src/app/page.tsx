@@ -111,7 +111,7 @@ export default async function Home() {
       <JsonLd data={buildFaqSchema(HOME_FAQS)} />
       <ReleaseAnnouncement />
       <Navbar />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1} className="scroll-mt-20 focus:outline-none">
         <Hero version={release.version} />
         <PlatformsSection />
         <Gallery images={gallery} />

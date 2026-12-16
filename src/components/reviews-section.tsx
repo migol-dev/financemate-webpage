@@ -65,7 +65,7 @@ export function ReviewsSection({ initialReviews }: { initialReviews: Review[] })
   return (
     <section
       id="resenas"
-      className="fp-cv-section py-12 sm:py-16 lg:py-24 border-b border-border relative overflow-hidden"
+      className="fp-cv-section scroll-mt-20 py-12 sm:py-16 lg:py-24 border-b border-border relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Composición Asimétrica de 12 Columnas: 5 Cols Bitácora de Comunidad / 7 Cols Formulario Activo */}
@@ -102,6 +102,7 @@ export function ReviewsSection({ initialReviews }: { initialReviews: Review[] })
                         {Array.from({ length: 5 }).map((_, idx) => (
                           <Star
                             key={idx}
+                            aria-hidden="true"
                             className={`h-3.5 w-3.5 ${
                               idx < r.rating
                                 ? "fill-current text-editorial-amber"
@@ -111,8 +112,8 @@ export function ReviewsSection({ initialReviews }: { initialReviews: Review[] })
                         ))}
                       </div>
                       {r.has_downloaded && (
-                        <span className="text-[11px] font-mono text-primary bg-muted px-2.5 py-0.5 rounded-full border border-border flex items-center gap-1">
-                          <BadgeCheck className="h-3 w-3" /> APK Verificado
+                        <span className="text-xs font-mono text-primary bg-muted px-2.5 py-0.5 rounded-full border border-border flex items-center gap-1">
+                          <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" /> APK Verificado
                         </span>
                       )}
                     </div>
@@ -128,15 +129,19 @@ export function ReviewsSection({ initialReviews }: { initialReviews: Review[] })
                         </div>
                         <div>
                           <h3 className="text-xs font-semibold text-foreground">{r.name}</h3>
-                          <span className="text-[11px] text-muted-foreground block">
+                          <span className="text-xs text-muted-foreground block">
                             {r.has_downloaded ? "Instalación APK verificada" : "Lector de la web"}
                           </span>
                         </div>
                       </div>
-                      <time className="text-[11px] text-muted-foreground font-mono-tabular">
+                      <time
+                        dateTime={r.created_at}
+                        className="text-xs text-muted-foreground font-mono-tabular"
+                      >
                         {new Date(r.created_at).toLocaleDateString("es-MX", {
                           day: "2-digit",
                           month: "short",
+                          timeZone: "UTC",
                         })}
                       </time>
                     </div>
@@ -146,7 +151,7 @@ export function ReviewsSection({ initialReviews }: { initialReviews: Review[] })
             ) : (
               <div className="p-6 rounded-2xl bg-muted/50 border border-border space-y-2">
                 <div className="flex items-center gap-2 text-foreground font-semibold text-sm">
-                  <MessageSquareQuote className="w-4 h-4 text-primary" strokeWidth={1.75} />
+                  <MessageSquareQuote className="w-4 h-4 text-primary" strokeWidth={1.75} aria-hidden="true" />
                   <span>Aún no hay reseñas publicadas en esta vista</span>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed">

@@ -83,6 +83,7 @@ export function BrandLogo({
       {/* Palabra de marca en Fraunces Editorial + Pastilla de alambre 1px */}
       <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
         <span
+          translate="no"
           className={cn(
             "font-display font-bold tracking-[-0.035em] text-foreground leading-none truncate",
             textSize

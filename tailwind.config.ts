@@ -91,12 +91,6 @@ const config: Config = {
         md: "calc(var(--radius) - 4px)",
         sm: "calc(var(--radius) - 8px)",
       },
-      backgroundImage: {
-        "grid-glow":
-          "radial-gradient(ellipse at 50% 0%, rgba(14,165,233,0.18), transparent 60%)",
-        "hero-gradient":
-          "linear-gradient(135deg, #0284c7 0%, #0ea5e9 50%, #38bdf8 100%)",
-      },
       keyframes: {
         "fade-up": {
           "0%": { opacity: "0", transform: "translateY(16px)" },

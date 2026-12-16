@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Fraunces, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { CookieBanner } from "@/components/cookie-banner";
@@ -93,7 +93,8 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport = {
+export const viewport: Viewport = {
+  viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#0C0C0B" },
     { media: "(prefers-color-scheme: light)", color: "#FAF8F5" },
@@ -115,6 +116,12 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: PERF_TIER_INIT_SCRIPT }} />
       </head>
       <body className="font-sans antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-primary focus:text-primary-foreground focus:font-semibold focus:text-sm focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-ring"
+        >
+          Saltar al contenido principal
+        </a>
         <JsonLd data={buildGlobalGraphSchema()} />
         <ThemeProvider>
           <EditorialCanvasBg />

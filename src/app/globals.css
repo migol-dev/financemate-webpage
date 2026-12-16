@@ -7,6 +7,7 @@
      MODO CLARO — Warm Alabaster (#FAF8F5)
      ────────────────────────────────────────────────────────────────────────── */
   :root {
+    color-scheme: light;
     --background: 40 33% 97%;          /* #FAF8F5 Warm Alabaster */
     --foreground: 60 2% 10%;           /* #191918 Espresso Ink */
     --card: 0 0% 100%;                 /* #FFFFFF Crisp Paper */
@@ -47,6 +48,7 @@
      MODO OSCURO — Obsidian Carbon (#0C0C0B)
      ────────────────────────────────────────────────────────────────────────── */
   .dark {
+    color-scheme: dark;
     --background: 60 4% 5%;            /* #0C0C0B Obsidian Carbon */
     --foreground: 60 5% 93%;           /* #EDEDED Soft Chalk */
     --card: 60 3% 8%;                  /* #141413 Carbon Surface Level 1 */
@@ -91,74 +93,28 @@
     --primary-foreground: 60 4% 5%;
   }
 
-  :root[data-accent="terracotta"] {
-    --primary: 14 54% 46%;
-    --accent: 14 54% 46%;
-    --ring: 14 54% 46%;
-    --primary-foreground: 40 33% 97%;
-  }
-  .dark[data-accent="terracotta"],
-  .dark [data-accent="terracotta"] {
-    --primary: 16 70% 62%;
-    --accent: 16 70% 62%;
-    --ring: 16 70% 62%;
-    --primary-foreground: 60 4% 5%;
-  }
-
-  :root[data-accent="cobalt"] {
-    --primary: 210 76% 42%;
-    --accent: 210 76% 42%;
-    --ring: 210 76% 42%;
-    --primary-foreground: 40 33% 97%;
-  }
-  .dark[data-accent="cobalt"],
-  .dark [data-accent="cobalt"] {
-    --primary: 210 86% 64%;
-    --accent: 210 86% 64%;
-    --ring: 210 86% 64%;
-    --primary-foreground: 60 4% 5%;
-  }
-
-  :root[data-accent="rose"] {
-    --primary: 347 48% 44%;
-    --accent: 347 48% 44%;
-    --ring: 347 48% 44%;
-    --primary-foreground: 40 33% 97%;
-  }
-  .dark[data-accent="rose"],
-  .dark [data-accent="rose"] {
-    --primary: 347 68% 66%;
-    --accent: 347 68% 66%;
-    --ring: 347 68% 66%;
-    --primary-foreground: 60 4% 5%;
-  }
-
-  :root[data-accent="amethyst"] {
-    --primary: 255 45% 47%;
-    --accent: 255 45% 47%;
-    --ring: 255 45% 47%;
-    --primary-foreground: 40 33% 97%;
-  }
-  .dark[data-accent="amethyst"],
-  .dark [data-accent="amethyst"] {
-    --primary: 255 68% 72%;
-    --accent: 255 68% 72%;
-    --ring: 255 68% 72%;
-    --primary-foreground: 60 4% 5%;
-  }
-
   * {
     @apply border-border;
   }
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
     @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-foreground;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  button,
+  a,
+  [role="tab"],
+  [role="radio"],
+  summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
@@ -232,7 +188,6 @@
     transition-duration: 240ms;
     transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
     border-radius: 2px;
-    padding-inline: 0.08em;
   }
   .editorial-highlight:hover {
     background-size: 100% 100%;
@@ -281,6 +236,8 @@
     transition-timing-function: ease-out;
   }
   .fp-input:focus-visible {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
     border-color: hsl(var(--primary));
     background-color: hsl(var(--card));
     box-shadow: 0 0 0 2px hsl(var(--primary) / 0.22);
@@ -288,7 +245,7 @@
 
   /* Botones Editoriales con micro-interacción y alineación óptica */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold text-sm bg-primary text-primary-foreground tactile-press cursor-pointer;
+    @apply inline-flex items-center justify-center gap-2.5 min-h-[44px] px-6 py-3 rounded-xl font-semibold text-sm bg-primary text-primary-foreground tactile-press cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
     box-shadow: var(--shadow-border);
   }
   .btn-primary:hover:not(:disabled) {
@@ -297,7 +254,7 @@
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-medium text-sm text-foreground bg-muted/70 border border-border tactile-press cursor-pointer;
+    @apply inline-flex items-center justify-center gap-2.5 min-h-[44px] px-6 py-3 rounded-xl font-medium text-sm text-foreground bg-muted/70 border border-border tactile-press cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
   }
   .btn-ghost:hover:not(:disabled) {
     @apply bg-muted border-primary/40;
@@ -600,14 +557,25 @@ html[data-perf="lite"] .carousel-phone.hidden-phone {
   }
 }
 
-/* Respect reduced motion */
+/* Respect reduced motion intentionally: suppress spatial/ambient loops while keeping clear state feedback */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  html {
     scroll-behavior: auto !important;
   }
+  .editorial-blob-morph,
+  .editorial-blob-morph-reverse,
+  .fp-contour-stage,
+  .fp-parallax-stage,
+  .fp-hero-enter,
+  .fp-hero-enter-delay-1,
+  .fp-hero-enter-delay-2 {
+    animation: none !important;
+    transform: none !important;
+  }
+  .tactile-press:active:not(:disabled) {
+    transform: none !important;
+  }
+  .spring-bar,
   .carousel-phone {
     transition: none !important;
   }

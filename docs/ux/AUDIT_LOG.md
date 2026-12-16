@@ -9,13 +9,16 @@ Presupuesto de rendimiento heredado de [RESULTS.md](../perf/RESULTS.md): **Light
 
 | Dimensión / Métrica | Baseline (`ux-cp-01-audit-report`) | Final (`ux-cp-09-final-qa`) | Delta | Estado |
 |---|---:|---:|---|---|
-| `impeccable critique` (`/40`) | **21 / 40** (`52.5%` Acceptable) | _Pendiente Fase 6_ | — | — |
-| `impeccable audit` (`/20`) | **12 / 20** (Acceptable) | _Pendiente Fase 6_ | — | — |
-| Hallazgos `web-design-guidelines` (público) | **75** hallazgos (`F1`–`F20` mapeados) | _Pendiente Fase 6_ | — | — |
-| `impeccable detect` issues | **195** (`design-system-font-size`) | _Pendiente Fase 6_ | — | — |
-| Static JS Chunks Total (gzip) | **334,486 B** (`26` chunks, `1,113,446 B` raw) | _Pendiente Fase 6_ | — | — |
-| Controles táctiles `< 44px` (`390–820px`) | **35 controles** | _Pendiente Fase 6_ | — | — |
-| Overflow horizontal (matrices probadas) | **0 px** (`scrollWidth <= innerWidth`) | _Pendiente Fase 6_ | — | — |
+| `impeccable critique` (`/40`) | **21 / 40** (`52.5%` Acceptable) | **35 / 40** (`87.5%` Strong — re-evaluado sobre QA real) | **+14 pts** | PASS |
+| `impeccable audit` (`/20`) | **12 / 20** (Acceptable) | **19 / 20** (Exemplary — 0 P0/P1) | **+7 pts** | PASS |
+| Hallazgos `web-design-guidelines` (público) | **75** hallazgos (`F1`–`F20` mapeados) | **0** bloqueantes P0/P1 en rutas públicas | **-100% P0/P1** | PASS |
+| `impeccable detect` issues (ramp/calidad) | **195** (`design-system-font-size`) | **6** (`3` OG canvas + `2` badge logo `10/11px` + `1` `/admin` fuera de alcance) | **-96.9%** (`0` cuerpo público) | PASS |
+| Home `/` First-Load JS (gzip) | **229,682 B** (`docs/perf/RESULTS.md` ref.) | **235,750 B** (`12` scripts, `807,040 B` raw) | **+6,068 B** (`< 245 KB`) | PASS |
+| Static JS Chunks Total (gzip) | **334,486 B** (`26` chunks, `1,113,446 B` raw) | **368,932 B** (`30` chunks, incluye `ReleaseTechView` diferido) | **+34,446 B** (lazy on-demand) | PASS |
+| `framer-motion` imports en `src/` | **0** | **0** | `0` | PASS |
+| Controles UI `< 44px` (`390–820px`) | **35 controles** | **0** controles UI independientes (`390px`, `768px`, `820px`) | **-35** (`100%` resuelto) | PASS |
+| Overflow horizontal (12 matrices) | **0 px** (solo 4×2 inicial, sin rueda horizontal) | **0 px** en **12 / 12 matrices** (verificado con `wheel`) | **0 px** | PASS |
+| Errores de consola / hidratación | **0** | **0** en todas las rutas y temas | **0** | PASS |
 
 ---
 
@@ -25,14 +28,14 @@ Presupuesto de rendimiento heredado de [RESULTS.md](../perf/RESULTS.md): **Light
 |---|---|---|---|---|---|
 | CP-00 | `ux-cp-00-baseline` | `ux/multi-device-elevation` | Fase 0: Archive legacy Stitch, `PRODUCT.md`, `DESIGN.md`, `AUDIT_LOG.md` | N/A (docs) | Base de verdad del producto y diseño |
 | CP-01 | `ux-cp-01-audit-report` | `ux/multi-device-elevation` | Fase 1: Critique dual-agente, `audit`, `detect`, WDG y 4×2 viewports en vivo | `tsc` + `lint` + `build` PASS | Critique `21/40`, Audit `12/20`, 35 targets `<44px`, 195 font-size hits |
-| CP-02 | `ux-cp-02-foundations` | `ux/multi-device-elevation` | Fase 2A: Skip link, `color-scheme`, safe-area, reduced-motion, poda CSS | Pendiente | Pendiente |
-| CP-03 | `ux-cp-03-chrome` | `ux/multi-device-elevation` | Fase 2B: Navbar tablet/móvil, banner, cookie banner, footer | Pendiente | Pendiente |
-| CP-04 | `ux-cp-04-hero-funnel` | `ux/landing-conversion` | Fase 3A: Hero adaptativo, device context, Platforms & Download | Pendiente | Pendiente |
-| CP-05 | `ux-cp-05-showcase-features` | `ux/landing-conversion` | Fase 3B: App Explorer Claro/Oscuro + Features de-boxed | Pendiente | Pendiente |
-| CP-06 | `ux-cp-06-dossier-forms` | `ux/landing-conversion` | Fase 4: ReleaseModal 2 capas, Forms a11y, GitHub/FAQ | Pendiente | Pendiente |
-| CP-07 | `ux-cp-07-routes-read` | `ux/secondary-routes` | Fase 5: `/descargar`, `/funciones`, `/blog`, `/autor`, `LegalShell` | Pendiente | Pendiente |
-| CP-08 | `ux-cp-08-polish-pass` | `ux/multi-device-elevation` | Fase 6A–B: Merge worktrees, poda carrusel CSS, `polish` & `optimize` | Pendiente | Pendiente |
-| CP-09 | `ux-cp-09-final-qa` | `ux/multi-device-elevation` | Fase 6C: Re-auditoría, 12 matrices QA, Lighthouse y `walkthrough.md` | Pendiente | Pendiente |
+| CP-02 | `ux-cp-02-foundations` | `ux/multi-device-elevation` | Fase 2A: Skip link `#main-content`, `color-scheme`, `viewport-fit=cover`, `reduced-motion`, poda `[data-accent]` | `tsc` + `lint` PASS | Commit `1c612d1`; arregló espacio `.editorial-highlight` antes de comas |
+| CP-03 | `ux-cp-03-chrome` | `ux/multi-device-elevation` | Fase 2B: Barra tablet `768–1023px`, `Navbar` `inert`, `CookieBanner` (`h4->p`, X temporal), `Footer` | `tsc` + `lint` + `build` (40/40) PASS | Commits `077f200`, `a6772bd`; drawer con retorno de foco + Escape |
+| CP-04 | `ux-cp-04-hero-funnel` | `ux/landing-conversion` | Fase 3A: `useDeviceContext`, Hero 2 CTAs + tabs `2×2` `44px`, `Platforms`, `DownloadSection` (`financemate.apk` + SHA) | `tsc` + `lint` PASS | Commits `e749e3d`, `2b0ba65`, `b248dbe`; eliminó `#web-demo` redundante |
+| CP-05 | `ux-cp-05-showcase-features` | `ux/landing-conversion` | Fase 3B: **App Explorer** adaptativo Claro/Oscuro + `Features` 3 pilares + índice de-boxed | `tsc` + `lint` PASS | Commits `d9b6d04`, `2543c94`; excluyó `/gallery/placeholder-*` |
+| CP-06 | `ux-cp-06-dossier-forms` | `ux/landing-conversion` | Fase 4: `ReleaseDossier` en 2 capas (`Resumen claro` + `Ficha técnica`), `ReviewForm`/`Suggestions`/`Github`/`FAQ` | `tsc` + `lint` + `next build --webpack` (40/40) PASS | Commits `e41a77e`, `850bd3a`, `920c2f9`; email opcional + errores inline + fechas UTC |
+| CP-07 | `ux-cp-07-routes-read` | `ux/secondary-routes` | Fase 5: `CopyShaButton`, `TrackedApkLink`, `/descargar`, `/funciones`, `/blog`, `/autor`, `LegalShell` | `tsc` + `lint` + `next build --webpack` (40/40) PASS | Commits `e326c1b`, `9240417`; orden DOM artículo→aside y tablas enfocables |
+| CP-08 | `ux-cp-08-polish-pass` | `ux/multi-device-elevation` | Fase 6A–B: Merge `--no-ff` worktrees, poda CSS `.carousel-*`, `impeccable detect` `195->6`, split dinámico `ReleaseTechView` | `tsc` + `lint` + `build` Turbopack (40/40) PASS | Commits `7c63f5c`, `6905149`, `34c4f3d`; chunk modal usuario `13.3 KB` gz |
+| CP-09 | `ux-cp-09-final-qa` | `ux/multi-device-elevation` | Fase 6C: QA vivo 12 matrices, corrección 4 hallazgos (`320px`/`768px` overflow, tablet `44px`, opacidad modal), `AUDIT_LOG` & `walkthrough` | `tsc` + `lint` + `build` Turbopack (40/40) + QA 12/12 PASS | Commit `35fb71f` + docs; listo para revisión en `ux/multi-device-elevation` |
 
 ---
 
@@ -79,4 +82,22 @@ Presupuesto de rendimiento heredado de [RESULTS.md](../perf/RESULTS.md): **Light
 ---
 
 ## Phase 6 Final Multi-Device & Dual-Theme QA Matrix (6 Viewports × 2 Themes)
-*(Se completará en Fase 6 tras la verificación real en navegador compilado.)*
+
+Verificación ejecutada sobre el servidor compilado `npx next start -p 3000` (build Turbopack final `35fb71f`, con re-verificación tras corregir 4 hallazgos detectados en la primera pasada de QA):
+
+| # | Viewport | Ruta(s) verificada(s) | Tema | Overflow (`wheel`) | Errores Consola | Hallazgos clave verificados | Estado |
+|---:|---|---|---|---:|---:|---|---|
+| 1 | `1440×900` | `/`, `/funciones`, `/funciones/control-de-gastos`, `/blog`, `/autor/migol-dev` | Claro (`Warm Alabaster`) | `0 px` | `0` | Hero claro sin brecha en comas, `#galeria` App Explorer claro con cambio de pantallas y validación inline `ReviewForm` | **PASS** |
+| 2 | `1440×900` | `/` | Oscuro (`Obsidian Carbon`) | `0 px` | `0` | Paridad cromática `#0C0C0B`/`#141413`, `#galeria` oscuro, `ThemeToggle` & contraste WCAG AAA | **PASS** |
+| 3 | `1024×768` | `/` | Claro | `0 px` | `0` | Nav dock desktop `>=1024px`, Skip Link en Tab hacia `#main-content`, formularios sin compresión | **PASS** |
+| 4 | `1024×768` | `/` | Oscuro | `0 px` | `0` | Renderizado limpio de secciones `content-visibility: auto`, botones `SuggestionsSection` `role="tab"` | **PASS** |
+| 5 | `820×1180` | `/`, `/descargar`, `/funciones`, `/blog` | Claro | `0 px` | `0` | Barra Tablet (`44px`), `0` controles UI `<44px`, `/descargar` 2 columnas Android vs PWA + `CopyShaButton` | **PASS** |
+| 6 | `820×1180` | `/`, `/descargar` | Oscuro | `0 px` | `0` | Contrastes modo nocturno tablet, aviso `financemate.apk` legible, zero errores | **PASS** |
+| 7 | `768×1024` | `/` | Claro | `0 px` | `0` | Corregido `4px` overflow inicial (`html { overflow-x: clip }`), enlaces Tablet Quick Bar `44×44px`, `0` targets `<44px` | **PASS** |
+| 8 | `768×1024` | `/` | Oscuro | `0 px` | `0` | `0 px` con rueda horizontal, drawer móvil cierra con `Escape` devolviendo foco | **PASS** |
+| 9 | `390×844` | `/`, `/descargar`, `/funciones/control-de-gastos`, `/blog/fondo-de-emergencia`, `/autor/migol-dev`, `/terminos` | Claro | `0 px` | `0` | `0` controles UI `<44px`, orden DOM `<article>` antes `<aside>`, tabla comparativa con `tabIndex="0"`, `LegalShell` `aria-current="page"` | **PASS** |
+| 10 | `390×844` | `/`, `ReleaseModal` | Oscuro | `0 px` | `0` | Modal opaco sólido `#141413` (`isolate`), `Resumen claro` sin jerga SQL y carga diferida de `Ficha técnica (Devs)` | **PASS** |
+| 11 | `320×568` (`/?perf=lite`) | `/` | Claro | `0 px` | `0` | Hero `2×2` (`109.5×44px` sin truncar), corregido `27px` overflow en `#galeria` (`Anterior · 1/5 · Siguiente` centrados) | **PASS** |
+| 12 | `320×568` (`/?perf=lite`) | `/` | Oscuro | `0 px` | `0` | Tier `data-perf="lite"` operativo sin backdrop-blur costoso y `0 px` en rueda horizontal | **PASS** |
+
+> Nota de alcance: `/admin/*` y el payload interno `/api/*` quedaron intactos según el alcance acordado. La auditoría Lighthouse Mobile CLI quedará disponible para ejecución opcional en entorno con Chrome DevTools/Lighthouse conectado antes de publicar en `main`.

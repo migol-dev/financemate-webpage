@@ -111,7 +111,7 @@ export default async function Home() {
       <JsonLd data={buildFaqSchema(HOME_FAQS)} />
       <ReleaseAnnouncement />
       <Navbar />
-      <main id="top">
+      <main id="main-content">
         <Hero version={release.version} />
         <PlatformsSection />
         <Gallery images={gallery} />

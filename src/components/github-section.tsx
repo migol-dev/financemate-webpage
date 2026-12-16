@@ -1,4 +1,4 @@
-import { Lock, Database, ShieldCheck, ArrowUpRight, Tag, Star } from "lucide-react";
+import { Lock, Database, ShieldCheck, ArrowUpRight, Star } from "lucide-react";
 import { APP_VERSION, SECURITY_POLICY_URL } from "@/lib/release";
 import { EditorialHighlight, ScrollReveal } from "@/components/editorial-motion";
 import { OpenDossierButton } from "@/components/open-dossier-button";
@@ -32,7 +32,7 @@ const SECURITY_LAYERS = [
 
 export function GithubSection({ repoUrl }: { repoUrl: string }) {
   return (
-    <section id="seguridad" className="fp-cv-section py-12 sm:py-16 lg:py-24 border-b border-border relative">
+    <section id="seguridad" className="fp-cv-section scroll-mt-20 py-12 sm:py-16 lg:py-24 border-b border-border relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Columna Izquierda: Transparencia y Código Abierto (5 Columnas) */}
@@ -61,7 +61,7 @@ export function GithubSection({ repoUrl }: { repoUrl: string }) {
             <div className="rounded-2xl bg-card border border-border p-6 editorial-surface space-y-5">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground block">
+                  <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground block">
                     Proyecto Abierto
                   </span>
                   <h3 className="font-display font-bold text-xl text-foreground">
@@ -83,37 +83,29 @@ export function GithubSection({ repoUrl }: { repoUrl: string }) {
                   href={repoUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-primary ps-5 pe-4 py-2.5 text-xs justify-center group"
+                  className="min-h-[44px] btn-primary ps-5 pe-4 py-2.5 text-xs justify-center group"
                 >
                   <span>Ver en GitHub</span>
                   <ArrowUpRight
+                    aria-hidden="true"
                     className="w-3.5 h-3.5 transition-transform duration-150 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     strokeWidth={2}
                   />
                 </a>
-                <OpenDossierButton label={`Ver ficha técnica v${APP_VERSION}`} />
-                <a
-                  href={`${repoUrl}/releases`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-ghost px-4 py-2.5 text-xs justify-center"
-                >
-                  <Tag className="w-3.5 h-3.5 text-primary" strokeWidth={1.75} />
-                  <span>Versiones</span>
-                </a>
+                <OpenDossierButton label={`Ver novedades v${APP_VERSION}`} />
                 <a
                   href={SECURITY_POLICY_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-ghost px-4 py-2.5 text-xs justify-center"
+                  className="min-h-[44px] btn-ghost px-4 py-2.5 text-xs justify-center"
                 >
-                  <ShieldCheck className="w-3.5 h-3.5 text-editorial-emerald" strokeWidth={1.75} />
-                  <span>Seguridad</span>
+                  <ShieldCheck className="w-3.5 h-3.5 text-editorial-emerald" strokeWidth={1.75} aria-hidden="true" />
+                  <span>Política de seguridad</span>
                 </a>
               </div>
 
               <div className="pt-3 border-t border-border flex items-center gap-2 text-xs text-muted-foreground font-mono">
-                <Star className="w-3.5 h-3.5 text-editorial-amber fill-current" />
+                <Star className="w-3.5 h-3.5 text-editorial-amber fill-current shrink-0" aria-hidden="true" />
                 <span>¿Te ayuda la app? Apoya el proyecto con una estrella en GitHub</span>
               </div>
             </div>
@@ -130,10 +122,10 @@ export function GithubSection({ repoUrl }: { repoUrl: string }) {
                     className="py-7 sm:py-8 flex flex-col sm:flex-row items-start gap-5 group"
                   >
                     <div className="w-11 h-11 rounded-xl bg-muted border border-border flex items-center justify-center shrink-0 transition-transform duration-200 ease-out group-hover:scale-105">
-                      <Icon className={`w-5 h-5 ${layer.accentClass}`} strokeWidth={1.75} />
+                      <Icon className={`w-5 h-5 ${layer.accentClass}`} strokeWidth={1.75} aria-hidden="true" />
                     </div>
                     <div className="space-y-2 flex-1">
-                      <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground block">
+                      <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground block">
                         {layer.code}
                       </span>
                       <h3 className="font-display font-bold text-xl text-foreground tracking-tight">

@@ -32,7 +32,7 @@ export default function FuncionesIndexPage() {
         ])}
       />
       <Navbar />
-      <main className="min-h-screen">
+      <main id="main-content" className="min-h-screen">
         {/* Cabecera Editorial De-Boxed (7/5 Split) */}
         <section className="py-16 sm:py-24 border-b border-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -101,10 +101,10 @@ export default function FuncionesIndexPage() {
               {FEATURES_DATA.map((feature, index) => (
                 <article
                   key={feature.slug}
-                  className="py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start group"
+                  className="py-10 sm:py-14 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start group"
                 >
                   {/* Coordenada Monospace (3 Columnas) */}
-                  <div className="lg:col-span-3 space-y-2">
+                  <div className="md:col-span-3 space-y-2">
                     <span className="inline-block font-mono text-xs font-bold uppercase tracking-wider text-primary tabular-nums">
                       0{index + 1} / {feature.code}
                     </span>
@@ -114,9 +114,12 @@ export default function FuncionesIndexPage() {
                   </div>
 
                   {/* Narrativa del Módulo (6 Columnas) */}
-                  <div className="lg:col-span-6 space-y-4">
+                  <div className="md:col-span-6 space-y-4">
                     <h2 className="font-display-v2 font-bold text-fluid-h2 text-foreground group-hover:text-primary transition-colors">
-                      <Link href={`/funciones/${feature.slug}`} className="focus-visible:outline-none">
+                      <Link
+                        href={`/funciones/${feature.slug}`}
+                        className="inline-block rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
                         {feature.title}
                       </Link>
                     </h2>
@@ -129,7 +132,7 @@ export default function FuncionesIndexPage() {
                           <span className="block font-mono-tabular font-bold text-base sm:text-lg text-foreground break-words">
                             {m.value}
                           </span>
-                          <span className="block text-[11px] font-mono text-muted-foreground break-words">
+                          <span className="block text-xs font-mono text-muted-foreground break-words">
                             {m.label}
                           </span>
                         </div>
@@ -138,13 +141,13 @@ export default function FuncionesIndexPage() {
                   </div>
 
                   {/* Acción Directa (3 Columnas) */}
-                  <div className="lg:col-span-3 flex lg:justify-end">
+                  <div className="md:col-span-3 flex md:justify-end">
                     <Link
                       href={`/funciones/${feature.slug}`}
-                      className="inline-flex items-center justify-center w-full sm:w-auto gap-2 px-4 py-2.5 rounded-xl bg-muted/70 group-hover:bg-primary group-hover:text-primary-foreground border border-border text-xs sm:text-sm font-semibold text-foreground transition-colors"
+                      className="min-h-[44px] inline-flex items-center justify-center w-full sm:w-auto gap-2 px-4 py-2.5 rounded-xl bg-muted/70 group-hover:bg-primary group-hover:text-primary-foreground border border-border text-xs sm:text-sm font-semibold text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <span>Explorar módulo</span>
-                      <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} />
+                      <ArrowUpRight className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                     </Link>
                   </div>
                 </article>
@@ -163,10 +166,10 @@ export default function FuncionesIndexPage() {
               </div>
               <Link
                 href="/blog"
-                className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono font-semibold text-primary hover:underline underline-offset-4"
+                className="min-h-[44px] inline-flex items-center gap-2 text-xs sm:text-sm font-mono font-semibold text-primary hover:underline underline-offset-4 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring px-1"
               >
                 <span>Leer guías de finanzas personales</span>
-                <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} />
+                <ArrowUpRight className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
               </Link>
             </div>
           </div>

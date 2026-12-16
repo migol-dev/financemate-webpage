@@ -11,13 +11,15 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { CopyShaButton } from "@/components/copy-sha-button";
+import { TrackedApkLink } from "@/components/tracked-apk-link";
 import {
   REPO_URL,
   APK_DOWNLOAD_URL,
   APP_URL,
   APP_VERSION,
 } from "@/lib/seo";
-import { APK_SIZE_LABEL, APK_SHA256_SHORT, SECURITY_POLICY_URL } from "@/lib/release";
+import { APK_SIZE_LABEL, APK_SHA256, APK_SHA256_SHORT, SECURITY_POLICY_URL } from "@/lib/release";
 import {
   JsonLd,
   buildBreadcrumbSchema,
@@ -100,18 +102,21 @@ export default function DescargarPage() {
         ])}
       />
       <Navbar />
-      <main className="min-h-screen">
+      <main id="main-content" className="min-h-screen">
         {/* Hero Asimétrico de Descarga (7/5 Split) */}
-        <section className="py-16 sm:py-24 border-b border-border">
+        <section className="py-12 sm:py-16 lg:py-24 border-b border-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <nav
               aria-label="Ruta de navegación"
               className="mb-8 flex items-center gap-2 text-xs font-mono text-muted-foreground"
             >
-              <Link href="/" className="hover:text-foreground transition-colors">
+              <Link
+                href="/"
+                className="min-h-[44px] inline-flex items-center px-1 hover:text-foreground transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
                 Inicio
               </Link>
-              <span>/</span>
+              <span aria-hidden="true">/</span>
               <span className="text-foreground font-semibold">Descargar</span>
             </nav>
 
@@ -141,29 +146,35 @@ export default function DescargarPage() {
                   obligatorias y 100% Local-First.
                 </p>
 
-                <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-                  <a
-                    href={APK_DOWNLOAD_URL}
-                    className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl text-sm sm:text-base font-semibold text-primary-foreground bg-primary hover:brightness-105 tactile-press"
-                  >
-                    <Download className="w-4 h-4" strokeWidth={2} />
-                    <span>Descargar APK Oficial (v{APP_VERSION})</span>
-                  </a>
-                  <a
-                    href={APP_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl text-sm sm:text-base font-semibold text-foreground bg-card border border-border hover:border-foreground/30 tactile-press"
-                  >
-                    <Globe className="w-4 h-4 text-primary" strokeWidth={1.75} />
-                    <span>Abrir Web App (PWA)</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-muted-foreground" strokeWidth={1.75} />
-                  </a>
+                <div className="pt-2 space-y-3">
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                    <TrackedApkLink
+                      href={APK_DOWNLOAD_URL}
+                      className="min-h-[48px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-primary-foreground bg-primary hover:brightness-105 tactile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                    >
+                      <Download className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+                      <span>Descargar APK Oficial (v{APP_VERSION})</span>
+                    </TrackedApkLink>
+                    <a
+                      href={APP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-foreground bg-card border border-border hover:border-foreground/30 tactile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <Globe className="w-4 h-4 text-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                      <span>Abrir Web App (PWA)</span>
+                      <ExternalLink className="w-3.5 h-3.5 text-muted-foreground shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                    </a>
+                  </div>
+                  <p className="text-xs text-muted-foreground leading-relaxed max-w-[60ch]">
+                    Nota sobre el archivo: el paquete oficial se descarga desde GitHub Releases con el nombre{" "}
+                    <code className="font-mono text-foreground font-semibold">financemate.apk</code> ({APK_SIZE_LABEL}). Puedes comprobar su huella SHA-256 abajo.
+                  </p>
                 </div>
               </div>
 
               {/* Ficha Técnica de la Compilación (5 Columnas) */}
-              <div className="lg:col-span-5 lg:border-l border-border lg:pl-10 space-y-5">
+              <div id="verificacion" className="scroll-mt-24 lg:col-span-5 lg:border-l border-border lg:pl-10 space-y-5">
                 <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
                   Ficha técnica de la versión
                 </p>
@@ -171,7 +182,7 @@ export default function DescargarPage() {
                   <div className="py-3.5 flex flex-col min-[400px]:flex-row min-[400px]:items-baseline justify-between gap-1 min-[400px]:gap-4">
                     <span className="text-muted-foreground">Versión estable</span>
                     <span className="font-mono-tabular font-bold text-foreground break-words">
-                      v{APP_VERSION} · {APK_SIZE_LABEL} (SHA {APK_SHA256_SHORT}...)
+                      v{APP_VERSION} · {APK_SIZE_LABEL} (SHA {APK_SHA256_SHORT}…)
                     </span>
                   </div>
                   <div className="py-3.5 flex flex-col min-[400px]:flex-row min-[400px]:items-baseline justify-between gap-1 min-[400px]:gap-4">
@@ -186,7 +197,7 @@ export default function DescargarPage() {
                       href={SECURITY_POLICY_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono-tabular font-semibold text-primary hover:underline break-words"
+                      className="font-mono-tabular font-semibold text-primary hover:underline break-words rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       AES-GCM 256 · SECURITY.md ↗
                     </a>
@@ -198,28 +209,31 @@ export default function DescargarPage() {
                     </span>
                   </div>
                 </div>
-                <a
-                  href={`${REPO_URL}/releases`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-primary hover:underline underline-offset-4"
-                >
-                  <span>Verificar binario y notas de versión en GitHub Releases</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
-                </a>
+                <div className="flex flex-wrap items-center gap-3">
+                  <CopyShaButton sha256={APK_SHA256} />
+                  <a
+                    href={`${REPO_URL}/releases`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-primary hover:underline underline-offset-4 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring px-1"
+                  >
+                    <span>Verificar en GitHub Releases</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  </a>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Guías de Instalación en 2 Columnas Editoriales */}
-        <section className="py-16 sm:py-24 border-b border-border">
+        {/* Guías de Instalación en 2 Columnas Editoriales (Tablet y Desktop) */}
+        <section className="py-12 sm:py-16 lg:py-24 border-b border-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-10 lg:gap-16">
               {/* Android APK (6 Columnas) */}
-              <div className="lg:col-span-6 space-y-6">
+              <div className="md:col-span-6 space-y-6">
                 <div className="flex items-center gap-2.5">
-                  <Smartphone className="w-5 h-5 text-primary" strokeWidth={1.75} />
+                  <Smartphone className="w-5 h-5 text-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   <span className="text-xs font-mono font-bold uppercase tracking-wider text-primary">
                     OPCIÓN A · ANDROID NATIVO
                   </span>
@@ -253,9 +267,9 @@ export default function DescargarPage() {
               </div>
 
               {/* Web App PWA (6 Columnas) */}
-              <div className="lg:col-span-6 space-y-6">
+              <div className="md:col-span-6 space-y-6">
                 <div className="flex items-center gap-2.5">
-                  <Globe className="w-5 h-5 text-primary" strokeWidth={1.75} />
+                  <Globe className="w-5 h-5 text-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   <span className="text-xs font-mono font-bold uppercase tracking-wider text-primary">
                     OPCIÓN B · WEB APP / PWA MULTIPLATAFORMA
                   </span>
@@ -307,9 +321,9 @@ export default function DescargarPage() {
               <div className="lg:col-span-4 flex lg:justify-end">
                 <Link
                   href="/funciones/privacidad-y-cifrado"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-muted hover:bg-primary hover:text-primary-foreground border border-border text-xs sm:text-sm font-semibold text-foreground transition-colors"
+                  className="min-h-[44px] inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-muted hover:bg-primary hover:text-primary-foreground border border-border text-xs sm:text-sm font-semibold text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <CheckCircle2 className="w-4 h-4" strokeWidth={1.75} />
+                  <CheckCircle2 className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   <span>Conocer el cifrado AES-GCM 256</span>
                 </Link>
               </div>

@@ -129,15 +129,9 @@ export function Hero({ version }: { version: string }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-10 lg:gap-12 items-start">
           {/* Columna Principal (7 Columnas en Desktop) */}
           <div className="lg:col-span-7 space-y-6 text-left">
-            <div className="fp-hero-enter inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-muted border border-border text-xs font-mono text-muted-foreground">
-              <span className="text-primary font-semibold">Gratis y sin anuncios</span>
-              <span aria-hidden="true">·</span>
-              <span>Funciona sin internet</span>
-            </div>
-
             <h1 className="font-display-v2 font-bold text-fluid-hero text-foreground tracking-[-0.035em] leading-[1.04] text-balance">
-              <span className="block text-xs sm:text-sm font-mono font-semibold uppercase tracking-[0.14em] text-primary mb-3">
-                <span translate="no">Finance Pal</span> · Finanzas personales gratis y privadas
+              <span className="fp-hero-enter block text-xs sm:text-sm font-mono font-semibold uppercase tracking-[0.14em] text-primary mb-3">
+                Finanzas personales gratis y privadas
               </span>
               Ordena tu dinero con{" "}
               <EditorialHighlight className="italic font-semibold text-primary">
@@ -240,10 +234,10 @@ export function Hero({ version }: { version: string }) {
               <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-border">
                 <div className="min-w-0 flex-1">
                   <span className="text-xs font-mono uppercase tracking-widest text-primary font-semibold block">
-                    Vista previa interactiva
+                    Vista previa
                   </span>
                   <h2 className="font-display font-bold text-base sm:text-lg text-foreground tracking-tight">
-                    Tu mes en <span translate="no">Finance Pal</span>
+                    Tu mes
                   </h2>
                 </div>
                 <button

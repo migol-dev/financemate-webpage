@@ -209,28 +209,8 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
-            {/* Resumen móvil de la pantalla activa */}
-            <div className="md:hidden space-y-1.5 pb-2">
-              <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold block">
-                {activeSlide.badge}
-              </span>
-              <h3 className="font-display font-bold text-xl text-foreground">
-                {activeSlide.title}
-              </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{activeSlide.desc}</p>
-            </div>
-
-            <div
-              id={`explorer-panel-${activeSlide.id}`}
-              role="tabpanel"
-              aria-labelledby={`explorer-tab-${activeSlide.id}`}
-              className="max-w-lg mx-auto md:max-w-none"
-            >
-              <ActiveScreen />
-            </div>
-
-            {/* Controles accesibles >= 44px para móvil y tablet/desktop */}
-            <div className="flex items-center justify-between gap-2 pt-2">
+            {/* Controles fijos en la parte superior para evitar saltos verticales entre pantallas */}
+            <div className="flex items-center justify-between gap-2 pb-1">
               <button
                 type="button"
                 aria-label="Pantalla anterior"
@@ -261,6 +241,26 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
                 <span>Siguiente</span>
                 <ChevronRight className="w-4 h-4 text-primary shrink-0" strokeWidth={2} aria-hidden="true" />
               </button>
+            </div>
+
+            {/* Resumen móvil de la pantalla activa */}
+            <div className="md:hidden space-y-1.5 pb-2">
+              <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold block">
+                {activeSlide.badge}
+              </span>
+              <h3 className="font-display font-bold text-xl text-foreground">
+                {activeSlide.title}
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">{activeSlide.desc}</p>
+            </div>
+
+            <div
+              id={`explorer-panel-${activeSlide.id}`}
+              role="tabpanel"
+              aria-labelledby={`explorer-tab-${activeSlide.id}`}
+              className="max-w-lg mx-auto md:max-w-none"
+            >
+              <ActiveScreen />
             </div>
           </div>
         </div>

@@ -17,7 +17,7 @@ function ScreenShell({
   const navItems = ["Inicio", "Movs", "Metas", "Deudas"];
 
   return (
-    <div className="rounded-2xl bg-card border border-border editorial-surface overflow-hidden flex flex-col justify-between text-left select-none">
+    <div className="min-h-[540px] sm:min-h-[560px] rounded-2xl bg-card border border-border editorial-surface overflow-hidden flex flex-col justify-between text-left select-none">
       {/* Cabecera de pantalla viva adaptada a Claro y Oscuro */}
       <div className="px-4 sm:px-5 py-3 bg-muted/65 border-b border-border flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
@@ -37,7 +37,7 @@ function ScreenShell({
       </div>
 
       {/* Cuerpo */}
-      <div className="p-4 sm:p-5 space-y-3.5">{children}</div>
+      <div className="p-4 sm:p-5 space-y-3.5 flex-1">{children}</div>
 
       {/* Barra inferior de referencia (no interactiva, solo contextual) */}
       <div
@@ -92,7 +92,7 @@ export function ExplorerScreenInicio() {
       </div>
 
       <div className="p-3.5 rounded-xl bg-muted/35 border border-border space-y-2.5">
-        <div className="flex justify-between items-center text-xs font-mono">
+        <div className="flex justify-between items-center gap-2 text-xs font-mono">
           <span className="text-muted-foreground font-semibold">PRESUPUESTOS DEL MES</span>
           <span className="text-primary font-semibold">2 activos</span>
         </div>

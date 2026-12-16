@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { TrackedApkLink } from "@/components/tracked-apk-link";
 import {
   getAllBlogPosts,
   getBlogPostBySlug,
@@ -234,7 +235,10 @@ function renderMarkdownBlocks(markdown: string): React.ReactNode[] {
         elements.push(
           <div
             key={`table-${i}`}
-            className="my-6 overflow-x-auto border border-border rounded-xl"
+            tabIndex={0}
+            role="region"
+            aria-label="Tabla comparativa desplazable"
+            className="my-6 overflow-x-auto border border-border rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <table className="min-w-[480px] w-full text-left border-collapse text-xs sm:text-sm font-mono-tabular">
               <thead>
@@ -357,25 +361,28 @@ export default async function BlogPostPage({
         ])}
       />
       <Navbar />
-      <main className="min-h-screen">
+      <main id="main-content" className="min-h-screen">
         {/* Cabecera Editorial del Artículo */}
-        <header className="py-14 sm:py-20 border-b border-border">
+        <header className="py-12 sm:py-16 lg:py-20 border-b border-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             <nav
               aria-label="Ruta de navegación"
               className="flex flex-wrap items-center gap-2 text-xs font-mono text-muted-foreground"
             >
-              <Link href="/" className="hover:text-foreground transition-colors">
+              <Link
+                href="/"
+                className="min-h-[44px] inline-flex items-center px-1 hover:text-foreground transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
                 Inicio
               </Link>
-              <span>/</span>
+              <span aria-hidden="true">/</span>
               <Link
                 href="/blog"
-                className="hover:text-foreground transition-colors"
+                className="min-h-[44px] inline-flex items-center px-1 hover:text-foreground transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 Guías y Blog
               </Link>
-              <span>/</span>
+              <span aria-hidden="true">/</span>
               <span className="text-foreground font-semibold line-clamp-1">
                 {post.category}
               </span>
@@ -408,7 +415,7 @@ export default async function BlogPostPage({
                   <span>Por</span>
                   <Link
                     href={`/autor/${AUTHOR.slug}`}
-                    className="text-foreground font-semibold hover:text-primary underline underline-offset-4"
+                    className="inline-flex items-center min-h-[44px] py-1 text-foreground font-semibold hover:text-primary underline underline-offset-4 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {AUTHOR.name}
                   </Link>
@@ -427,96 +434,18 @@ export default async function BlogPostPage({
           </div>
         </header>
 
-        {/* Cuerpo Asimétrico: Índice de Contenidos Sticky (4 Cols) + Artículo (8 Cols) */}
+        {/* Cuerpo Asimétrico: Artículo primero en DOM (móvil/tab order) + Índice Sticky a la izquierda en desktop */}
         <section className="py-12 sm:py-20 border-b border-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-              {/* Barra Lateral Izquierda (4 Columnas — Tabla de Contenidos + Módulo Relacionado) */}
-              <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-8 order-2 lg:order-1">
-                {post.toc.length > 0 && (
-                  <nav
-                    aria-label="Tabla de contenidos"
-                    className="hidden lg:block space-y-3 pb-6 border-b border-border"
-                  >
-                    <p className="text-xs font-mono font-bold uppercase tracking-wider text-foreground">
-                      Índice de la guía
-                    </p>
-                    <ul className="space-y-2 text-xs sm:text-sm">
-                      {post.toc.map((item) => (
-                        <li
-                          key={item.id}
-                          className={item.level === 3 ? "pl-3" : ""}
-                        >
-                          <a
-                            href={`#${item.id}`}
-                            className="text-muted-foreground hover:text-primary transition-colors block py-0.5 leading-snug"
-                          >
-                            {item.text}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </nav>
-                )}
-
-                {relatedFeature && (
-                  <div className="space-y-3 pb-6 border-b border-border">
-                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-primary">
-                      HERRAMIENTA GRATUITA RELACIONADA
-                    </span>
-                    <h3 className="font-display font-bold text-lg text-foreground">
-                      {relatedFeature.shortTitle} en Finance Pal
-                    </h3>
-                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                      {relatedFeature.metaDescription}
-                    </p>
-                    <div className="pt-1 flex flex-col gap-2">
-                      <Link
-                        href={`/funciones/${relatedFeature.slug}`}
-                        className="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-muted hover:bg-primary hover:text-primary-foreground border border-border text-xs font-semibold text-foreground transition-colors"
-                      >
-                        <span>Ver cómo funciona</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
-                      </Link>
-                      <a
-                        href={APK_DOWNLOAD_URL}
-                        className="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-semibold hover:brightness-105 transition-all"
-                      >
-                        <span>Descargar APK v{APP_VERSION}</span>
-                        <Download className="w-3.5 h-3.5" strokeWidth={1.75} />
-                      </a>
-                      <a
-                        href={APP_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-card border border-border text-xs font-semibold text-foreground hover:border-foreground/30 transition-colors"
-                      >
-                        <span>Abrir Web App PWA</span>
-                        <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.75} />
-                      </a>
-                    </div>
-                  </div>
-                )}
-
-                <div>
-                  <Link
-                    href="/blog"
-                    className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-muted-foreground hover:text-foreground"
-                  >
-                    <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
-                    <span>Volver a todas las guías</span>
-                  </Link>
-                </div>
-              </aside>
-
-              {/* Columna de Lectura Editorial (8 Columnas — Medida 65ch) */}
-              <article className="lg:col-span-8 space-y-6 text-base sm:text-lg max-w-[65ch] order-1 lg:order-2">
+              {/* Columna de Lectura Editorial (8 Columnas — Medida 65ch, primero en DOM para Tab móvil/tablet) */}
+              <article className="lg:col-span-8 space-y-6 text-base sm:text-lg max-w-[65ch] lg:order-2">
                 {post.toc.length > 0 && (
                   <details className="lg:hidden rounded-xl bg-muted/60 border border-border p-4">
-                    <summary className="font-mono text-xs font-bold uppercase tracking-wider text-foreground cursor-pointer select-none">
+                    <summary className="min-h-[44px] flex items-center font-mono text-xs font-bold uppercase tracking-wider text-foreground cursor-pointer select-none rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                       Índice de la guía ({post.toc.length} secciones)
                     </summary>
-                    <ul className="mt-3 space-y-2 text-xs sm:text-sm border-t border-border pt-3">
+                    <ul className="mt-2 space-y-1 text-xs sm:text-sm border-t border-border pt-2">
                       {post.toc.map((item) => (
                         <li
                           key={item.id}
@@ -524,7 +453,7 @@ export default async function BlogPostPage({
                         >
                           <a
                             href={`#${item.id}`}
-                            className="text-muted-foreground hover:text-primary transition-colors block py-0.5 leading-snug"
+                            className="min-h-[44px] flex items-center text-muted-foreground hover:text-primary transition-colors py-1.5 leading-snug rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           >
                             {item.text}
                           </a>
@@ -541,7 +470,8 @@ export default async function BlogPostPage({
                   <div className="p-4 sm:p-5 rounded-xl bg-muted/40 border border-border text-xs text-muted-foreground leading-relaxed space-y-1.5">
                     <p className="font-mono font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
                       <AlertTriangle
-                        className="w-3.5 h-3.5 text-editorial-amber"
+                        aria-hidden="true"
+                        className="w-3.5 h-3.5 text-editorial-amber shrink-0"
                         strokeWidth={1.75}
                       />
                       <span>Nota Editorial y Deslinde Financiero</span>
@@ -553,7 +483,7 @@ export default async function BlogPostPage({
                       nuestro{" "}
                       <Link
                         href="/aviso-legal"
-                        className="text-primary underline underline-offset-4"
+                        className="text-primary underline underline-offset-4 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         Aviso Legal
                       </Link>
@@ -565,13 +495,13 @@ export default async function BlogPostPage({
                 {/* Ficha del Autor (E-E-A-T) */}
                 <div className="pt-6 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-1">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-primary font-semibold">
+                    <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold">
                       AUTOR DE LA GUÍA
                     </span>
                     <h3 className="font-display font-bold text-lg text-foreground">
                       <Link
                         href={`/autor/${AUTHOR.slug}`}
-                        className="hover:text-primary transition-colors"
+                        className="hover:text-primary transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         {AUTHOR.name}
                       </Link>
@@ -582,13 +512,91 @@ export default async function BlogPostPage({
                   </div>
                   <Link
                     href={`/autor/${AUTHOR.slug}`}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-border bg-card text-xs font-mono font-semibold text-foreground hover:border-primary shrink-0"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-border bg-card text-xs font-mono font-semibold text-foreground hover:border-primary shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <span>Perfil y código</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   </Link>
                 </div>
               </article>
+
+              {/* Barra Lateral Izquierda en Desktop (4 Columnas — Tabla de Contenidos + Módulo Relacionado) */}
+              <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-8 lg:order-1">
+                {post.toc.length > 0 && (
+                  <nav
+                    aria-label="Tabla de contenidos"
+                    className="hidden lg:block space-y-3 pb-6 border-b border-border"
+                  >
+                    <p className="text-xs font-mono font-bold uppercase tracking-wider text-foreground">
+                      Índice de la guía
+                    </p>
+                    <ul className="space-y-1.5 text-xs sm:text-sm">
+                      {post.toc.map((item) => (
+                        <li
+                          key={item.id}
+                          className={item.level === 3 ? "pl-3" : ""}
+                        >
+                          <a
+                            href={`#${item.id}`}
+                            className="text-muted-foreground hover:text-primary transition-colors block py-1 leading-snug rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          >
+                            {item.text}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                )}
+
+                {relatedFeature && (
+                  <div className="space-y-3 pb-6 border-b border-border">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-primary">
+                      HERRAMIENTA GRATUITA RELACIONADA
+                    </span>
+                    <h3 className="font-display font-bold text-lg text-foreground">
+                      {relatedFeature.shortTitle} en Finance Pal
+                    </h3>
+                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                      {relatedFeature.metaDescription}
+                    </p>
+                    <div className="pt-1 flex flex-col gap-2">
+                      <Link
+                        href={`/funciones/${relatedFeature.slug}`}
+                        className="min-h-[44px] inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-muted hover:bg-primary hover:text-primary-foreground border border-border text-xs font-semibold text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        <span>Ver cómo funciona</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                      </Link>
+                      <TrackedApkLink
+                        href={APK_DOWNLOAD_URL}
+                        className="min-h-[44px] inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-semibold hover:brightness-105 transition-[filter,background-color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        <span>Descargar APK v{APP_VERSION}</span>
+                        <Download className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                      </TrackedApkLink>
+                      <a
+                        href={APP_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="min-h-[44px] inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-card border border-border text-xs font-semibold text-foreground hover:border-foreground/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        <span>Abrir Web App PWA</span>
+                        <ExternalLink className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
+                )}
+
+                <div>
+                  <Link
+                    href="/blog"
+                    className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-muted-foreground hover:text-foreground rounded px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                    <span>Volver a todas las guías</span>
+                  </Link>
+                </div>
+              </aside>
             </div>
           </div>
         </section>
@@ -604,10 +612,10 @@ export default async function BlogPostPage({
                 <Link
                   key={other.slug}
                   href={`/blog/${other.slug}`}
-                  className="p-6 hover:bg-muted/40 transition-colors group flex flex-col justify-between gap-4"
+                  className="p-6 hover:bg-muted/40 transition-colors group flex flex-col justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
                 >
                   <div className="space-y-2">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-primary font-semibold">
+                    <span className="text-xs font-mono uppercase tracking-wider text-primary font-semibold">
                       {other.category} · {other.readingTimeMinutes} min
                     </span>
                     <h3 className="font-display font-bold text-lg text-foreground group-hover:text-primary transition-colors">
@@ -619,7 +627,7 @@ export default async function BlogPostPage({
                   </div>
                   <span className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-foreground group-hover:text-primary">
                     <span>Leer guía</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   </span>
                 </Link>
               ))}

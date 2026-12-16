@@ -69,7 +69,7 @@ export function CookieBanner() {
               </button>
             </div>
             <p className="text-muted-foreground text-xs leading-relaxed">
-              Usamos <code className="text-primary font-mono text-[11px]">localStorage</code> solo
+              Usamos <code className="text-primary font-mono text-xs">localStorage</code> solo
               para guardar tus preferencias y conteo anónimo.{" "}
               <strong className="text-foreground">Cero rastreo publicitario.</strong>
             </p>

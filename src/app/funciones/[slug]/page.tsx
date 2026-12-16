@@ -279,8 +279,8 @@ export default async function FeatureDetailPage({
                 <div className="divide-y divide-border border-y border-border">
                   {feature.highlights.map((item) => (
                     <div key={item.title} className="py-6 space-y-2">
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-primary font-semibold">
-                        <CheckCircle2 className="w-3.5 h-3.5" strokeWidth={1.75} />
+                      <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-primary font-semibold">
+                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                         <span>{item.tag}</span>
                       </span>
                       <h3 className="font-display font-bold text-lg text-foreground">
@@ -311,14 +311,15 @@ export default async function FeatureDetailPage({
                     <Link
                       key={post.slug}
                       href={`/blog/${post.slug}`}
-                      className="block py-5 group"
+                      className="block py-5 group rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
-                      <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                      <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
                         {post.category} · {post.readingTimeMinutes} min de lectura
                       </span>
                       <h3 className="mt-1 font-display font-bold text-base sm:text-lg text-foreground group-hover:text-primary transition-colors flex items-start justify-between gap-2">
                         <span>{post.title}</span>
                         <ArrowUpRight
+                          aria-hidden="true"
                           className="w-4 h-4 shrink-0 mt-1 text-muted-foreground group-hover:text-primary"
                           strokeWidth={1.75}
                         />
@@ -330,7 +331,7 @@ export default async function FeatureDetailPage({
                 <div className="pt-2">
                   <Link
                     href="/blog"
-                    className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-primary hover:underline underline-offset-4"
+                    className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-primary hover:underline underline-offset-4 rounded px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <span>Ver todas las guías financieras</span>
                     <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />

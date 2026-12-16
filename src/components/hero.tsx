@@ -527,7 +527,7 @@ export function Hero({ version }: { version: string }) {
                         <span className="font-mono-tabular font-bold text-sm text-foreground">
                           {activeSlice.pct.toFixed(1)}%
                         </span>
-                        <span className="text-[11px] font-mono text-muted-foreground uppercase">
+                        <span className="text-xs font-mono text-muted-foreground uppercase">
                           Total
                         </span>
                       </div>

@@ -86,7 +86,7 @@ export function ReleaseAnnouncement() {
         >
           <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-1.5 sm:py-2 flex items-center justify-between gap-2 sm:gap-3 text-xs sm:text-sm">
             <div className="flex items-center gap-2 min-w-0 flex-1">
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-muted text-primary border border-border shrink-0">
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-muted text-primary border border-border shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true" />
                 <span>
                   {APP_SHORT_VERSION}

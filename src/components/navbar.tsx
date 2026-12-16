@@ -154,7 +154,7 @@ export function Navbar() {
                   key={l.href}
                   href={l.href}
                   aria-current={active ? "page" : undefined}
-                  className={`min-h-[36px] inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-[color,background-color] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                  className={`min-h-[44px] inline-flex items-center px-3.5 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-[color,background-color] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                     active
                       ? "bg-card text-foreground font-semibold shadow-sm border border-border"
                       : "text-muted-foreground hover:text-foreground hover:bg-card/80"
@@ -167,7 +167,7 @@ export function Navbar() {
             <Link
               href="/descargar"
               aria-current={isNavActive("/descargar") ? "page" : undefined}
-              className="min-h-[36px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-primary text-primary-foreground hover:brightness-105 whitespace-nowrap tactile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold bg-primary text-primary-foreground hover:brightness-105 whitespace-nowrap tactile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span>Descargar</span>
               <Download className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />

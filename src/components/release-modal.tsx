@@ -36,8 +36,8 @@ export function ReleaseModal({ open, onOpenChange }: ReleaseModalProps) {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fp-dialog-overlay fixed inset-0 z-50 bg-black/70 backdrop-blur-sm transition-opacity duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
-        <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[calc(100vw-1.25rem)] sm:w-[95vw] max-w-4xl max-h-[88dvh] overflow-y-auto rounded-2xl bg-card border border-border text-foreground shadow-2xl p-4 sm:p-6 md:p-8 pb-[max(1.25rem,env(safe-area-inset-bottom))] overscroll-contain focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0">
+        <Dialog.Overlay className="fp-dialog-overlay fixed inset-0 z-50 bg-black/80 backdrop-blur-sm" />
+        <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 isolate w-[calc(100vw-1.25rem)] sm:w-[95vw] max-w-4xl max-h-[88dvh] overflow-y-auto rounded-2xl bg-card dark:bg-[#141413] border border-border text-foreground shadow-2xl p-4 sm:p-6 md:p-8 pb-[max(1.25rem,env(safe-area-inset-bottom))] overscroll-contain focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           {/* Header */}
           <div className="flex items-start justify-between gap-4 pb-5 border-b border-border">
             <div className="space-y-1.5 min-w-0">

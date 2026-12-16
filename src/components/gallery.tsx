@@ -77,7 +77,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
   return (
     <section
       id="galeria"
-      className="scroll-mt-20 py-12 sm:py-16 lg:py-24 border-b border-border relative"
+      className="scroll-mt-20 py-12 sm:py-16 lg:py-24 border-b border-border relative overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Cabecera Editorial de 12 Columnas */}
@@ -106,7 +106,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
         <div
           role="tablist"
           aria-label="Pantallas de la aplicación"
-          className="flex md:hidden items-center gap-2 p-1.5 rounded-2xl bg-muted border border-border overflow-x-auto no-scrollbar snap-x snap-mandatory mb-6"
+          className="flex md:hidden items-center gap-1.5 p-1.5 w-full max-w-full min-w-0 rounded-2xl bg-muted border border-border overflow-x-auto no-scrollbar snap-x snap-mandatory mb-6"
         >
           {EXPLORER_SLIDES.map((slide, idx) => {
             const active = idx === current;
@@ -132,7 +132,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
         </div>
 
         {/* Master-Detail: Tablet (md:) y Desktop (lg:) en 12 columnas; Móvil apilado limpio */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start min-w-0">
           {/* Lista de pantallas Tablet/Desktop (5 Columnas) */}
           <div className="hidden md:flex md:col-span-5 flex-col gap-2">
             <div
@@ -205,7 +205,7 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
 
           {/* Escenario de pantalla viva (7 Columnas en Tablet/Desktop) */}
           <div
-            className="md:col-span-7 space-y-4 touch-pan-y"
+            className="md:col-span-7 min-w-0 w-full space-y-4 touch-pan-y"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
@@ -230,32 +230,36 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
             </div>
 
             {/* Controles accesibles >= 44px para móvil y tablet/desktop */}
-            <div className="flex items-center justify-between gap-3 pt-2">
+            <div className="flex items-center justify-between gap-2 pt-2">
               <button
                 type="button"
                 aria-label="Pantalla anterior"
                 onClick={prev}
-                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-card hover:bg-muted text-foreground border border-border tactile-press cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex items-center justify-center gap-1 sm:gap-1.5 min-h-[44px] px-3 min-[380px]:px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-card hover:bg-muted text-foreground border border-border tactile-press cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <ChevronLeft className="w-4 h-4 text-primary" strokeWidth={2} aria-hidden="true" />
+                <ChevronLeft className="w-4 h-4 text-primary shrink-0" strokeWidth={2} aria-hidden="true" />
                 <span>Anterior</span>
               </button>
 
               <span
                 aria-live="polite"
-                className="text-xs font-mono-tabular text-muted-foreground font-medium"
+                className="text-xs font-mono-tabular text-muted-foreground font-medium text-center whitespace-nowrap"
               >
-                Pantalla {current + 1} de {total}
+                <span className="hidden min-[380px]:inline">Pantalla </span>
+                {current + 1}
+                <span className="hidden min-[380px]:inline"> de </span>
+                <span className="min-[380px]:hidden">/</span>
+                {total}
               </span>
 
               <button
                 type="button"
                 aria-label="Siguiente pantalla"
                 onClick={next}
-                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-card hover:bg-muted text-foreground border border-border tactile-press cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex items-center justify-center gap-1 sm:gap-1.5 min-h-[44px] px-3 min-[380px]:px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-card hover:bg-muted text-foreground border border-border tactile-press cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span>Siguiente</span>
-                <ChevronRight className="w-4 h-4 text-primary" strokeWidth={2} aria-hidden="true" />
+                <ChevronRight className="w-4 h-4 text-primary shrink-0" strokeWidth={2} aria-hidden="true" />
               </button>
             </div>
           </div>

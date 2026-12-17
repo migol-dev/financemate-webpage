@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL, AUTHOR } from "@/lib/seo";
+import { SITE_URL, AUTHOR, RELEASE_PUBLISHED_AT } from "@/lib/seo";
 import { FEATURES_DATA } from "@/lib/features";
 import { getAllBlogPosts } from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date("2026-12-13T06:51:29Z");
+  const now = new Date(RELEASE_PUBLISHED_AT);
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {

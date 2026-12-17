@@ -10,12 +10,12 @@ import {
   KeyRound,
   Lock,
   RotateCcw,
+  ShieldCheck,
   Smartphone,
-  Trash2,
 } from "lucide-react";
 import { APP_VERSION, APK_SHA256_SHORT, APK_SIZE_LABEL } from "@/lib/release";
 import { APP_URL } from "@/lib/seo";
-import { AUDIT_GATES, DELETE_STEPS, type ReleaseFeature } from "@/components/release-dossier/release-data";
+import { AUDIT_GATES, HARDENING_STEPS, type ReleaseFeature } from "@/components/release-dossier/release-data";
 
 function escapeCsvCell(raw: string): string {
   const formulaPrefix = /^[\s\u0000-\u001F]*[=+\-@\t\r]/;
@@ -42,9 +42,9 @@ export function ReleaseTechPreview({ previewType }: { previewType: ReleaseFeatur
   const [destAcc, setDestAcc] = useState<"bbva" | "nu" | "cash">("cash");
   const [transferAmount, setTransferAmount] = useState(1500);
 
-  const [secSubTab, setSecSubTab] = useState<"delete" | "crypto">("delete");
-  const [deleteStepIdx, setDeleteStepIdx] = useState(0);
-  const [cryptoPlaintext, setCryptoPlaintext] = useState(`FinancePal v${APP_VERSION} Hardening P1`);
+  const [secSubTab, setSecSubTab] = useState<"hardening" | "crypto">("hardening");
+  const [hardeningStepIdx, setHardeningStepIdx] = useState(0);
+  const [cryptoPlaintext, setCryptoPlaintext] = useState(`FinancePal v${APP_VERSION} Hardening P2`);
   const [cryptoOutput, setCryptoOutput] = useState<string | null>(null);
   const [isEncrypting, setIsEncrypting] = useState(false);
 
@@ -61,7 +61,7 @@ export function ReleaseTechPreview({ previewType }: { previewType: ReleaseFeatur
     setIsEncrypting(true);
     try {
       const enc = new TextEncoder();
-      const rawKey = enc.encode("financepal_v2_4_local_key_pbkdf2_derivation");
+      const rawKey = enc.encode("financepal_v2_5_local_key_pbkdf2_derivation");
       const keyHash = await window.crypto.subtle.digest("SHA-256", rawKey);
       const key = await window.crypto.subtle.importKey("raw", keyHash, { name: "AES-GCM" }, false, ["encrypt"]);
       const iv = window.crypto.getRandomValues(new Uint8Array(12));
@@ -372,14 +372,14 @@ export function ReleaseTechPreview({ previewType }: { previewType: ReleaseFeatur
             <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-card border border-border">
               <button
                 type="button"
-                aria-pressed={secSubTab === "delete"}
-                onClick={() => setSecSubTab("delete")}
+                aria-pressed={secSubTab === "hardening"}
+                onClick={() => setSecSubTab("hardening")}
                 className={`min-h-[44px] py-1.5 rounded-lg cursor-pointer inline-flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                  secSubTab === "delete" ? "bg-muted text-editorial-terracotta font-bold border border-border" : "text-muted-foreground"
+                  secSubTab === "hardening" ? "bg-muted text-editorial-terracotta font-bold border border-border" : "text-muted-foreground"
                 }`}
               >
-                <Trash2 className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-                <span>delete-account</span>
+                <ShieldCheck className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                <span>Hardening P2</span>
               </button>
               <button
                 type="button"
@@ -394,16 +394,16 @@ export function ReleaseTechPreview({ previewType }: { previewType: ReleaseFeatur
               </button>
             </div>
 
-            {secSubTab === "delete" ? (
+            {secSubTab === "hardening" ? (
               <div className="p-3 rounded-xl bg-card border border-border space-y-2">
-                {DELETE_STEPS.map((item, idx) => (
+                {HARDENING_STEPS.map((item, idx) => (
                   <button
                     key={item.step}
                     type="button"
-                    aria-pressed={deleteStepIdx === idx}
-                    onClick={() => setDeleteStepIdx(idx)}
+                    aria-pressed={hardeningStepIdx === idx}
+                    onClick={() => setHardeningStepIdx(idx)}
                     className={`w-full min-h-[44px] text-left p-2.5 rounded-lg border text-xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                      deleteStepIdx === idx ? "bg-muted border-primary/50 text-foreground" : "bg-background border-border text-muted-foreground"
+                      hardeningStepIdx === idx ? "bg-muted border-primary/50 text-foreground" : "bg-background border-border text-muted-foreground"
                     }`}
                   >
                     <span className="font-bold text-primary block">{item.step}</span>
@@ -454,7 +454,7 @@ export function ReleaseTechPreview({ previewType }: { previewType: ReleaseFeatur
               {[
                 { id: "bundle", label: "Bundle" },
                 { id: "loc", label: "LOC" },
-                { id: "classic", label: "V2" },
+                { id: "classic", label: "V2.5" },
               ].map((m) => (
                 <button
                   key={m.id}
@@ -472,20 +472,20 @@ export function ReleaseTechPreview({ previewType }: { previewType: ReleaseFeatur
             <div className="p-3.5 rounded-xl bg-card border border-border space-y-2 text-xs tabular-nums">
               {archMetric === "bundle" && (
                 <>
-                  <div className="flex justify-between"><span className="text-muted-foreground">Entry bundle gzip:</span><span className="text-primary font-bold">-23.56%</span></div>
-                  <div className="flex justify-between"><span className="text-muted-foreground">JS total gzip:</span><span className="text-primary font-bold">-3.11%</span></div>
+                  <div className="flex justify-between"><span className="text-muted-foreground">Entry bundle gzip:</span><span className="text-primary font-bold">-24.04% (43.05 kB)</span></div>
+                  <div className="flex justify-between"><span className="text-muted-foreground">JS total gzip:</span><span className="text-primary font-bold">-1.92% (581.01 kB)</span></div>
                 </>
               )}
               {archMetric === "loc" && (
                 <>
-                  <div className="flex justify-between"><span className="text-muted-foreground">Máximo global:</span><span className="text-primary font-bold">1,822 → 775 LOC</span></div>
-                  <div className="flex justify-between"><span className="text-muted-foreground">Archivos &gt; 800 LOC:</span><span className="text-primary font-bold">0 / 304</span></div>
+                  <div className="flex justify-between"><span className="text-muted-foreground">Archivos ≤ 400 LOC:</span><span className="text-primary font-bold">94.04% (máx 775)</span></div>
+                  <div className="flex justify-between"><span className="text-muted-foreground">Archivos &gt; 800 LOC:</span><span className="text-primary font-bold">0 / 319</span></div>
                 </>
               )}
               {archMetric === "classic" && (
                 <>
-                  <div className="flex justify-between"><span className="text-muted-foreground">Vistas Classic:</span><span className="text-editorial-terracotta font-bold">Retiradas</span></div>
-                  <div className="flex justify-between"><span className="text-muted-foreground">Migración esquema:</span><span className="text-primary font-bold">v5 → v6 → v7</span></div>
+                  <div className="flex justify-between"><span className="text-muted-foreground">Arranque (Splash):</span><span className="text-primary font-bold">Instantáneo (0 ms)</span></div>
+                  <div className="flex justify-between"><span className="text-muted-foreground">Vistas dedicadas:</span><span className="text-primary font-bold">/cuentas y /fijos</span></div>
                 </>
               )}
             </div>
@@ -528,9 +528,9 @@ export function ReleaseTechPreview({ previewType }: { previewType: ReleaseFeatur
             ) : (
               <div className="p-3 rounded-xl bg-card border border-border space-y-2 text-xs tabular-nums">
                 {[
-                  { label: "Statements", val: "61.99% (+6.62%)", w: "62%" },
-                  { label: "Branches", val: "54.56% (+6.39%)", w: "55%" },
-                  { label: "Lines", val: "64.77% (+6.26%)", w: "65%" },
+                  { label: "Statements", val: "64.67% (+9.30%)", w: "65%" },
+                  { label: "Branches", val: "56.13% (+7.96%)", w: "56%" },
+                  { label: "Lines", val: "67.48% (+8.97%)", w: "67%" },
                 ].map((row) => (
                   <div key={row.label} className="space-y-1">
                     <div className="flex justify-between"><span className="text-muted-foreground">{row.label}</span><strong className="text-foreground">{row.val}</strong></div>
@@ -554,7 +554,7 @@ export function ReleaseTechPreview({ previewType }: { previewType: ReleaseFeatur
                 }`}
               >
                 <Smartphone className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-                <span>Android 20400</span>
+                <span>Android 20501</span>
               </button>
               <button
                 type="button"
@@ -576,7 +576,10 @@ export function ReleaseTechPreview({ previewType }: { previewType: ReleaseFeatur
                   <span className="text-muted-foreground tabular-nums">{APK_SIZE_LABEL}</span>
                 </div>
                 <p className="text-muted-foreground">
-                  versionCode <strong className="text-foreground">20400</strong> · minSdk 26 · targetSdk 37
+                  versionCode <strong className="text-foreground">20501</strong> · minSdk 26 · targetSdk 37
+                </p>
+                <p className="text-muted-foreground">
+                  Gradle <strong className="text-foreground">9.9.4</strong> · Capacitor <strong className="text-foreground">9.2.0</strong> · FLAG_SECURE
                 </p>
                 <p className="text-muted-foreground break-all">
                   SHA-256: <span className="tabular-nums text-foreground">{APK_SHA256_SHORT}</span>

@@ -110,6 +110,9 @@ export function buildSoftwareApplicationSchema(options?: {
       availability: "https://schema.org/InStock",
     },
     featureList: [
+      "Vistas Master-Detail independientes para Cuentas (/cuentas con arqueo de efectivo y copia de CLABE) y Conceptos Fijos (/fijos con próximo vencimiento real pendiente)",
+      "Arranque instantáneo sin pantalla de espera artificial y protección nativa contra capturas y tapjacking en Android (FLAG_SECURE)",
+      "Service Worker endurecido (fp-v2.5.1) para app shell offline seguro y relevo de sesiones multi-dispositivo verificado con MFA AAL2",
       "Presupuestos mensuales por categoría (/presupuestos) con motor en céntimos, alertas al 80% y 100% y avisos antes de guardar un gasto",
       "Exportación unificada de reportes mensuales en PDF 1.4 y archivos CSV para Excel con modo privado para ocultar montos",
       "Traspasos entre cuentas contablemente blindados que preservan el patrimonio neto sin alterar tu balance real",
@@ -123,8 +126,8 @@ export function buildSoftwareApplicationSchema(options?: {
       "Control de deudas con historial de abonos parciales",
       "Gráficos SVG DonutChart interactivos de distribución por cuentas",
       "Comprobantes privados optimizados (máx. 5 MB) y cifrado criptográfico WebCrypto AES-GCM de 256 bits",
-      "Actualización automática in-app en Android nativo desde GitHub Releases (Android 8.0–16)",
-      "Auditoría de dependencias con 0 vulnerabilidades, audit:gate 100/100 y 537 pruebas automatizadas en 90 suites",
+      "Actualización automática in-app en Android nativo desde GitHub Releases (Android 8.0–16, Capacitor 9.2, Gradle 9.9.4)",
+      "Auditoría de dependencias con 0 vulnerabilidades, audit:gate 100/100 y 560 pruebas automatizadas en 94 suites",
       "Modo discreto anti-espías y funcionamiento 100% offline en Android APK y Web PWA",
     ],
     ...(hasValidReviews

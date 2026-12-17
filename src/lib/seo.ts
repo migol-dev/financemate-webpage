@@ -105,11 +105,11 @@ export const HOME_FAQS: FaqItem[] = [
     category: "Privacidad",
     question: "¿Dónde se guarda mi información y tengo que conectar mi banco?",
     answer:
-      "Todo se guarda directamente en la memoria de tu teléfono o computadora. Nunca te pedimos contraseñas bancarias ni enviamos tus gastos a servidores comerciales.",
+      "Todo se guarda directamente en la memoria de tu teléfono o computadora. Nunca te pedimos contraseñas bancarias ni enviamos tus gastos a servidores comerciales; además, en Android la app protege tu pantalla frente a capturas.",
   },
   {
     category: "Presupuestos",
-    question: "¿Cómo funcionan los nuevos presupuestos mensuales con alertas?",
+    question: "¿Cómo funcionan los presupuestos mensuales con alertas?",
     answer:
       "Puedes fijar un límite mensual para cualquier categoría (como comida, salidas o transporte). La app va sumando tus gastos reales del mes, te avisa al llegar al 80% y te advierte antes de guardar un gasto si estás por pasarte.",
   },

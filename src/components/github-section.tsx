@@ -17,8 +17,8 @@ const SECURITY_LAYERS = [
     icon: Lock,
     accentClass: "text-editorial-cobalt",
     title: "Protegida frente a miradas y accidentes",
-    desc: "Oculta tus saldos en público con un toque, recibe alertas de presupuestos o pagos sin mostrar montos en la pantalla bloqueada y recupera lo que borres durante 30 días.",
-    spec: "Alertas sin cifras · Modo discreto · Papelera de 30 días",
+    desc: "Bloquea capturas de pantalla en Android, oculta tus saldos en público con un toque, recibe alertas sin mostrar montos y recupera lo que borres durante 30 días.",
+    spec: "Anticapturas Android · Alertas sin cifras · Papelera 30 días",
   },
   {
     code: "03 · LIBERTAD TOTAL",

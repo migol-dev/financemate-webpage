@@ -1,5 +1,6 @@
 import React from "react";
 import { cn } from "@/lib/utils";
+import { APP_SHORT_VERSION } from "@/lib/release";
 
 interface BrandLogoProps {
   className?: string;
@@ -9,17 +10,17 @@ interface BrandLogoProps {
 }
 
 /**
- * El Monograma FinancePal (v2.4.0 — Warm Editorial Wealth)
+ * El Monograma FinancePal (v2.5.1 — Warm Editorial Wealth)
  * - Isotipo: Escudo geométrico con base en esmeralda profundo, cortado por un
  *   sendero ascendente en arco que simboliza crecimiento patrimonial continuo,
  *   coronado por un punto focal en oro cálido.
- * - Tipografía: "FinancePal" en Fraunces corte editorial + pastilla de alambre 1px "v2.4".
+ * - Tipografía: "FinancePal" en Fraunces corte editorial + pastilla de alambre 1px "v2.5".
  */
 export function BrandLogo({
   className,
   size = "md",
   showVersion = true,
-  versionText = "v2.4",
+  versionText = APP_SHORT_VERSION,
 }: BrandLogoProps) {
   const iconSize =
     size === "sm"

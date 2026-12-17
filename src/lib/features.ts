@@ -1,4 +1,5 @@
 import type { FaqItem } from "@/lib/seo";
+import { APP_SHORT_VERSION } from "@/lib/release";
 
 export interface FeaturePageData {
   slug: string;
@@ -54,7 +55,7 @@ export const FEATURES_DATA: FeaturePageData[] = [
       "gestor de gastos e ingresos",
       "gastos hormiga",
     ],
-    updatedAt: "2026-12-13",
+    updatedAt: "2026-12-17",
     keyMetrics: [
       {
         label: "Traspasos",
@@ -77,7 +78,7 @@ export const FEATURES_DATA: FeaturePageData[] = [
       paragraphs: [
         "La mayoría de las personas abandona el registro de gastos durante la segunda semana porque las aplicaciones convencionales exigen clasificar cada café en submenús confusos, muestran publicidad invasiva o requieren sincronización en la nube con tiempos de carga lentos.",
         "Por otro lado, depender únicamente del estado de cuenta bancario impide ver los pagos en efectivo, mezcla transferencias propias con gastos reales y entrega tu historial de consumo a intermediarios comerciales.",
-        "Finance Pal resuelve esta fricción con un flujo rápido y filtrado inteligente por cuenta: al elegir efectivo muestra solo caja; al elegir tarjeta o transferencia muestra únicamente cuentas bancarias compatibles, permite registrar traspasos entre cuentas propias sin alterar tu patrimonio real y exporta tu vista filtrada en PDF o Excel.",
+        "Finance Pal resuelve esta fricción con arranque instantáneo, vistas dedicadas para Cuentas (con arqueo de efectivo y copia de CLABE) y Conceptos Fijos (con próximo vencimiento real pendiente), filtrado inteligente por cuenta y traspasos exactos que preservan tu patrimonio y exportan tu vista en PDF o Excel.",
       ],
     },
     architectureSteps: [
@@ -166,7 +167,7 @@ export const FEATURES_DATA: FeaturePageData[] = [
       "regla 50 30 20 app",
       "flujo de caja personal",
     ],
-    updatedAt: "2026-12-13",
+    updatedAt: "2026-12-17",
     keyMetrics: [
       {
         label: "Presupuestos",
@@ -188,7 +189,7 @@ export const FEATURES_DATA: FeaturePageData[] = [
       heading: "Un presupuesto útil no es una cárcel de restricciones, sino un mapa de decisiones",
       paragraphs: [
         "La razón principal por la que los presupuestos tradicionales fallan es enterarte demasiado tarde de que ya te pasaste del límite o mezclar traspasos entre tus propias cuentas como si fueran gastos reales.",
-        "En Finance Pal v2.4 puedes crear presupuestos mensuales por categoría en /presupuestos, recibir un aviso en tiempo real antes de confirmar un gasto si superas el umbral del 80% o 100%, consultar tus gráficas de cuentas y exportar tu reporte mensual completo en PDF o Excel.",
+        `En Finance Pal ${APP_SHORT_VERSION} puedes crear presupuestos mensuales por categoría en /presupuestos (accesible a un toque en el dock móvil), recibir un aviso en tiempo real antes de confirmar un gasto si superas el umbral del 80% o 100%, consultar tus gráficas de cuentas y exportar tu reporte mensual completo en PDF o Excel.`,
       ],
     },
     architectureSteps: [
@@ -270,7 +271,7 @@ export const FEATURES_DATA: FeaturePageData[] = [
       "calculadora de ahorro diario",
       "fondo de emergencia app",
     ],
-    updatedAt: "2026-12-13",
+    updatedAt: "2026-12-17",
     keyMetrics: [
       {
         label: "Descripción",
@@ -374,12 +375,12 @@ export const FEATURES_DATA: FeaturePageData[] = [
       "metodo bola de nieve deudas",
       "registro de abonos",
     ],
-    updatedAt: "2026-12-13",
+    updatedAt: "2026-12-17",
     keyMetrics: [
       {
-        label: "Acceso Directo",
-        value: "Barra Principal",
-        detail: "Acceso en un toque y atajo rápido Alt+D",
+        label: "Acceso Rápido",
+        value: "Planificación",
+        detail: "Vista dedicada en menú y búsqueda instantánea Cmd+K",
       },
       {
         label: "Amortización",
@@ -396,7 +397,7 @@ export const FEATURES_DATA: FeaturePageData[] = [
       heading: "La incertidumbre sobre tus deudas genera más estrés que la deuda misma",
       paragraphs: [
         "Cuando tienes varios compromisos abiertos —una tarjeta de crédito, un préstamo familiar o dinero que prestaste a un amigo— llevar la cuenta de memoria o en notas sueltas provoca olvidos, cargos moratorios y malentendidos personales.",
-        "Por eso Deudas vive directamente en la barra inferior principal de Finance Pal (con atajo rápido Alt+D en Command Palette): separa con rigor contable tus pasivos por pagar y tus préstamos por cobrar, registra abonos parciales y resguarda cualquier baja mediante Papelera de Recuperación de 30 días.",
+        "Por eso Deudas cuenta con una sección dedicada en Planificación (accesible desde el menú lateral en escritorio, el panel Más en móvil y el buscador rápido Cmd+K): separa con rigor contable tus pasivos por pagar y tus préstamos por cobrar, registra abonos parciales y resguarda cualquier baja mediante Papelera de Recuperación de 30 días.",
       ],
     },
     architectureSteps: [
@@ -478,7 +479,7 @@ export const FEATURES_DATA: FeaturePageData[] = [
       "app de finanzas codigo abierto",
       "cifrado aes gcm 256 finanzas",
     ],
-    updatedAt: "2026-12-13",
+    updatedAt: "2026-12-17",
     keyMetrics: [
       {
         label: "Cifrado de Respaldo",
@@ -492,15 +493,15 @@ export const FEATURES_DATA: FeaturePageData[] = [
       },
       {
         label: "Calidad & Audit Gate",
-        value: "537 Pruebas",
-        detail: "90 suites PASS · Audit Gate 100/100 · 0 vulnerabilidades",
+        value: "560 Pruebas",
+        detail: "94 suites PASS · Audit Gate 100/100 · 0 vulnerabilidades",
       },
     ],
     problemStatement: {
       heading: "Tu patrimonio personal no debería ser el producto de una empresa de datos",
       paragraphs: [
         "La mayoría de las aplicaciones financieras «gratuitas» monetizan tus datos: exigen crear una cuenta en sus servidores, almacenan tu historial de ingresos y gastos en texto plano en la nube y comparten perfiles de consumo con redes publicitarias o brókers de crédito.",
-        "Finance Pal adopta arquitectura 100% Local-First bajo licencia MIT y política pública SECURITY.md: cifrado WebCrypto AES-256 en cliente, notificaciones y exportaciones privadas por defecto (sin exponer montos en pantalla bloqueada ni en reportes discretos), eliminación definitiva y auditable de cuenta desde Ajustes > Seguridad y Conector Universal MCP v2 opcional en Solo Lectura con Kill Switch. La suite suma 90 suites y 537 pruebas automatizadas con 0 vulnerabilidades.",
+        "Finance Pal adopta arquitectura 100% Local-First bajo licencia MIT y política pública SECURITY.md: cifrado WebCrypto AES-256 en cliente, protección contra capturas y tapjacking en Android (FLAG_SECURE), Service Worker offline endurecido, relevo de sesiones verificado con MFA AAL2, notificaciones privadas por defecto, eliminación definitiva de cuenta en Ajustes > Seguridad y Conector Universal MCP v2 opcional en Solo Lectura con Kill Switch. La suite suma 94 suites y 560 pruebas automatizadas con 0 vulnerabilidades.",
       ],
     },
     architectureSteps: [

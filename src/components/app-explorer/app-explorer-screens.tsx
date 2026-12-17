@@ -14,7 +14,7 @@ function ScreenShell({
   activeTab: number;
   children: React.ReactNode;
 }) {
-  const navItems = ["Inicio", "Movs", "Metas", "Deudas"];
+  const navItems = ["Inicio", "Movs", "Límites", "Más"];
 
   return (
     <div className="min-h-[540px] sm:min-h-[560px] rounded-2xl bg-card border border-border editorial-surface overflow-hidden flex flex-col justify-between text-left select-none">
@@ -140,7 +140,7 @@ export function ExplorerScreenPresupuestos() {
       title="Presupuestos del mes"
       subtitle="Límites por categoría"
       actionLabel="+ Nuevo límite"
-      activeTab={0}
+      activeTab={2}
     >
       <div className="p-4 rounded-xl bg-muted/55 border border-border space-y-2 font-mono-tabular">
         <div className="flex items-center justify-between text-xs text-muted-foreground">
@@ -247,7 +247,7 @@ export function ExplorerScreenMetas() {
       title="Metas de ahorro"
       subtitle="Organizadas en carpetas"
       actionLabel="+ Carpeta"
-      activeTab={2}
+      activeTab={3}
     >
       <div className="p-3 rounded-xl bg-muted/55 border border-border text-foreground flex items-center justify-between gap-2 text-xs font-semibold">
         <span className="truncate">Carpeta: Vacaciones y Reservas</span>

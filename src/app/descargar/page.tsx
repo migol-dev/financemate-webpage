@@ -64,9 +64,9 @@ const ANDROID_STEPS = [
   },
   {
     step: "03",
-    title: "Inicia sin cuenta y aprovecha v2.4.0",
+    title: `Inicia sin cuenta y aprovecha v${APP_VERSION}`,
     detail:
-      `Abre Finance Pal y organiza tus presupuestos mensuales con alertas, gastos, traspasos, metas y reportes en PDF o Excel sin internet. La v${APP_VERSION} incluye avisos automáticos de nuevas versiones dentro de la app.`,
+      `Abre Finance Pal al instante y organiza tus cuentas, conceptos fijos, presupuestos mensuales con alertas, metas y reportes en PDF o Excel sin internet. La v${APP_VERSION} añade protección contra capturas en Android y avisos automáticos de nuevas versiones.`,
   },
 ];
 
@@ -188,7 +188,7 @@ export default function DescargarPage() {
                   <div className="py-3.5 flex flex-col min-[400px]:flex-row min-[400px]:items-baseline justify-between gap-1 min-[400px]:gap-4">
                     <span className="text-muted-foreground">Requisitos Android</span>
                     <span className="font-mono-tabular font-semibold text-foreground break-words">
-                      Android 8.0 (API 26) – 16 · Capacitor 9
+                      Android 8.0 (API 26) – 16 · Capacitor 9.2
                     </span>
                   </div>
                   <div className="py-3.5 flex flex-col min-[400px]:flex-row min-[400px]:items-baseline justify-between gap-1 min-[400px]:gap-4">

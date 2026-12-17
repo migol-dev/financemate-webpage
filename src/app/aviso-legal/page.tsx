@@ -22,7 +22,7 @@ export default function AvisoLegalPage() {
     <LegalShell
       title="Aviso Legal y Deslinde Financiero"
       subtitle="Declaración formal sobre la naturaleza informática no regulada de Finance Pal, deslinde de asesoría financiera, respuestas de IA externa (MCP) y exención de responsabilidad civil."
-      lastUpdated="13 de diciembre de 2026"
+      lastUpdated="17 de diciembre de 2026"
       readTime="6 min"
     >
       <section className="space-y-4">

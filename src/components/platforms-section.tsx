@@ -88,7 +88,7 @@ export function PlatformsSection() {
                     {[
                       `Muy ligera (${APK_SIZE_LABEL}) sin rastreadores`,
                       "Funciona 100% sin internet ni cuenta",
-                      "Avisos integrados cuando hay actualización",
+                      "Protección anticapturas y avisos de actualización",
                     ].map((item) => (
                       <li key={item} className="py-2.5 flex items-center gap-2.5">
                         <Check className="w-4 h-4 text-primary shrink-0" strokeWidth={2.2} aria-hidden="true" />

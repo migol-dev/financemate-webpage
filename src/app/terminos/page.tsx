@@ -22,7 +22,7 @@ export default function TerminosPage() {
     <LegalShell
       title="Términos y Condiciones de Uso"
       subtitle="Condiciones generales que regulan el acceso, descarga y utilización del ecosistema Finance Pal (Sitio Web, PWA, App Android y Servidor MCP)."
-      lastUpdated="13 de diciembre de 2026"
+      lastUpdated="17 de diciembre de 2026"
       readTime="9 min"
     >
       <section className="space-y-4">
@@ -158,7 +158,7 @@ export default function TerminosPage() {
           </li>
           <li>
             <strong className="text-foreground">Kill Switch y Papelera de Recuperación (30 días):</strong> Finance Pal
-            provee un interruptor maestro en <em>Ajustes &gt; 10 · Conectores IA (MCP)</em> para suspender el servicio al
+            provee un interruptor maestro en <em>Ajustes &gt; Conectores IA (MCP)</em> para suspender el servicio al
             instante, y resguarda los registros marcados como eliminados por MCP —incluidas las carpetas de metas
             (<code className="font-mono">goal_folders</code>)— durante{" "}
             <span className="font-mono-tabular text-foreground font-semibold">30 días</span> antes de su purga automática

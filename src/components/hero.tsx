@@ -24,6 +24,7 @@ import {
 import { EditorialHighlight, ScrollParallaxStage } from "@/components/editorial-motion";
 import { openReleaseModal, prefetchReleaseModal } from "@/components/release-announcement";
 import { useDeviceContext } from "@/hooks/use-device-context";
+import { APK_SIZE_LABEL } from "@/lib/release";
 import { APP_URL } from "@/lib/seo";
 
 type LedgerMode = "resumen" | "presupuestos" | "cuentas" | "reportes";
@@ -188,7 +189,7 @@ export function Hero({ version }: { version: string }) {
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
                 <span className="font-mono">
                   {device === "android"
-                    ? "Recomendado para tu Android: app ligera de 2.3 MB sin internet."
+                    ? `Recomendado para tu Android: app ligera de ${APK_SIZE_LABEL} sin internet.`
                     : device === "ios"
                     ? "En iPhone o iPad abre al instante como Web App sin instalar APK."
                     : "En computadora abre directo en tu navegador o baja el APK para Android."}

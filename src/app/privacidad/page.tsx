@@ -22,7 +22,7 @@ export default function PrivacidadPage() {
     <LegalShell
       title="Política de Privacidad Integral"
       subtitle="Explicación detallada de cómo, por qué y bajo qué estándares criptográficos y de consentimiento se tratan los datos en la Web Oficial, la aplicación Finance Pal y sus Conectores IA (MCP)."
-      lastUpdated="13 de diciembre de 2026"
+      lastUpdated="17 de diciembre de 2026"
       readTime="10 min"
     >
       <section className="space-y-4">
@@ -144,8 +144,11 @@ export default function PrivacidadPage() {
                 localmente hasta un máximo de 5 MB y se guardan en el bucket privado endurecido (
                 <code className="font-mono text-primary">sb:receipts</code>) mediante URLs firmadas de corta duración.
                 Por defecto, las notificaciones locales y recordatorios (<code className="font-mono">send-reminders</code>)
-                omiten montos monetarios (<code className="font-mono">hideAmountsInNotifications: true</code>) y los
-                reportes PDF/CSV soportan modo privado para enmascarar cifras.
+                omiten montos monetarios (<code className="font-mono">hideAmountsInNotifications: true</code>), los
+                reportes PDF/CSV soportan modo privado para enmascarar cifras, el relevo de sesiones multi-dispositivo se
+                verifica en servidor con MFA <code className="font-mono">AAL2</code> y filtrado estricto por{" "}
+                <code className="font-mono">user_id</code>, y la app Android activa protección contra capturas y
+                superposiciones (<code className="font-mono">FLAG_SECURE</code>).
               </li>
             </ul>
           </div>
@@ -155,7 +158,7 @@ export default function PrivacidadPage() {
               C. Conectores de Inteligencia Artificial vía MCP (Opcional y Bajo Consentimiento Expreso)
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground">
-              A partir de la versión <span className="font-mono-tabular text-foreground font-semibold">v2.4.0</span> (sobre
+              En la versión <span className="font-mono-tabular text-foreground font-semibold">v2.5.1</span> (sobre
               la base de MCP v2 introducida en v2.3.0), el Usuario con sincronización activa puede vincular opcionalmente
               asistentes de IA externos (como Claude, ChatGPT o Gemini) a través del servidor remoto Model Context
               Protocol (<code className="font-mono text-primary">/mcp</code>), que expone 31 herramientas (12 de lectura y
@@ -202,7 +205,7 @@ export default function PrivacidadPage() {
               <li>
                 <strong className="text-foreground">Bitácora de Auditoría (<code className="font-mono">mcp_audit_log</code>):</strong>{" "}
                 Cada invocación registra únicamente metadatos técnicos de seguridad (herramienta, fecha, latencia en ms,
-                cliente y resumen operativo), visibles para el usuario en <em>Ajustes &gt; 10 · Conectores IA (MCP)</em>.
+                cliente y resumen operativo), visibles para el usuario en <em>Ajustes &gt; Conectores IA (MCP)</em>.
               </li>
             </ul>
           </div>

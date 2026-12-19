@@ -68,7 +68,7 @@ export function ExplorerScreenInicio() {
       <div className="p-4 rounded-xl bg-muted/55 border border-border space-y-3">
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
-            Balance disponible
+            Disponible para usar
           </span>
           <MoreHorizontal className="w-4 h-4 text-muted-foreground" strokeWidth={1.75} aria-hidden="true" />
         </div>
@@ -208,7 +208,7 @@ export function ExplorerScreenMovimientos() {
         {[
           { name: "Despensa mensual", sub: "Alimentación · Tarjeta", amount: "-$850.00", extra: "Ticket adjunto", tone: "expense" },
           { name: "Traspaso a ahorro", sub: "Banco → Reserva Digital", amount: "$2,000.00", extra: "Sin alterar balance", tone: "transfer" },
-          { name: "Recibo de luz", sub: "Servicios · Transferencia", amount: "-$350.00", extra: "", tone: "expense" },
+          { name: "Compra a 6 MSI", sub: "Compras · Tarjeta de crédito", amount: "-$416.67", extra: "Cuota 1/6 MSI", tone: "expense" },
           { name: "Rendimiento mensual", sub: "Ahorro · Banco", amount: "+$1,120.00", extra: "", tone: "income" },
         ].map((item) => (
           <div key={item.name} className="py-3 flex items-center justify-between gap-3">

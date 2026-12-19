@@ -48,7 +48,7 @@ export function ReleaseUserView({ onSwitchToTech, onClose }: ReleaseUserViewProp
             ¿Quieres revisar la ficha técnica de ingeniería v{APP_VERSION}?
           </p>
           <p className="text-xs text-muted-foreground">
-            Explora el detalle de seguridad P2, FLAG_SECURE, Gradle 9.9.4, 560 pruebas, PDF/CSV y conector MCP.
+            Explora el detalle de motores MSI/inversiones, Schema v8, seguridad SQL anti-PAN/CVV, MCP v3 y 657 pruebas.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 shrink-0">

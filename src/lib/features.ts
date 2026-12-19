@@ -55,7 +55,7 @@ export const FEATURES_DATA: FeaturePageData[] = [
       "gestor de gastos e ingresos",
       "gastos hormiga",
     ],
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-19",
     keyMetrics: [
       {
         label: "Traspasos",
@@ -78,7 +78,7 @@ export const FEATURES_DATA: FeaturePageData[] = [
       paragraphs: [
         "La mayoría de las personas abandona el registro de gastos durante la segunda semana porque las aplicaciones convencionales exigen clasificar cada café en submenús confusos, muestran publicidad invasiva o requieren sincronización en la nube con tiempos de carga lentos.",
         "Por otro lado, depender únicamente del estado de cuenta bancario impide ver los pagos en efectivo, mezcla transferencias propias con gastos reales y entrega tu historial de consumo a intermediarios comerciales.",
-        "Finance Pal resuelve esta fricción con arranque instantáneo, vistas dedicadas para Cuentas (con arqueo de efectivo y copia de CLABE) y Conceptos Fijos (con próximo vencimiento real pendiente), filtrado inteligente por cuenta y traspasos exactos que preservan tu patrimonio y exportan tu vista en PDF o Excel.",
+        "Finance Pal resuelve esta fricción con arranque instantáneo, vistas dedicadas para Cuentas (con tarjetas de crédito, compras a MSI de 2 a 60 meses, cuentas de inversión con proyección de rendimientos, arqueo de efectivo y copia de CLABE) y Conceptos Fijos, filtrado inteligente por cuenta y pagos de tarjeta registrados como traspasos internos sin alterar tu patrimonio.",
       ],
     },
     architectureSteps: [
@@ -86,7 +86,7 @@ export const FEATURES_DATA: FeaturePageData[] = [
         step: "01",
         title: "Captura inmediata de ingresos y egresos",
         description:
-          "Introduce el monto, selecciona entre las 15 categorías universales (Alimentación, Vivienda, Transporte, Salud, Suscripciones, Ingresos Fijos, etc.) y añade una nota opcional. Funciona incluso en modo avión.",
+          "Introduce el monto, selecciona entre las 16 categorías universales (Alimentación, Vivienda, Transporte, Salud, Suscripciones, Rendimientos, Ingresos Fijos, etc.) y añade una nota opcional. Funciona incluso en modo avión.",
       },
       {
         step: "02",
@@ -104,7 +104,7 @@ export const FEATURES_DATA: FeaturePageData[] = [
     highlights: [
       {
         tag: "TAXONOMÍA",
-        title: "15 categorías calibradas para la vida real",
+        title: "16 categorías calibradas para la vida real",
         description:
           "Ni tan pocas que todo termine en «Otros», ni tantas que te paralicen al elegir. Cada categoría posee iconografía y semántica cromática propia.",
       },
@@ -167,7 +167,7 @@ export const FEATURES_DATA: FeaturePageData[] = [
       "regla 50 30 20 app",
       "flujo de caja personal",
     ],
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-19",
     keyMetrics: [
       {
         label: "Presupuestos",
@@ -189,7 +189,7 @@ export const FEATURES_DATA: FeaturePageData[] = [
       heading: "Un presupuesto útil no es una cárcel de restricciones, sino un mapa de decisiones",
       paragraphs: [
         "La razón principal por la que los presupuestos tradicionales fallan es enterarte demasiado tarde de que ya te pasaste del límite o mezclar traspasos entre tus propias cuentas como si fueran gastos reales.",
-        `En Finance Pal ${APP_SHORT_VERSION} puedes crear presupuestos mensuales por categoría en /presupuestos (accesible a un toque en el dock móvil), recibir un aviso en tiempo real antes de confirmar un gasto si superas el umbral del 80% o 100%, consultar tus gráficas de cuentas y exportar tu reporte mensual completo en PDF o Excel.`,
+        `En Finance Pal ${APP_SHORT_VERSION} puedes crear presupuestos mensuales por categoría en /presupuestos (con prorrateo mensual 1/N para compras a MSI), consultar tu «Disponible para usar» separado de inversiones y tarjetas, recibir avisos al llegar al 80% o 100% y exportar tu reporte mensual completo en PDF o Excel.`,
       ],
     },
     architectureSteps: [
@@ -248,7 +248,7 @@ export const FEATURES_DATA: FeaturePageData[] = [
         category: "Presupuesto Personal",
         question: "¿Sirve para aplicar la regla 50/30/20?",
         answer:
-          "Sí. Al clasificar tus movimientos en las 15 categorías y observar el desglose porcentual en el panel, puedes verificar de inmediato si tus gastos básicos, estilo de vida y ahorro cumplen la proporción 50/30/20.",
+          "Sí. Al clasificar tus movimientos en las 16 categorías y observar el desglose porcentual en el panel, puedes verificar de inmediato si tus gastos básicos, estilo de vida y ahorro cumplen la proporción 50/30/20.",
       },
     ],
   },
@@ -271,7 +271,7 @@ export const FEATURES_DATA: FeaturePageData[] = [
       "calculadora de ahorro diario",
       "fondo de emergencia app",
     ],
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-19",
     keyMetrics: [
       {
         label: "Descripción",
@@ -375,7 +375,7 @@ export const FEATURES_DATA: FeaturePageData[] = [
       "metodo bola de nieve deudas",
       "registro de abonos",
     ],
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-19",
     keyMetrics: [
       {
         label: "Acceso Rápido",
@@ -468,7 +468,7 @@ export const FEATURES_DATA: FeaturePageData[] = [
     title: "App de Finanzas Sin Conexión, Local-First y con Cifrado AES-GCM 256",
     metaTitle: "App de Finanzas Privada, Offline y Cifrada (AES-GCM 256) | Finance Pal",
     metaDescription:
-      "Descubre la arquitectura Local-First de Finance Pal: sin servidores en la nube, código abierto MIT, MCP v2 con 31 herramientas, 0 vulnerabilidades y respaldos cifrados AES-GCM de 256 bits.",
+      "Descubre la arquitectura Local-First de Finance Pal: sin servidores en la nube, código abierto MIT, MCP v3 con 5 tipos de cuenta y MSI, 0 vulnerabilidades y respaldos cifrados AES-GCM de 256 bits.",
     heroSubtitle:
       "Construida bajo el principio de soberanía de datos: tu información financiera vive en tu dispositivo y tus copias de seguridad se cifran con estándares criptográficos de grado militar.",
     keywords: [
@@ -479,7 +479,7 @@ export const FEATURES_DATA: FeaturePageData[] = [
       "app de finanzas codigo abierto",
       "cifrado aes gcm 256 finanzas",
     ],
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-19",
     keyMetrics: [
       {
         label: "Cifrado de Respaldo",
@@ -493,15 +493,15 @@ export const FEATURES_DATA: FeaturePageData[] = [
       },
       {
         label: "Calidad & Audit Gate",
-        value: "560 Pruebas",
-        detail: "94 suites PASS · Audit Gate 100/100 · 0 vulnerabilidades",
+        value: "657 Pruebas",
+        detail: "102 suites PASS · Audit Gate 98/100 · 0 bloqueantes",
       },
     ],
     problemStatement: {
       heading: "Tu patrimonio personal no debería ser el producto de una empresa de datos",
       paragraphs: [
         "La mayoría de las aplicaciones financieras «gratuitas» monetizan tus datos: exigen crear una cuenta en sus servidores, almacenan tu historial de ingresos y gastos en texto plano en la nube y comparten perfiles de consumo con redes publicitarias o brókers de crédito.",
-        "Finance Pal adopta arquitectura 100% Local-First bajo licencia MIT y política pública SECURITY.md: cifrado WebCrypto AES-256 en cliente, protección contra capturas y tapjacking en Android (FLAG_SECURE), Service Worker offline endurecido, relevo de sesiones verificado con MFA AAL2, notificaciones privadas por defecto, eliminación definitiva de cuenta en Ajustes > Seguridad y Conector Universal MCP v2 opcional en Solo Lectura con Kill Switch. La suite suma 94 suites y 560 pruebas automatizadas con 0 vulnerabilidades.",
+        "Finance Pal adopta arquitectura 100% Local-First bajo licencia MIT y política pública SECURITY.md: Schema local v8, prohibición técnica de PAN y CVV (en Zod y CHECK SQL de PostgreSQL 17), vistas seguras accounts_safe y transactions_safe (security_invoker), cifrado WebCrypto AES-256, FLAG_SECURE en Android, Service Worker endurecido, relevo AAL2, borrado definitivo de cuenta en Ajustes > Seguridad y Conector Universal MCP v3 opcional en Solo Lectura con Kill Switch. La suite suma 102 suites y 657 pruebas automatizadas con 0 vulnerabilidades.",
       ],
     },
     architectureSteps: [

@@ -22,7 +22,7 @@ export default function TerminosPage() {
     <LegalShell
       title="Términos y Condiciones de Uso"
       subtitle="Condiciones generales que regulan el acceso, descarga y utilización del ecosistema Finance Pal (Sitio Web, PWA, App Android y Servidor MCP)."
-      lastUpdated="17 de diciembre de 2026"
+      lastUpdated="19 de diciembre de 2026"
       readTime="9 min"
     >
       <section className="space-y-4">
@@ -106,13 +106,14 @@ export default function TerminosPage() {
           </li>
           <li>
             <strong className="text-foreground">Sin asesoría financiera ni fiscal:</strong> Ninguna métrica, gráfica,
-            presupuesto mensual, reporte exportado (PDF o CSV) o proyección constituye recomendación de inversión, contable
-            ni tributaria.
+            presupuesto mensual, proyección de rendimientos de inversión, cálculo de tarjetas/MSI, reporte exportado (PDF o CSV)
+            o estimación constituye recomendación de inversión, contable ni tributaria.
           </li>
           <li>
-            <strong className="text-foreground">Registros autogestionados:</strong> &ldquo;Cuentas&rdquo;, &ldquo;CLABE&rdquo;,
-            &ldquo;Deudas&rdquo; y &ldquo;Efectivo&rdquo; son etiquetas digitales organizativas capturadas manualmente por el
-            Usuario sin conexión a banca electrónica.
+            <strong className="text-foreground">Registros autogestionados sin PAN/CVV:</strong> &ldquo;Cuentas&rdquo;, &ldquo;CLABE&rdquo;,
+            &ldquo;Tarjetas de crédito&rdquo;, &ldquo;Inversiones&rdquo;, &ldquo;Deudas&rdquo; y &ldquo;Efectivo&rdquo; son
+            etiquetas digitales organizativas capturadas manualmente por el Usuario sin conexión a banca electrónica. El
+            software prohíbe técnicamente almacenar números completos de tarjeta (PAN) o códigos de seguridad (CVV).
           </li>
           <li>
             <strong className="text-foreground">Asistentes de IA y Conectores MCP:</strong> Las explicaciones, análisis,
@@ -140,7 +141,7 @@ export default function TerminosPage() {
             <span className="font-mono-tabular text-foreground font-semibold">5 concesiones activas</span> simultáneas.
           </li>
           <li>
-            <strong className="text-foreground">31 Herramientas y 12 Alcances OAuth 2.1:</strong> MCP v2 expone{" "}
+            <strong className="text-foreground">31 Herramientas y 12 Alcances OAuth 2.1:</strong> MCP v3 expone{" "}
             <span className="font-mono-tabular text-foreground font-semibold">31 herramientas</span> (12 de lectura y 19 de
             escritura), 5 recursos y 3 prompts sobre{" "}
             <span className="font-mono-tabular text-foreground font-semibold">12 alcances</span>, incluido{" "}

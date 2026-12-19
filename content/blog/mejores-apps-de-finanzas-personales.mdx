@@ -2,7 +2,7 @@
 title: "Las mejores apps de finanzas personales gratis y privadas en 2026 (Comparativa)"
 description: "Analizamos qué debe tener una buena app de finanzas personales en español: privacidad Local-First, funcionamiento sin conexión, cero anuncios y control total."
 date: "2026-11-02"
-updated: "2026-12-17"
+updated: "2026-12-19"
 category: "Guías y Comparativas"
 featured: true
 relatedFeatureSlug: "privacidad-y-cifrado"
@@ -30,25 +30,25 @@ Antes de instalar cualquier aplicación donde anotarás cuánto ganas, cuánto g
 
 ## Comparativa por arquitectura de aplicaciones financieras
 
-| Característica | Apps con Conexión Bancaria en la Nube | Hojas de Cálculo (Excel / Sheets) | **Finance Pal v2.5 (Local-First + Presupuestos + PDF)** |
+| Característica | Apps con Conexión Bancaria en la Nube | Hojas de Cálculo (Excel / Sheets) | **Finance Pal v3.0 (Local-First + TDC/MSI + Inversiones)** |
 |---|---|---|---|
 | **Precio real** | Suscripción mensual ($5–$12/mes) | Gratis | **100% Gratis siempre (MIT)** |
 | **Privacidad** | Baja (tus datos viven en servidores externos) | Media (alojado en nubes generales) | **Máxima (100% en tu dispositivo)** |
 | **Funciona sin internet** | No (requiere sincronización constante) | Limitado en móvil | **Sí, 100% Offline (APK y PWA)** |
-| **Asistentes IA (MCP)** | Opaco o sin control granular | Sin integración nativa segura | **MCP v2: 31 herramientas, OAuth 2.1 Solo Lectura por defecto + Kill Switch** |
+| **Asistentes IA (MCP)** | Opaco o sin control granular | Sin integración nativa segura | **MCP v3: 31 herramientas, 5 tipos/MSI, OAuth 2.1 Solo Lectura + Kill Switch** |
 | **Respaldo cifrado** | Controlado por el proveedor | Sin cifrado dedicado por defecto | **WebCrypto AES-GCM 256 bits** |
 | **Publicidad / Rastreo** | Frecuente en planes gratuitos | No | **Cero anuncios y cero rastreadores** |
 | **Metas Drag & Drop y Deudas** | Limitado en versión gratuita | Requiere programar fórmulas manuales | **Incluido en Planificación (99 SVG)** |
 
 ## Por qué la arquitectura Local-First de Finance Pal es diferente
 
-Construimos **Finance Pal** como respuesta directa a la saturación de aplicaciones financieras llenas de ruido visual, telemetría invasiva y cobros recurrentes. Su diseño se apoya en cinco módulos integrados y verificados con 94 suites / 560 pruebas automatizadas:
+Construimos **Finance Pal** como respuesta directa a la saturación de aplicaciones financieras llenas de ruido visual, telemetría invasiva y cobros recurrentes. Su diseño se apoya en cinco módulos integrados y verificados con 102 suites / 657 pruebas automatizadas:
 
-- **[Control de gastos, cuentas, fijos y exportación](/funciones/control-de-gastos):** 99 iconos vectoriales SVG sin emojis, vistas independientes para Cuentas y Conceptos Fijos, traspasos exactos entre cuentas que no alteran tu patrimonio, Command Palette `Cmd+K`, comprobantes privados (≤ 5 MB) y exportación unificada en PDF o Excel (CSV).
-- **[Presupuestos mensuales y balance personal](/funciones/presupuesto-personal):** límites mensuales por categoría con alertas al 80% y 100%, avisos antes de guardar un gasto, gráficos DonutChart al 100.0% y reportes mensuales en PDF con modo privado.
+- **[Control de gastos, tarjetas/MSI, cuentas, inversiones y exportación](/funciones/control-de-gastos):** 16 categorías (incluyendo Rendimientos), 99 iconos vectoriales SVG sin emojis, tarjetas de crédito con compras a meses sin intereses (2 a 60 meses), cuentas de inversión con proyección de rendimientos, vistas independientes para Cuentas y Conceptos Fijos, pagos de tarjeta como traspasos exactos, Command Palette `Cmd+K`, comprobantes privados (≤ 5 MB) y exportación en PDF o Excel (CSV con columna Plan MSI).
+- **[Presupuestos mensuales y balance personal](/funciones/presupuesto-personal):** «Disponible para usar» separado de inversiones y tarjetas, límites mensuales por categoría con prorrateo 1/N de compras a MSI, alertas al 80% y 100%, gráficos DonutChart al 100.0% y reportes mensuales en PDF con modo privado.
 - **[Metas de ahorro enriquecidas](/funciones/metas-de-ahorro):** organiza objetivos con descripciones buscables de hasta 2,000 caracteres, carpetas anidadas de 20 niveles, imágenes HTTPS seguras y *Drag & Drop*.
 - **[Control de deudas y préstamos](/funciones/control-de-deudas):** accesible desde su vista dedicada en Planificación y el buscador `Cmd+K`, con barras de amortización y resguardo en Papelera de 30 días.
-- **[Seguridad, borrado de cuenta, MCP v2 y cifrado AES-GCM 256](/funciones/privacidad-y-cifrado):** protección nativa contra capturas en Android (`FLAG_SECURE`), Service Worker endurecido, sesiones multi-dispositivo verificadas con `AAL2`, eliminación definitiva de cuenta en servidor desde Ajustes, notificaciones privadas sin montos, conector MCP v2 opcional en Solo Lectura con Kill Switch, 0 vulnerabilidades y `audit:gate` 100/100.
+- **[Seguridad, Schema v8, MCP v3 y cifrado AES-GCM 256](/funciones/privacidad-y-cifrado):** prohibición técnica de PAN y CVV (`CHECK` SQL en PostgreSQL 17 y vistas `security_invoker`), protección nativa contra capturas en Android (`FLAG_SECURE`), Service Worker endurecido (`fp-v3.0.0`), sesiones multi-dispositivo verificadas con `AAL2`, borrado definitivo de cuenta en Ajustes, notificaciones privadas sin montos, conector MCP v3 opcional en Solo Lectura con Kill Switch, 0 vulnerabilidades y `audit:gate` 98/100 (0 bloqueantes).
 
 > [!TIP]
 > Puedes probar Finance Pal ahora mismo sin crear cuentas ni entregar tu correo electrónico: instala el [archivo oficial APK para Android](/descargar) o abre directamente la versión Web PWA desde cualquier navegador.

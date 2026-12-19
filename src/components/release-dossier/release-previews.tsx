@@ -44,7 +44,7 @@ export function ReleaseTechPreview({ previewType }: { previewType: ReleaseFeatur
 
   const [secSubTab, setSecSubTab] = useState<"hardening" | "crypto">("hardening");
   const [hardeningStepIdx, setHardeningStepIdx] = useState(0);
-  const [cryptoPlaintext, setCryptoPlaintext] = useState(`FinancePal v${APP_VERSION} Hardening P2`);
+  const [cryptoPlaintext, setCryptoPlaintext] = useState(`FinancePal v${APP_VERSION} Schema v8`);
   const [cryptoOutput, setCryptoOutput] = useState<string | null>(null);
   const [isEncrypting, setIsEncrypting] = useState(false);
 
@@ -61,7 +61,7 @@ export function ReleaseTechPreview({ previewType }: { previewType: ReleaseFeatur
     setIsEncrypting(true);
     try {
       const enc = new TextEncoder();
-      const rawKey = enc.encode("financepal_v2_5_local_key_pbkdf2_derivation");
+      const rawKey = enc.encode("financepal_v3_0_local_key_pbkdf2_derivation");
       const keyHash = await window.crypto.subtle.digest("SHA-256", rawKey);
       const key = await window.crypto.subtle.importKey("raw", keyHash, { name: "AES-GCM" }, false, ["encrypt"]);
       const iv = window.crypto.getRandomValues(new Uint8Array(12));
@@ -144,10 +144,10 @@ export function ReleaseTechPreview({ previewType }: { previewType: ReleaseFeatur
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
-                onClick={() => setBudgetSpendCents((c) => Math.min(c + 35000, 385000))}
+                onClick={() => setBudgetSpendCents((c) => Math.min(c + 30000, 385000))}
                 className="min-h-[44px] py-2 px-3 rounded-xl bg-card border border-border text-xs font-semibold text-primary hover:border-primary/50 cursor-pointer tactile-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                + Gasto $350
+                + MSI $1,200 (4m → +$300)
               </button>
               <button
                 type="button"
@@ -166,7 +166,7 @@ export function ReleaseTechPreview({ previewType }: { previewType: ReleaseFeatur
                 </span>
               </div>
               <div className="pt-1 border-t border-border text-foreground break-all">
-                Dedupe: <code className="text-primary">budget:food:2026-12:{budgetState === "exceeded" ? "100" : "80"}</code>
+                Dedupe: <code className="text-primary">budget:food:2026-12:{budgetState === "exceeded" ? "100" : "80"} (1/N MSI)</code>
               </div>
             </div>
 
@@ -246,6 +246,7 @@ export function ReleaseTechPreview({ previewType }: { previewType: ReleaseFeatur
                 <div className="p-3 rounded-xl bg-card border border-border space-y-1 text-xs">
                   <span className="text-muted-foreground block">SALIDA RFC 4180 + BOM:</span>
                   <code className="text-primary break-all block font-semibold">{escapeCsvCell(csvRawInput)}</code>
+                  <span className="text-muted-foreground block pt-1">Columna «Plan MSI»: <strong className="text-foreground">&quot;6 MSI (416.67/mes)&quot;</strong></span>
                 </div>
               </div>
             ) : (
@@ -279,6 +280,7 @@ export function ReleaseTechPreview({ previewType }: { previewType: ReleaseFeatur
                 <div className="p-2.5 rounded-lg bg-muted/60 border border-border text-xs text-muted-foreground space-y-1 tabular-nums">
                   <div>%PDF-1.4 · A4 · WinAnsi · 0 deps</div>
                   <div>Total egresos: <span className="text-foreground font-semibold">{pdfPrivateMode ? "••••••" : "$16,410.00"}</span></div>
+                  <div>Plan MSI: <span className="text-foreground font-semibold">{pdfPrivateMode ? "••••" : "6 MSI (416.67/mes)"}</span></div>
                 </div>
               </div>
             )}
@@ -379,7 +381,7 @@ export function ReleaseTechPreview({ previewType }: { previewType: ReleaseFeatur
                 }`}
               >
                 <ShieldCheck className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-                <span>Hardening P2</span>
+                <span>SQL & Schema v8</span>
               </button>
               <button
                 type="button"
@@ -454,7 +456,7 @@ export function ReleaseTechPreview({ previewType }: { previewType: ReleaseFeatur
               {[
                 { id: "bundle", label: "Bundle" },
                 { id: "loc", label: "LOC" },
-                { id: "classic", label: "V2.5" },
+                { id: "classic", label: "V3.0" },
               ].map((m) => (
                 <button
                   key={m.id}
@@ -472,20 +474,20 @@ export function ReleaseTechPreview({ previewType }: { previewType: ReleaseFeatur
             <div className="p-3.5 rounded-xl bg-card border border-border space-y-2 text-xs tabular-nums">
               {archMetric === "bundle" && (
                 <>
-                  <div className="flex justify-between"><span className="text-muted-foreground">Entry bundle gzip:</span><span className="text-primary font-bold">-24.04% (43.05 kB)</span></div>
-                  <div className="flex justify-between"><span className="text-muted-foreground">JS total gzip:</span><span className="text-primary font-bold">-1.92% (581.01 kB)</span></div>
+                  <div className="flex justify-between"><span className="text-muted-foreground">Entry bundle gzip:</span><span className="text-primary font-bold">-17.69% (46.65 kB)</span></div>
+                  <div className="flex justify-between"><span className="text-muted-foreground">JS total gzip:</span><span className="text-primary font-bold">+0.87% (597.57 kB)</span></div>
                 </>
               )}
               {archMetric === "loc" && (
                 <>
-                  <div className="flex justify-between"><span className="text-muted-foreground">Archivos ≤ 400 LOC:</span><span className="text-primary font-bold">94.04% (máx 775)</span></div>
-                  <div className="flex justify-between"><span className="text-muted-foreground">Archivos &gt; 800 LOC:</span><span className="text-primary font-bold">0 / 319</span></div>
+                  <div className="flex justify-between"><span className="text-muted-foreground">Archivos ≤ 400 LOC:</span><span className="text-primary font-bold">93.71% (máx 787 eff)</span></div>
+                  <div className="flex justify-between"><span className="text-muted-foreground">Archivos &gt; 800 LOC:</span><span className="text-primary font-bold">0 / 334</span></div>
                 </>
               )}
               {archMetric === "classic" && (
                 <>
-                  <div className="flex justify-between"><span className="text-muted-foreground">Arranque (Splash):</span><span className="text-primary font-bold">Instantáneo (0 ms)</span></div>
-                  <div className="flex justify-between"><span className="text-muted-foreground">Vistas dedicadas:</span><span className="text-primary font-bold">/cuentas y /fijos</span></div>
+                  <div className="flex justify-between"><span className="text-muted-foreground">Tipos de cuenta:</span><span className="text-primary font-bold">5 (TDC e Inversión)</span></div>
+                  <div className="flex justify-between"><span className="text-muted-foreground">Disponible puro:</span><span className="text-primary font-bold">cash + bank + other</span></div>
                 </>
               )}
             </div>
@@ -503,7 +505,7 @@ export function ReleaseTechPreview({ previewType }: { previewType: ReleaseFeatur
                   qaView === "gates" ? "bg-muted text-primary font-bold border border-border" : "text-muted-foreground"
                 }`}
               >
-                audit:gate 100
+                audit:gate 98
               </button>
               <button
                 type="button"
@@ -528,9 +530,9 @@ export function ReleaseTechPreview({ previewType }: { previewType: ReleaseFeatur
             ) : (
               <div className="p-3 rounded-xl bg-card border border-border space-y-2 text-xs tabular-nums">
                 {[
-                  { label: "Statements", val: "64.67% (+9.30%)", w: "65%" },
-                  { label: "Branches", val: "56.13% (+7.96%)", w: "56%" },
-                  { label: "Lines", val: "67.48% (+8.97%)", w: "67%" },
+                  { label: "Statements", val: "66.78% (+11.41%)", w: "67%" },
+                  { label: "Branches", val: "59.06% (+10.89%)", w: "59%" },
+                  { label: "Lines", val: "69.58% (+11.07%)", w: "70%" },
                 ].map((row) => (
                   <div key={row.label} className="space-y-1">
                     <div className="flex justify-between"><span className="text-muted-foreground">{row.label}</span><strong className="text-foreground">{row.val}</strong></div>
@@ -554,7 +556,7 @@ export function ReleaseTechPreview({ previewType }: { previewType: ReleaseFeatur
                 }`}
               >
                 <Smartphone className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-                <span>Android 20501</span>
+                <span>Android 30000</span>
               </button>
               <button
                 type="button"
@@ -565,7 +567,7 @@ export function ReleaseTechPreview({ previewType }: { previewType: ReleaseFeatur
                 }`}
               >
                 <Bot className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-                <span>MCP v2</span>
+                <span>MCP v3</span>
               </button>
             </div>
 
@@ -576,10 +578,10 @@ export function ReleaseTechPreview({ previewType }: { previewType: ReleaseFeatur
                   <span className="text-muted-foreground tabular-nums">{APK_SIZE_LABEL}</span>
                 </div>
                 <p className="text-muted-foreground">
-                  versionCode <strong className="text-foreground">20501</strong> · minSdk 26 · targetSdk 37
+                  versionCode <strong className="text-foreground">30000</strong> · minSdk 26 · targetSdk 37
                 </p>
                 <p className="text-muted-foreground">
-                  Gradle <strong className="text-foreground">9.9.4</strong> · Capacitor <strong className="text-foreground">9.2.0</strong> · FLAG_SECURE
+                  Gradle <strong className="text-foreground">9.9.4</strong> · Capacitor <strong className="text-foreground">9.2.0</strong> · FLAG_SECURE · SW <strong className="text-foreground">fp-v3.0.0</strong>
                 </p>
                 <p className="text-muted-foreground break-all">
                   SHA-256: <span className="tabular-nums text-foreground">{APK_SHA256_SHORT}</span>
@@ -608,7 +610,7 @@ export function ReleaseTechPreview({ previewType }: { previewType: ReleaseFeatur
                   </button>
                 </div>
                 <p className="text-muted-foreground">
-                  Scopes: {readOnlyMcp ? "6/12 mcp:read:*" : "12 (incl. write)"} · 2FA AAL2 · Kill Switch
+                  Scopes: {readOnlyMcp ? "6/12 mcp:read:*" : "12 (incl. write)"} · 5 tipos · MSI · available_liquid · Kill Switch
                 </p>
               </div>
             )}

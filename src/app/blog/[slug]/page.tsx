@@ -22,6 +22,7 @@ import {
 } from "@/lib/blog";
 import { getFeatureBySlug } from "@/lib/features";
 import {
+  BRAND,
   SITE_URL,
   REPO_URL,
   APK_DOWNLOAD_URL,
@@ -57,6 +58,8 @@ export async function generateMetadata({
       canonical: `/blog/${post.slug}`,
     },
     openGraph: {
+      siteName: BRAND,
+      locale: "es_419",
       title: `${post.title} | Finance Pal`,
       description: post.description,
       url: `${SITE_URL}/blog/${post.slug}`,

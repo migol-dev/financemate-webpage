@@ -11,7 +11,7 @@ web
 - **Android everyday saver (primary mobile):** Wants a free, ad-free personal finance app that works offline without linking bank accounts. Often cautious about installing a direct `.apk` from GitHub Releases and needs clear step-by-step trust cues (file size `2.4 MB`, Android 8+, SHA-256 checksum, open-source proof).
 - **Desktop, iPhone & iPad user (PWA & tablet):** Wants to track expenses, budgets, goals, and debts immediately in the browser (`financepal-web.vercel.app`) or install it as a PWA without Android hardware, plus understand encrypted AES-GCM 256 backup portability.
 - **Organic financial reader (`/blog`, `/funciones`):** Arrives from search looking for practical guides (personal budget, 50/30/20 rule, emergency fund, snowball vs. avalanche debt payoff) and wants distraction-free reading on phone, tablet, or desktop before trying the app.
-- **Technical & privacy verifier:** Inspects open-source repository (`migol-dev/finance-pal`), SHA-256 release verification, security architecture (`SECURITY.md`, WebCrypto AES-GCM 256, `delete-account`), and optional read-only AI connector (MCP v2 for Claude, ChatGPT, Gemini).
+- **Technical & privacy verifier:** Inspects open-source repository (`migol-dev/finance-pal`), SHA-256 release verification, security architecture (`SECURITY.md`, WebCrypto AES-GCM 256, anti-PAN/CVV checks, `delete-account`), and optional read-only AI connector (MCP v3 for Claude, ChatGPT, Gemini).
 
 ## Product Purpose
 
@@ -21,7 +21,7 @@ Finance Pal Official Web exists to make visitors understand Finance Pal in under
 
 - **100% Free & Ad-Free Forever:** No paywalls, subscriptions, or commercial trackers.
 - **100% Local-First & Offline:** Works even in airplane mode; users never connect bank credentials.
-- **Open-Source & Verifiable (MIT):** Public repository, verifiable APK builds (`v2.5.1`, `2.4 MB`), optional AES-GCM 256 encrypted backups, and optional read-only-first AI MCP connector.
+- **Open-Source & Verifiable (MIT):** Public repository, verifiable APK builds (`v3.0.0`, `2.4 MB`), optional AES-GCM 256 encrypted backups, and optional read-only-first AI MCP connector.
 
 ## Operating Context
 
@@ -32,8 +32,8 @@ Finance Pal Official Web exists to make visitors understand Finance Pal in under
 
 ## Capabilities and Constraints
 
-- **Current release truth (`src/lib/release.ts`):** `v2.5.1` (`2.4 MB`, `2,505,200` bytes, `SHA-256` verified, Android 8.0+ / API 26–37, `FLAG_SECURE`, Gradle 9.9.4, Capacitor 9.2.0), Web App PWA at `https://financepal-web.vercel.app`, GitHub repo `https://github.com/migol-dev/finance-pal`.
-- **Core app capabilities:** Standalone Master-Detail views for Accounts (`/cuentas`) and Fixed Items (`/fijos`), instant boot without splash delay, monthly category budgets with 80%/100% private alerts, exact account-to-account transfers (`Δ Net Worth = $0.00`), RFC 4180 CSV & pure PDF 1.4 exports (with optional amount hiding), savings goals in priority folders, debt/loan tracking, discreet mode & Android `FLAG_SECURE`, hardened offline Service Worker, 30-day trash recovery, and optional MCP v2 AI assistant.
+- **Current release truth (`src/lib/release.ts`):** `v3.0.0` (`2.4 MB`, `2,522,007` bytes, `SHA-256` verified, Android 8.0+ / API 26–37, `FLAG_SECURE`, Gradle 9.9.4, Capacitor 9.2.0, Schema v8, MCP v3), Web App PWA at `https://financepal-web.vercel.app`, GitHub repo `https://github.com/migol-dev/finance-pal`.
+- **Core app capabilities:** Native credit cards and MSI installment plans (2–60 months, exact cents proration), investment accounts with yield projections (`Rendimientos` category), clear `"Disponible para usar"` liquidity hero, standalone Master-Detail views for Accounts (`/cuentas`) and Fixed Items (`/fijos`), instant boot without splash delay, monthly category budgets with 80%/100% private alerts and credit card due reminders (`[5, 2, 0]`), exact account-to-account transfers (`Δ Net Worth = $0.00`), RFC 4180 CSV (with `Plan MSI` column) & pure PDF 1.4 exports, savings goals in priority folders, debt/loan tracking, discreet mode & Android `FLAG_SECURE`, anti-PAN/CVV SQL checks & `security_invoker` views, hardened offline Service Worker (`fp-v3.0.0`), 30-day trash recovery, and optional MCP v3 AI assistant.
 - **Performance budget (`docs/perf/RESULTS.md`):** Lighthouse Mobile `>= 95` (current `98–99`), LCP `< 1,800 ms`, TBT `< 200 ms`, CLS `0.0000`, zero `framer-motion` runtime dependencies, self-hosted fonts, and `data-perf="lite | full"` hardware tiering.
 - **No fabricated assets or claims:** No real-photo app gallery exists by default (Supabase gallery falls back to SVG placeholders); interactive HTML UI previews must accurately reflect real app features and must not invent testimonials, metrics, or external endorsements.
 - **Backend & API stability:** Form submissions (`/api/reviews`, `/api/reports`, `/api/download`) must preserve existing Zod validation and API schemas.

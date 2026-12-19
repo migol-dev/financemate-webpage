@@ -72,7 +72,7 @@ export function ReleaseModal({ open, onOpenChange }: ReleaseModalProps) {
               <Dialog.Description className="text-muted-foreground text-xs sm:text-sm max-w-xl font-sans">
                 {audienceMode === "user"
                   ? "Resumen claro de las mejoras prácticas para tu día a día, sin tecnicismos."
-                  : "Ficha técnica de ingeniería: hardening P2, FLAG_SECURE, Gradle 9.9.4, vistas Master-Detail y 560 pruebas."}
+                  : "Ficha técnica de ingeniería: motores TDC/MSI e inversiones en céntimos, Schema v8, SQL PG17, MCP v3 y 657 pruebas."}
               </Dialog.Description>
             </div>
 

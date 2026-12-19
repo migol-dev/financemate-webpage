@@ -14,6 +14,8 @@ import { Footer } from "@/components/footer";
 import { CopyShaButton } from "@/components/copy-sha-button";
 import { TrackedApkLink } from "@/components/tracked-apk-link";
 import {
+  BRAND,
+  SITE_URL,
   REPO_URL,
   APK_DOWNLOAD_URL,
   APP_URL,
@@ -29,7 +31,7 @@ import {
 export const metadata: Metadata = {
   title: `Descargar Finance Pal v${APP_VERSION} (APK Oficial Android y Web PWA)`,
   description:
-    `Descarga gratis el instalador oficial APK de Finance Pal v${APP_VERSION} (${APK_SIZE_LABEL}) para Android o accede a la versión Web PWA sin conexión desde iOS, Windows, macOS y Linux.`,
+    `Descarga gratis el APK oficial de Finance Pal v${APP_VERSION} (${APK_SIZE_LABEL}) para Android o usa la Web PWA sin conexión en iOS, Windows, macOS y Linux.`,
   keywords: [
     "descargar finance pal",
     "finance pal apk",
@@ -42,10 +44,19 @@ export const metadata: Metadata = {
     canonical: "/descargar",
   },
   openGraph: {
+    type: "website",
+    siteName: BRAND,
+    locale: "es_419",
     title: `Descargar Finance Pal v${APP_VERSION} Gratis | Android APK y Web PWA`,
     description:
       "Instalador directo verificado desde GitHub Releases y acceso inmediato a la Web App PWA 100% Local-First.",
-    url: "/descargar",
+    url: `${SITE_URL}/descargar`,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Descargar Finance Pal v${APP_VERSION} Gratis | Android APK y Web PWA`,
+    description:
+      `Descarga gratis el APK oficial de Finance Pal v${APP_VERSION} (${APK_SIZE_LABEL}) para Android o usa la Web PWA sin conexión en iOS, Windows, macOS y Linux.`,
   },
 };
 
@@ -66,7 +77,7 @@ const ANDROID_STEPS = [
     step: "03",
     title: `Inicia sin cuenta y aprovecha v${APP_VERSION}`,
     detail:
-      `Abre Finance Pal al instante y organiza tus cuentas, conceptos fijos, presupuestos mensuales con alertas, metas y reportes en PDF o Excel sin internet. La v${APP_VERSION} añade protección contra capturas en Android y avisos automáticos de nuevas versiones.`,
+      `Abre Finance Pal al instante y organiza tus tarjetas de crédito, compras a MSI, cuentas de inversión, conceptos fijos, presupuestos mensuales con alertas, metas y reportes en PDF o Excel sin internet. La v${APP_VERSION} incluye migración local automática, protección contra capturas en Android y avisos de nuevas versiones.`,
   },
 ];
 

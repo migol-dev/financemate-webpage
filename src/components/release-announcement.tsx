@@ -25,7 +25,7 @@ export function prefetchReleaseModal() {
   }
 }
 
-const DISMISS_STORAGE_KEY = "financepal_v2_5_1_announcement_dismissed";
+const DISMISS_STORAGE_KEY = "financepal_v3_0_0_announcement_dismissed";
 
 export function ReleaseAnnouncement() {
   const [isOpen, setIsOpen] = useState(false);
@@ -96,7 +96,7 @@ export function ReleaseAnnouncement() {
               <p className="text-foreground text-left text-xs sm:text-sm truncate leading-tight font-sans">
                 <span className="font-semibold">Finance Pal v{APP_VERSION} disponible</span>
                 <span className="hidden md:inline text-muted-foreground">
-                  : arranque instantáneo, nuevas pantallas de Cuentas y Conceptos Fijos, protección contra capturas en Android y mayor seguridad sin internet.
+                  : tarjetas de crédito, compras a meses sin intereses (MSI), cuentas de inversión con rendimientos y un Inicio más claro.
                 </span>
               </p>
             </div>

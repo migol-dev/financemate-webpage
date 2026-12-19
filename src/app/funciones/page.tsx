@@ -5,21 +5,41 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { TrackedApkLink } from "@/components/tracked-apk-link";
 import { FEATURES_DATA } from "@/lib/features";
-import { REPO_URL, APK_DOWNLOAD_URL, APP_URL, APP_VERSION } from "@/lib/seo";
-import { JsonLd, buildBreadcrumbSchema } from "@/components/seo/json-ld";
+import {
+  BRAND,
+  SITE_URL,
+  REPO_URL,
+  APK_DOWNLOAD_URL,
+  APP_URL,
+  APP_VERSION,
+} from "@/lib/seo";
+import {
+  JsonLd,
+  buildBreadcrumbSchema,
+  buildCollectionPageSchema,
+} from "@/components/seo/json-ld";
 
 export const metadata: Metadata = {
   title: "Funciones y Módulos de Gestión Financiera Personal",
   description:
-    "Explora los 5 módulos de Finance Pal: control de gastos diario, presupuesto personal 50/30/20, metas de ahorro Drag & Drop, control de deudas y cifrado AES-GCM 256.",
+    "Explora los 5 módulos de Finance Pal: gastos con tarjetas y MSI, presupuestos, inversiones, metas de ahorro, control de deudas y privacidad Local-First.",
   alternates: {
     canonical: "/funciones",
   },
   openGraph: {
+    type: "website",
+    siteName: BRAND,
+    locale: "es_419",
     title: "Funciones y Módulos de Gestión Financiera Personal | Finance Pal",
     description:
       "Conoce a fondo la arquitectura Local-First de Finance Pal para controlar gastos, presupuestos, metas de ahorro y deudas sin conexión.",
-    url: "/funciones",
+    url: `${SITE_URL}/funciones`,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Funciones y Módulos de Gestión Financiera Personal | Finance Pal",
+    description:
+      "Explora los 5 módulos de Finance Pal: gastos con tarjetas y MSI, presupuestos, inversiones, metas de ahorro, control de deudas y privacidad Local-First.",
   },
 };
 
@@ -31,6 +51,19 @@ export default function FuncionesIndexPage() {
           { name: "Inicio", path: "/" },
           { name: "Funciones", path: "/funciones" },
         ])}
+      />
+      <JsonLd
+        data={buildCollectionPageSchema({
+          name: "Funciones y Módulos de Finance Pal",
+          description:
+            "Explora los 5 módulos de Finance Pal: gastos con tarjetas y MSI, presupuestos, inversiones, metas de ahorro, control de deudas y privacidad Local-First.",
+          path: "/funciones",
+          items: FEATURES_DATA.map((feature) => ({
+            name: feature.title,
+            path: `/funciones/${feature.slug}`,
+            description: feature.metaDescription,
+          })),
+        })}
       />
       <Navbar />
       <main id="main-content" tabIndex={-1} className="scroll-mt-20 min-h-screen focus:outline-none">

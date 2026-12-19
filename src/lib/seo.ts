@@ -58,7 +58,7 @@ export const DEFAULT_TITLE =
   "Finance Pal | App de Finanzas Personales Gratis, Privada y Sin Conexión";
 
 export const DEFAULT_DESCRIPTION =
-  "Finance Pal es la app de finanzas personales gratuita, privada y de código abierto para controlar gastos, presupuestos, metas de ahorro y deudas. 100% Local-First en Android (APK) y Web PWA.";
+  "App de finanzas personales gratis, privada y sin conexión: gastos, tarjetas a MSI, presupuestos, inversiones, metas y deudas. Android (APK) y Web PWA.";
 
 export const KEYWORDS = [
   "Finance Pal",
@@ -74,6 +74,9 @@ export const KEYWORDS = [
   "app para ahorrar dinero",
   "metas de ahorro",
   "control de deudas",
+  "tarjetas de credito msi",
+  "meses sin intereses app",
+  "control de inversiones",
   "gestor financiero personal",
   "app de finanzas sin conexion",
   "app de finanzas offline",
@@ -105,13 +108,13 @@ export const HOME_FAQS: FaqItem[] = [
     category: "Privacidad",
     question: "¿Dónde se guarda mi información y tengo que conectar mi banco?",
     answer:
-      "Todo se guarda directamente en la memoria de tu teléfono o computadora. Nunca te pedimos contraseñas bancarias ni enviamos tus gastos a servidores comerciales; además, en Android la app protege tu pantalla frente a capturas.",
+      "Todo se guarda directamente en la memoria de tu teléfono o computadora. Nunca te pedimos contraseñas bancarias, números de tarjeta ni CVV, ni enviamos tus gastos a servidores comerciales; además, en Android la app protege tu pantalla frente a capturas.",
   },
   {
     category: "Presupuestos",
     question: "¿Cómo funcionan los presupuestos mensuales con alertas?",
     answer:
-      "Puedes fijar un límite mensual para cualquier categoría (como comida, salidas o transporte). La app va sumando tus gastos reales del mes, te avisa al llegar al 80% y te advierte antes de guardar un gasto si estás por pasarte.",
+      "Puedes fijar un límite mensual para cualquier categoría (como comida, salidas o transporte). La app suma tus gastos reales del mes (prorrateando automáticamente tus compras a meses sin intereses en cuotas mensuales), te avisa al llegar al 80% y te advierte antes de guardar un gasto si estás por pasarte.",
   },
   {
     category: "Reportes",

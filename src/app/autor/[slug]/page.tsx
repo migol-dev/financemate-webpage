@@ -5,7 +5,13 @@ import { ArrowUpRight, Code2, Mail, ShieldCheck } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { getAllBlogPosts } from "@/lib/blog";
-import { SITE_URL, REPO_URL, AUTHOR } from "@/lib/seo";
+import {
+  BRAND,
+  SITE_URL,
+  REPO_URL,
+  AUTHOR,
+  RELEASE_PUBLISHED_AT,
+} from "@/lib/seo";
 import { JsonLd, buildBreadcrumbSchema } from "@/components/seo/json-ld";
 
 export function generateStaticParams() {
@@ -27,10 +33,17 @@ export async function generateMetadata({
       canonical: `/autor/${AUTHOR.slug}`,
     },
     openGraph: {
+      siteName: BRAND,
+      locale: "es_419",
       title: `${AUTHOR.name} — Creador de Finance Pal`,
       description: AUTHOR.bio,
       url: `${SITE_URL}/autor/${AUTHOR.slug}`,
       type: "profile",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${AUTHOR.name} — Creador de Finance Pal`,
+      description: AUTHOR.bio,
     },
   };
 }
@@ -48,6 +61,9 @@ export default async function AuthorProfilePage({
   const profilePageSchema = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
+    url: `${SITE_URL}/autor/${AUTHOR.slug}`,
+    inLanguage: "es",
+    dateModified: RELEASE_PUBLISHED_AT,
     mainEntity: {
       "@id": `${SITE_URL}/autor/${AUTHOR.slug}#person`,
     },

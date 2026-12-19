@@ -2,14 +2,14 @@
  * Fuente única de verdad para la versión pública vigente de Finance Pal.
  * Sincronizado con GitHub Releases (migol-dev/finance-pal).
  */
-export const APP_VERSION = "2.5.1";
-export const APP_SHORT_VERSION = "v2.5";
-export const RELEASE_DATE = "2026-12-17";
-export const RELEASE_PUBLISHED_AT = "2026-12-17T22:04:26.000Z";
-export const APK_SIZE_BYTES = 2505200;
+export const APP_VERSION = "3.0.0";
+export const APP_SHORT_VERSION = "v3.0";
+export const RELEASE_DATE = "2026-12-19";
+export const RELEASE_PUBLISHED_AT = "2026-12-19T20:19:59.000Z";
+export const APK_SIZE_BYTES = 2522007;
 export const APK_SIZE_LABEL = "2.4 MB";
 export const APK_SHA256 =
-  "93e0b0aef3fd50cced56376e151f143d2bc6148a1e40b44b77cd6147c30e5b9e";
+  "00469802d0cadd69e6b203eaf560a784b21c9ecea9b322f93ce356b5af5f308e";
 export const APK_SHA256_SHORT = `${APK_SHA256.slice(0, 8)}…${APK_SHA256.slice(-8)}`;
 
 export const REPO_URL =

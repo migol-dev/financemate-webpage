@@ -71,6 +71,51 @@ const nextConfig = {
           },
         ],
       },
+      {
+        source: "/opengraph-image",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, noarchive",
+          },
+        ],
+      },
+      {
+        source: "/twitter-image",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, noarchive",
+          },
+        ],
+      },
+      {
+        source: "/apple-icon",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, noarchive",
+          },
+        ],
+      },
+      {
+        source: "/blog/:slug/opengraph-image",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, noarchive",
+          },
+        ],
+      },
+      {
+        source: "/blog/:slug/twitter-image",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, noarchive",
+          },
+        ],
+      },
     ];
   },
 };

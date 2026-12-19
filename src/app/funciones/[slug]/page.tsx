@@ -16,6 +16,7 @@ import { TrackedApkLink } from "@/components/tracked-apk-link";
 import { FEATURES_DATA, getFeatureBySlug } from "@/lib/features";
 import { getAllBlogPosts } from "@/lib/blog";
 import {
+  BRAND,
   SITE_URL,
   REPO_URL,
   APK_DOWNLOAD_URL,
@@ -49,6 +50,8 @@ export async function generateMetadata({
       canonical: `/funciones/${feature.slug}`,
     },
     openGraph: {
+      siteName: BRAND,
+      locale: "es_419",
       title: `${feature.metaTitle} | Finance Pal`,
       description: feature.metaDescription,
       url: `${SITE_URL}/funciones/${feature.slug}`,

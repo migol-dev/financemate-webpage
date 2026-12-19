@@ -22,7 +22,7 @@ export default function PrivacidadPage() {
     <LegalShell
       title="Política de Privacidad Integral"
       subtitle="Explicación detallada de cómo, por qué y bajo qué estándares criptográficos y de consentimiento se tratan los datos en la Web Oficial, la aplicación Finance Pal y sus Conectores IA (MCP)."
-      lastUpdated="17 de diciembre de 2026"
+      lastUpdated="19 de diciembre de 2026"
       readTime="10 min"
     >
       <section className="space-y-4">
@@ -137,14 +137,20 @@ export default function PrivacidadPage() {
                 Supabase Auth o sesión OAuth (Google/GitHub) con soporte multifactor (2FA TOTP).
               </li>
               <li>
-                <strong className="text-foreground">Copia Sincronizada, Presupuestos y Comprobantes Privados:</strong> Los registros
-                (incluidos presupuestos mensuales en <code className="font-mono text-primary">public.budgets</code> con
+                <strong className="text-foreground">Copia Sincronizada, Tarjetas/MSI, Inversiones, Presupuestos y Comprobantes Privados:</strong> Los registros
+                (bajo Schema local <code className="font-mono">v8</code>, incluidos presupuestos mensuales en{" "}
+                <code className="font-mono text-primary">public.budgets</code>, metadatos de tarjeta de crédito e inversión y
+                planes MSI con restricciones <code className="font-mono">CHECK</code> anti-PAN/CVV que prohíben almacenar{" "}
+                <code className="font-mono">cardNumber</code>, <code className="font-mono">pan</code> o{" "}
+                <code className="font-mono">cvv</code> —aceptando únicamente <code className="font-mono">last4</code>{" "}
+                opcional excluible en exportaciones—, vistas seguras <code className="font-mono">accounts_safe</code> y{" "}
+                <code className="font-mono">transactions_safe</code> con <code className="font-mono">security_invoker = true</code>,
                 políticas RLS por UID y restricción <code className="font-mono">is_mfa_compliant()</code>) viajan por
                 canales TLS/HTTPS. Las imágenes de recibos se validan por magic bytes (JPEG, PNG y WebP), se comprimen
                 localmente hasta un máximo de 5 MB y se guardan en el bucket privado endurecido (
                 <code className="font-mono text-primary">sb:receipts</code>) mediante URLs firmadas de corta duración.
-                Por defecto, las notificaciones locales y recordatorios (<code className="font-mono">send-reminders</code>)
-                omiten montos monetarios (<code className="font-mono">hideAmountsInNotifications: true</code>), los
+                Por defecto, las notificaciones locales y recordatorios (<code className="font-mono">send-reminders</code> y
+                alertas de vencimiento de tarjetas) omiten montos monetarios (<code className="font-mono">hideAmountsInNotifications: true</code>), los
                 reportes PDF/CSV soportan modo privado para enmascarar cifras, el relevo de sesiones multi-dispositivo se
                 verifica en servidor con MFA <code className="font-mono">AAL2</code> y filtrado estricto por{" "}
                 <code className="font-mono">user_id</code>, y la app Android activa protección contra capturas y
@@ -158,11 +164,13 @@ export default function PrivacidadPage() {
               C. Conectores de Inteligencia Artificial vía MCP (Opcional y Bajo Consentimiento Expreso)
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground">
-              En la versión <span className="font-mono-tabular text-foreground font-semibold">v2.5.1</span> (sobre
+              En la versión <span className="font-mono-tabular text-foreground font-semibold">v3.0.0</span> (MCP v3 sobre
               la base de MCP v2 introducida en v2.3.0), el Usuario con sincronización activa puede vincular opcionalmente
               asistentes de IA externos (como Claude, ChatGPT o Gemini) a través del servidor remoto Model Context
               Protocol (<code className="font-mono text-primary">/mcp</code>), que expone 31 herramientas (12 de lectura y
-              19 de escritura), 5 recursos y 3 prompts en español:
+              19 de escritura), 5 recursos y 3 prompts en español, ampliado a 5 tipos de cuenta, compras a MSI, cuentas de
+              inversión y RPCs <code className="font-mono">SECURITY DEFINER</code> restringidas a{" "}
+              <code className="font-mono">service_role</code> (<code className="font-mono">statement_timeout = &apos;3000ms&apos;</code>):
             </p>
             <ul className="list-disc pl-6 space-y-2 text-xs sm:text-sm text-muted-foreground">
               <li>

@@ -5,8 +5,12 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { getAllBlogPosts } from "@/lib/blog";
 import { FEATURES_DATA } from "@/lib/features";
-import { REPO_URL, AUTHOR } from "@/lib/seo";
-import { JsonLd, buildBreadcrumbSchema } from "@/components/seo/json-ld";
+import { BRAND, SITE_URL, REPO_URL, AUTHOR } from "@/lib/seo";
+import {
+  JsonLd,
+  buildBreadcrumbSchema,
+  buildCollectionPageSchema,
+} from "@/components/seo/json-ld";
 
 export const metadata: Metadata = {
   title: "Guías de Finanzas Personales, Presupuesto y Ahorro",
@@ -16,10 +20,19 @@ export const metadata: Metadata = {
     canonical: "/blog",
   },
   openGraph: {
+    type: "website",
+    siteName: BRAND,
+    locale: "es_419",
     title: "Guías de Finanzas Personales, Presupuesto y Ahorro | Finance Pal",
     description:
       "Biblioteca editorial gratuita sobre gestión patrimonial personal, métodos de ahorro y soberanía financiera Local-First.",
-    url: "/blog",
+    url: `${SITE_URL}/blog`,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Guías de Finanzas Personales, Presupuesto y Ahorro | Finance Pal",
+    description:
+      "Artículos prácticos sobre cómo hacer un presupuesto personal, la regla 50/30/20, cómo ahorrar dinero cada mes, fondo de emergencia y control de deudas.",
   },
 };
 
@@ -33,6 +46,19 @@ export default function BlogIndexPage() {
           { name: "Inicio", path: "/" },
           { name: "Guías y Blog", path: "/blog" },
         ])}
+      />
+      <JsonLd
+        data={buildCollectionPageSchema({
+          name: "Guías de Finanzas Personales, Presupuesto y Ahorro",
+          description:
+            "Artículos prácticos sobre cómo hacer un presupuesto personal, la regla 50/30/20, cómo ahorrar dinero cada mes, fondo de emergencia y control de deudas.",
+          path: "/blog",
+          items: posts.map((post) => ({
+            name: post.title,
+            path: `/blog/${post.slug}`,
+            description: post.description,
+          })),
+        })}
       />
       <Navbar />
       <main id="main-content" tabIndex={-1} className="scroll-mt-20 min-h-screen focus:outline-none">

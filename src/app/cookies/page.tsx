@@ -22,7 +22,7 @@ export default function CookiesPage() {
     <LegalShell
       title="Política de Cookies y Almacenamiento Local"
       subtitle="Conoce con total claridad qué claves y tecnologías de almacenamiento (Cookies, localStorage, sessionStorage e IndexedDB) utiliza Finance Pal con fines estrictamente técnicos."
-      lastUpdated="17 de diciembre de 2026"
+      lastUpdated="19 de diciembre de 2026"
       readTime="7 min"
     >
       <section className="space-y-4">
@@ -94,11 +94,11 @@ export default function CookiesPage() {
               </tr>
               <tr>
                 <td className="p-3 font-mono text-primary font-medium break-all">
-                  financepal_v2_5_1_announcement_dismissed
+                  financepal_v3_0_0_announcement_dismissed
                 </td>
                 <td className="p-3 font-mono text-xs">localStorage</td>
                 <td className="p-3">
-                  Oculta el banner superior de novedades de la edición v2.5.1 una vez descartado por el visitante.
+                  Oculta el banner superior de novedades de la edición v3.0.0 una vez descartado por el visitante.
                 </td>
                 <td className="p-3 font-mono-tabular text-xs">Hasta nuevo lanzamiento mayor</td>
               </tr>
@@ -139,7 +139,7 @@ export default function CookiesPage() {
             AES-GCM de 256 bits. No se envía a ningún servidor salvo que actives sincronización opcional en la nube.
           </li>
           <li>
-            <strong className="text-foreground">Caché Offline del Service Worker (<code className="font-mono text-primary">fp-v2.5.1</code>):</strong>{" "}
+            <strong className="text-foreground">Caché Offline del Service Worker (<code className="font-mono text-primary">fp-v3.0.0</code>):</strong>{" "}
             Registrado únicamente en producción para precargar el app shell público y permitir uso sin conexión, con
             validación estricta de mismo origen y excluyendo en todo momento rutas <code className="font-mono">/api/</code>,{" "}
             <code className="font-mono">/oauth/</code> y tráfico externo.

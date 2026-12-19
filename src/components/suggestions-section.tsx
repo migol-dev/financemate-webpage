@@ -166,9 +166,9 @@ function ReportForm({ type }: { type: ReportType }) {
             onChange={(e) => setVersion(e.target.value)}
           >
             <option value={`v${APP_VERSION}`}>{`v${APP_VERSION} (Versión actual)`}</option>
-            <option value="v2.5.0">v2.5.0 (Anterior)</option>
+            <option value="v2.5.1">v2.5.1 (Anterior)</option>
+            <option value="v2.5.0">v2.5.0</option>
             <option value="v2.4.0">v2.4.0</option>
-            <option value="v2.3.0">v2.3.0</option>
             <option value="pwa-web">Versión Web / Navegador</option>
           </select>
         </div>

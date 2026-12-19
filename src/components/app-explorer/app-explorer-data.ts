@@ -15,7 +15,7 @@ export const EXPLORER_SLIDES: ReadonlyArray<ExplorerSlide> = [
     shortLabel: "Inicio",
     badge: "Pantalla 1 de 5 · Resumen del mes",
     title: "Tu dinero claro desde que abres la app",
-    desc: "Entra al instante para ver tu saldo disponible, accesos directos a cuentas y próximos pagos fijos, presupuestos activos y movimientos recientes.",
+    desc: "Entra al instante para ver tu «Disponible para usar» separado de inversiones, metas y deuda de tarjetas, junto con tus presupuestos activos y movimientos recientes.",
     featureHref: "/funciones/control-de-gastos",
   },
   {
@@ -24,7 +24,7 @@ export const EXPLORER_SLIDES: ReadonlyArray<ExplorerSlide> = [
     shortLabel: "Presupuestos",
     badge: "Pantalla 2 de 5 · Límites mensuales",
     title: "Límites mensuales por categoría con alertas",
-    desc: "Define cuánto quieres gastar al mes en comida, salidas o transporte. La app te avisa al llegar al 80% y antes de guardar un gasto si estás por pasarte.",
+    desc: "Define cuánto quieres gastar al mes en comida, salidas o transporte. Las compras a MSI se reparten en cuotas mensuales y la app te avisa al 80% y antes de pasarte.",
     featureHref: "/funciones/presupuesto-personal",
   },
   {
@@ -33,7 +33,7 @@ export const EXPLORER_SLIDES: ReadonlyArray<ExplorerSlide> = [
     shortLabel: "Movimientos",
     badge: "Pantalla 3 de 5 · Gastos, Traspasos y PDF",
     title: "Anota gastos, haz traspasos y exporta reportes",
-    desc: "Registra pagos con tarjeta o efectivo, mueve dinero entre tus cuentas sin alterar tu balance real, adjunta tickets y baja reportes en PDF o Excel.",
+    desc: "Registra pagos con tarjeta o efectivo, compras a meses sin intereses (MSI) y traspasos sin alterar tu balance real; adjunta tickets y baja reportes en PDF o Excel.",
     featureHref: "/funciones/control-de-gastos",
   },
   {

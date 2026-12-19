@@ -22,7 +22,7 @@ export default function AvisoLegalPage() {
     <LegalShell
       title="Aviso Legal y Deslinde Financiero"
       subtitle="Declaración formal sobre la naturaleza informática no regulada de Finance Pal, deslinde de asesoría financiera, respuestas de IA externa (MCP) y exención de responsabilidad civil."
-      lastUpdated="17 de diciembre de 2026"
+      lastUpdated="19 de diciembre de 2026"
       readTime="6 min"
     >
       <section className="space-y-4">
@@ -82,7 +82,8 @@ export default function AvisoLegalPage() {
         </h2>
         <p className="text-muted-foreground">
           Tanto la información calculada localmente en la aplicación (gráficos DonutChart, presupuestos mensuales,
-          reportes PDF/CSV, tasas de ahorro, proyecciones de metas y balance anual) como los resúmenes, interpretaciones
+          cálculos de tarjetas de crédito y meses sin intereses (MSI), proyecciones de rendimientos de inversión,
+          reportes PDF/CSV, tasas de ahorro, metas y balance anual) como los resúmenes, interpretaciones
           o respuestas generadas mediante{" "}
           <strong className="text-foreground">Conectores de Inteligencia Artificial (MCP)</strong>:
         </p>

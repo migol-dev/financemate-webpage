@@ -143,9 +143,9 @@ export function Hero({ version }: { version: string }) {
             </h1>
 
             <p className="text-muted-foreground text-base sm:text-lg max-w-[60ch] leading-relaxed text-pretty font-sans">
-              Anota gastos en segundos, pon límites mensuales con alertas, ahorra para tus metas,
-              lleva el control de tus deudas y descarga reportes listos en PDF o Excel. Sin conectar
-              tus bancos, sin publicidad y gratis para siempre.
+              Anota gastos y compras a MSI, controla tarjetas de crédito e inversiones, pon límites
+              mensuales con alertas, ahorra para tus metas y descarga reportes listos en PDF o Excel.
+              Sin conectar tus bancos, sin publicidad y gratis para siempre.
             </p>
 
             {/* Máximo 2 acciones principales adaptadas al dispositivo + enlace discreto a novedades */}
@@ -305,7 +305,7 @@ export function Hero({ version }: { version: string }) {
                   <div className="pb-4 border-b border-border flex flex-wrap items-baseline justify-between gap-2">
                     <div className="min-w-0">
                       <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground block">
-                        Dinero disponible total
+                        Disponible para usar
                       </span>
                       <div className="font-display font-bold text-2xl sm:text-4xl text-foreground font-mono-tabular tracking-tight mt-1">
                         {privacyMask ? "••••••••" : "$124,590.00"}
@@ -647,7 +647,7 @@ export function Hero({ version }: { version: string }) {
                         {[
                           { label: "Resumen de ingresos y gastos", val: hideExportAmounts ? "••••" : "+$31,790" },
                           { label: "Presupuestos vs. gasto real", val: hideExportAmounts ? "••••" : "85% usado" },
-                          { label: "Gastos por categoría", val: "15 categorías" },
+                          { label: "Gastos por categoría", val: "16 categorías" },
                           { label: "Principales movimientos", val: "Sin traspasos" },
                         ].map((row) => (
                           <div key={row.label} className="flex items-center justify-between gap-2">

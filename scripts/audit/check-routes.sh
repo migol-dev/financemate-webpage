@@ -110,7 +110,7 @@ echo "--------------------------------------------------------------------------
 echo "Checking external URLs..."
 EXTERNAL_URLS=(
   "https://github.com/migol-dev/finance-pal"
-  "https://github.com/migol-dev/finance-pal/releases/download/v2.5.1/financemate.apk"
+  "https://github.com/migol-dev/finance-pal/releases/download/v3.0.0/financemate.apk"
   "https://github.com/migol-dev/finance-pal/blob/main/SECURITY.md"
   "https://financepal-web.vercel.app"
   "https://github.com/migol-dev"
